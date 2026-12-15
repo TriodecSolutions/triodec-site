@@ -63,7 +63,7 @@ const operatingNotes = [
   "Code, infra and decisions handed back in plain English.",
 ];
 
-export function AboutPage() {
+function AboutPage() {
   return (
     <>
       <PageHeader
