@@ -12,7 +12,7 @@ Triodec works on managed IT, cyber security, cloud moves, web and mobile apps, a
 - [Industries](https://triodec.com/industries): Manufacturing, logistics, healthcare, banks and insurance, consulting firms, non-profits
 - [Case studies](https://triodec.com/case-studies): Three shipped projects with outcomes
 - [About](https://triodec.com/about): Company story, team, and principles
-- [Blog](https://triodec.com/blog): Notes on legacy IT, SOC, cloud migration, agents, internal tools, build vs buy
+- [Blog](https://triodec.com/blog): Notes on AI adoption, ERP and CRM integration, server migration, cloud cost, application performance, security, legacy IT, SOC, agents, and build vs buy
 - [Careers](https://triodec.com/careers): Open roles
 - [Contact](https://triodec.com/contact): Book a 30-minute call
 
@@ -57,6 +57,12 @@ Triodec works on managed IT, cyber security, cloud moves, web and mobile apps, a
 - [Agents that stay on the source](https://triodec.com/blog/designing-agents-that-do-not-hallucinate)
 - [Internal tools](https://triodec.com/blog/the-quiet-power-of-internal-tools)
 - [Buying or building](https://triodec.com/blog/buying-vs-building-in-the-age-of-ai)
+- [AI pilot to production](https://triodec.com/blog/ai-pilot-to-production-roadmap)
+- [AI with ERP and CRM](https://triodec.com/blog/integrating-ai-with-erp-crm-systems)
+- [Server migration checklist](https://triodec.com/blog/server-migration-checklist-minimal-downtime)
+- [Cloud cost optimization](https://triodec.com/blog/cloud-cost-optimization-guide)
+- [Application performance](https://triodec.com/blog/application-performance-optimization)
+- [Application and cloud security](https://triodec.com/blog/application-cloud-security-checklist)
 
 ## Optional
 

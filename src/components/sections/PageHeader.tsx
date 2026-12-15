@@ -6,11 +6,13 @@ type Props = {
   eyebrow?: string;
   tags?: string[];
   title: React.ReactNode;
+  /** Extra classes for the H1. Defaults stay as they are on other pages. */
+  titleClassName?: string;
   lead?: React.ReactNode;
   children?: React.ReactNode;
 };
 
-export function PageHeader({ eyebrow, tags, title, lead, children }: Props) {
+export function PageHeader({ eyebrow, tags, title, titleClassName, lead, children }: Props) {
   return (
     <section className="relative overflow-hidden pt-32 md:pt-40">
       <div aria-hidden className="absolute inset-0 -z-10">
@@ -37,7 +39,13 @@ export function PageHeader({ eyebrow, tags, title, lead, children }: Props) {
               ))}
             </div>
           )}
-          <h1 className="font-display text-4xl font-semibold leading-[1.02] tracking-tight md:text-6xl">
+          <h1
+            className={
+              titleClassName
+                ? `font-display text-4xl font-semibold leading-[1.02] tracking-tight ${titleClassName}`
+                : "font-display text-4xl font-semibold leading-[1.02] tracking-tight md:text-6xl"
+            }
+          >
             {title}
           </h1>
           {lead && (
