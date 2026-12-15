@@ -55,7 +55,7 @@ function CaseStudyDetail() {
   const { study } = Route.useLoaderData();
   return (
     <>
-      <PageHeader eyebrow={study.category} title={study.title} lead={study.description} />
+      <PageHeader eyebrow={study.category} tags={study.tags} title={study.title} lead={study.description} />
 
       <section className="pb-4 pt-2">
         <Container>

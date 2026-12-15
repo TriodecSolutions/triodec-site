@@ -8,6 +8,8 @@ export type CaseStudy = {
   industry: string;
   duration: string;
   cover: string;
+  /** Short labels such as Ongoing, shown on the card and the page. */
+  tags?: string[];
   coverAlt?: string;
   coverCaption?: string;
   bullets: string[];
@@ -507,6 +509,85 @@ export const caseStudies: CaseStudy[] = [
       "A Magento application that creates the stand-in email and phone",
       "Sync with the original accounts",
       "The contact that gets shared is the stand-in",
+    ],
+  },
+  {
+    slug: "role-agents",
+    category: "Agents",
+    title: "Role agents",
+    excerpt:
+      "One agent for the CTO, frontend, backend, QA, marketing, and data. The CTO assigns the task. Code opens as a pull request. QA can send it back. The CTO approves, a person merges, and the change can deploy.",
+    description:
+      "Triodec is running one agent for each role. The CTO breaks the work into tasks and assigns each task to the role that owns it. Frontend and backend make the change in their own checkout and open a pull request. QA checks it against the acceptance criteria and either signs off or sends it back. The CTO approves. The merge waits for that review, and a passed review can deploy. Marketing and data use the same board.",
+    client: "Engineering teams",
+    industry: "Software",
+    duration: "Ongoing",
+    tags: ["Ongoing"],
+    cover: "/case-studies/role-agents.jpg",
+    coverAlt: "Role agents on a board, with a task in review beside its pull request, merge, and deployment",
+    coverCaption: "A task in review, with the pull request still to be merged and deployed.",
+    bullets: ["The CTO assigns the task", "Review, then merge and deploy"],
+    challenge:
+      "The CTO, frontend, backend, QA, marketing, and data each keep a separate list. A code change still has to be written, reviewed, and merged before it can deploy, and a failed review has to go back to the person who wrote it.",
+    solution:
+      "The CTO plans the work and assigns each task by role. Frontend and backend take a code task in a separate checkout, so two tasks do not share a branch. The agent opens a pull request and hands it to QA with the acceptance criteria. QA runs the checks, looks at the screen, and either signs off or returns the task with what failed. The task goes back to the same agent until QA is satisfied. The CTO then approves. The merge stays with a person. After the merge, the change can deploy. Marketing and data tasks sit on the same board, with the same statuses, and every task keeps a note so the work is not silent.",
+    highlights: [
+      "The CTO assigns each task to the role that owns it",
+      "Frontend and backend open a pull request from their own checkout",
+      "QA reviews against the acceptance criteria and can send the work back",
+      "The CTO approves, a person merges, and the change can deploy",
+      "Marketing and data tasks stay on the same board",
+    ],
+    results: [
+      { metric: "Board", label: "Tasks assigned by role" },
+      { metric: "Code", label: "A pull request per task" },
+      { metric: "Review", label: "QA, then the CTO" },
+      { metric: "Release", label: "A person merges, then deploy" },
+    ],
+    outcomes: [
+      "Tasks assigned by role, on one board",
+      "A pull request opened from the code task",
+      "Review by QA, with the work sent back when it fails",
+      "Approval by the CTO, then a merge and a deployment",
+    ],
+  },
+  {
+    slug: "linkedin-prospects",
+    category: "Prospects",
+    title: "LinkedIn prospects",
+    excerpt:
+      "A search for likely clients on LinkedIn. The match, the posts, and the headline set a confidence, and the same pass proposes the work.",
+    description:
+      "Triodec is building a search for likely clients on LinkedIn. It reads the match with the work we do, the posts, and the headline. Each factor is scored on its own. Together they give a confidence that the account could become a client, and a proposed solution for that account.",
+    client: "The team finding work",
+    industry: "Business development",
+    duration: "Ongoing",
+    tags: ["Ongoing"],
+    cover: "/case-studies/linkedin-prospects.jpg",
+    coverAlt: "A LinkedIn prospect with the headline, a post, a confidence, and a proposed solution",
+    coverCaption: "The headline, the post, the confidence, and the work we would propose.",
+    bullets: ["Match, posts, and headline", "A confidence and a proposed solution"],
+    challenge:
+      "A headline, a recent post, and a profile match each point a different way. Someone still has to decide if the account is a real prospect, how sure that is, and what to offer.",
+    solution:
+      "We read LinkedIn for accounts that fit the work. The match, the posts, and the headline are separate factors. A headline and posts about the same problem raise the confidence. A match the posts do not support stays lower. The result is a confidence that the account could become a client, and a proposed solution written for that account, kept with the reason for the match.",
+    highlights: [
+      "Accounts read from LinkedIn",
+      "The match, the posts, and the headline scored apart, then together",
+      "A confidence that the account could become a client",
+      "A proposed solution kept with that account",
+    ],
+    results: [
+      { metric: "Source", label: "LinkedIn" },
+      { metric: "Factors", label: "Match, posts, headline" },
+      { metric: "Confidence", label: "How likely a client" },
+      { metric: "Offer", label: "A proposed solution" },
+    ],
+    outcomes: [
+      "A search for likely clients on LinkedIn",
+      "The match, the posts, and the headline scored together",
+      "A confidence on whether the account could become a client",
+      "A proposed solution kept with the match",
     ],
   },
 ];
