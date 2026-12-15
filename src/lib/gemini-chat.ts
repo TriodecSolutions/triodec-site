@@ -1,8 +1,23 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequestIP, getRequestUrl } from "@tanstack/react-start/server";
+import { getRequestHeaders, getRequestIP, getRequestUrl } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { scheduleChatTranscript } from "@/lib/chat-mail";
-import { approachReply, approachSketchInstruction, chatSystemInstruction, codeReply, personReply, teamReply, timelineReply } from "@/lib/chat-instructions";
+import {
+  approachReply,
+  approachSketchInstruction,
+  chatSystemInstruction,
+  codeReply,
+  personReply,
+  teamReply,
+  timelineReply,
+} from "@/lib/chat-instructions";
+import { geminiModelName } from "@/lib/gemini-model";
+import { sameSiteHttpUrl } from "@/lib/public-url";
+import {
+  UNKNOWN_CLIENT_ADDRESS,
+  clientAddressFrom,
+  createSlidingWindowLimiter,
+} from "@/lib/request-guard";
 
 const messageSchema = z.object({
   role: z.enum(["user", "model"]),
@@ -51,7 +66,11 @@ function mentionsTeamSize(text: string) {
 }
 
 function cleanApproach(raw: string) {
-  const first = raw.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s/)[0] ?? "";
+  const first =
+    raw
+      .replace(/\s+/g, " ")
+      .trim()
+      .split(/(?<=[.!?])\s/)[0] ?? "";
   const sketch = first
     .replace(/^(we can do something like|we can build|we would build|we will build)\s+/i, "")
     .replace(/[.]+$/, "")
@@ -69,19 +88,35 @@ export type ChatReply =
   | { ok: false; error: string; code?: "limit" | "unavailable" };
 
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_MESSAGES = 20;
-const recentChats = new Map<string, number[]>();
+const chatsFromKnownAddress = createSlidingWindowLimiter({
+  windowMs: WINDOW_MS,
+  maxEvents: 20,
+  maxKeys: 5_000,
+});
+const chatsFromUnknownAddress = createSlidingWindowLimiter({
+  windowMs: WINDOW_MS,
+  maxEvents: 60,
+  maxKeys: 8,
+});
 
-function isRateLimited(key: string) {
-  const now = Date.now();
-  const recent = (recentChats.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
-  if (recent.length >= MAX_MESSAGES) {
-    recentChats.set(key, recent);
-    return true;
+function clientAddress() {
+  try {
+    const headers = getRequestHeaders();
+    return clientAddressFrom({
+      trustProxyHeaders: process.env.VERCEL === "1",
+      realIp: headers.get("x-real-ip"),
+      forwardedFor: headers.get("x-forwarded-for"),
+      socketAddress: getRequestIP(),
+    });
+  } catch {
+    return UNKNOWN_CLIENT_ADDRESS;
   }
-  recent.push(now);
-  recentChats.set(key, recent);
-  return false;
+}
+
+function isChatRateLimited(address: string) {
+  const addressLimiter =
+    address === UNKNOWN_CLIENT_ADDRESS ? chatsFromUnknownAddress : chatsFromKnownAddress;
+  return addressLimiter.isLimited(address);
 }
 
 function enquiryUrl() {
@@ -94,38 +129,52 @@ function enquiryUrl() {
 
 function replyText(payload: unknown) {
   if (!payload || typeof payload !== "object") return "";
-  const candidates = (payload as { candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> } }> })
-    .candidates;
+  const candidates = (
+    payload as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> } }>;
+    }
+  ).candidates;
   const parts = candidates?.[0]?.content?.parts ?? [];
-    return parts
+  return parts
     .filter((part) => part.text && !part.thought)
     .map((part) => part.text)
     .join("\n")
     .trim();
 }
 
-async function askGemini(apiKey: string, model: string, system: string, contents: Array<{ role: "user" | "model"; text: string }>) {
+async function askGemini(
+  apiKey: string,
+  model: string,
+  system: string,
+  contents: Array<{ role: "user" | "model"; text: string }>,
+) {
   let response: Response | null = null;
   let payload: { error?: { status?: string } } | null = null;
   for (let attempt = 0; attempt < 3; attempt++) {
-    response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
+    response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: contents.map((message) => ({
+            role: message.role,
+            parts: [{ text: message.text }],
+          })),
+          generationConfig: { temperature: 0.4, maxOutputTokens: 512 },
+        }),
+        signal: AbortSignal.timeout(20_000),
       },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: contents.map((message) => ({
-          role: message.role,
-          parts: [{ text: message.text }],
-        })),
-        generationConfig: { temperature: 0.4, maxOutputTokens: 512 },
-      }),
-      signal: AbortSignal.timeout(20_000),
-    });
+    );
     payload = (await response.json().catch(() => null)) as typeof payload;
-    const busy = response.status === 503 || response.status === 500 || payload?.error?.status === "UNAVAILABLE";
+    const busy =
+      response.status === 503 ||
+      response.status === 500 ||
+      payload?.error?.status === "UNAVAILABLE";
     const empty = response.ok && !replyText(payload);
     if ((!busy && !empty) || attempt === 2) break;
     await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
@@ -134,7 +183,7 @@ async function askGemini(apiKey: string, model: string, system: string, contents
 }
 
 export const sendChat = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => input)
+  .validator((input: unknown) => input)
   .handler(async ({ data }): Promise<ChatReply> => {
     const incoming =
       data && typeof data === "object" && Array.isArray((data as { messages?: unknown }).messages)
@@ -148,7 +197,7 @@ export const sendChat = createServerFn({ method: "POST" })
       const tooLong = z
         .object({ messages: z.array(z.object({ text: z.string() })).min(1) })
         .safeParse(data);
-      const latest = tooLong.success ? tooLong.data.messages.at(-1)?.text.trim() ?? "" : "";
+      const latest = tooLong.success ? (tooLong.data.messages.at(-1)?.text.trim() ?? "") : "";
       if (latest.length > 2000) {
         return { ok: false, error: "Send a shorter message and try again." };
       }
@@ -162,7 +211,7 @@ export const sendChat = createServerFn({ method: "POST" })
     const latestText = messages[messages.length - 1]?.text ?? "";
     const formUrl = enquiryUrl();
     const sessionId = parsed.data.sessionId || "unknown";
-    const page = parsed.data.page || "";
+    const page = sameSiteHttpUrl(parsed.data.page ?? "") ?? "";
     function answered(text: string): ChatReply {
       scheduleChatTranscript(sessionId, page, [...messages, { role: "model", text }]);
       return { ok: true, text };
@@ -181,28 +230,27 @@ export const sendChat = createServerFn({ method: "POST" })
     }
 
     const apiKey = process.env.GEMINI_API_KEY?.trim();
-    const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
+    const model = geminiModelName(process.env.GEMINI_MODEL);
     if (!apiKey) {
       console.error("GEMINI_API_KEY is not set");
       return { ok: false, error: "The chat is not available right now.", code: "unavailable" };
     }
 
-    let ip = "unknown";
-    try {
-      ip = getRequestIP() || "unknown";
-    } catch {
-      ip = "unknown";
-    }
-    if (isRateLimited(ip)) {
+    if (isChatRateLimited(clientAddress())) {
       return { ok: false, error: "Too many messages. Please use the enquiry form.", code: "limit" };
     }
 
-    const system = describesWork(latestText) ? approachSketchInstruction() : chatSystemInstruction(formUrl);
+    const system = describesWork(latestText)
+      ? approachSketchInstruction()
+      : chatSystemInstruction(formUrl);
     const contents = describesWork(latestText)
       ? [{ role: "user" as const, text: latestText }]
       : messages.map((message) => ({
           role: message.role,
-          text: message.role === "model" && mentionsTeamSize(message.text) ? teamReply(formUrl) : message.text,
+          text:
+            message.role === "model" && mentionsTeamSize(message.text)
+              ? teamReply(formUrl)
+              : message.text,
         }));
 
     let response: Response | null = null;
@@ -221,14 +269,26 @@ export const sendChat = createServerFn({ method: "POST" })
     }
     if (response.status === 429 || payload?.error?.status === "RESOURCE_EXHAUSTED") {
       console.error("Gemini quota reached", response.status);
-      return { ok: false, error: "The assistant is paused until the free daily allowance returns.", code: "limit" };
+      return {
+        ok: false,
+        error: "The assistant is paused until the free daily allowance returns.",
+        code: "limit",
+      };
     }
-    if (response.status === 503 || response.status === 500 || payload?.error?.status === "UNAVAILABLE") {
+    if (
+      response.status === 503 ||
+      response.status === 500 ||
+      payload?.error?.status === "UNAVAILABLE"
+    ) {
       console.error("Gemini was busy", response.status, payload?.error?.status ?? "unknown");
       return { ok: false, error: "The assistant is busy right now. Send that message again." };
     }
     if (!response.ok) {
-      console.error("Gemini rejected the chat", response.status, payload?.error?.status ?? "unknown");
+      console.error(
+        "Gemini rejected the chat",
+        response.status,
+        payload?.error?.status ?? "unknown",
+      );
       return { ok: false, error: "The assistant could not reply. Please use the enquiry form." };
     }
 

@@ -1,23 +1,32 @@
 import { useState } from "react";
 import { sendChat, type ChatReply } from "@/lib/gemini-chat";
+import { sameSiteHttpUrl } from "@/lib/public-url";
 
 type Turn = { role: "user" | "model"; text: string };
 
-const CHOICES = ["AI", "Cloud", "Cyber security", "Web and mobile", "Consulting", "Talk to a person"];
+const CHOICES = [
+  "AI",
+  "Cloud",
+  "Cyber security",
+  "Web and mobile",
+  "Consulting",
+  "Talk to a person",
+];
 
 function MessageText({ text }: { text: string }) {
   const parts = text.split(/(https?:\/\/[^\s]+)/g);
   return (
     <>
-      {parts.map((part, index) =>
-        part.startsWith("http://") || part.startsWith("https://") ? (
-          <a key={index} href={part} className="underline break-all">
+      {parts.map((part, index) => {
+        const href =
+          part.startsWith("http://") || part.startsWith("https://") ? sameSiteHttpUrl(part) : null;
+        if (!href) return <span key={index}>{part}</span>;
+        return (
+          <a key={index} href={href} className="underline break-all" rel="noopener noreferrer">
             {part}
           </a>
-        ) : (
-          <span key={index}>{part}</span>
-        ),
-      )}
+        );
+      })}
     </>
   );
 }
@@ -70,7 +79,12 @@ export function SiteChat() {
               <p className="text-sm font-semibold">Triodec</p>
               <p className="text-xs text-white/70">Ask about a project</p>
             </div>
-            <button type="button" className="text-sm text-white/80" onClick={() => setOpen(false)} aria-label="Close chat">
+            <button
+              type="button"
+              className="text-sm text-white/80"
+              onClick={() => setOpen(false)}
+              aria-label="Close chat"
+            >
               Close
             </button>
           </header>
@@ -122,7 +136,11 @@ export function SiteChat() {
               className="min-w-0 flex-1 rounded-full border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#0466C8]"
               maxLength={2000}
             />
-            <button type="submit" className="rounded-full bg-[#0466C8] px-3 py-2 text-sm text-white disabled:opacity-50" disabled={pending}>
+            <button
+              type="submit"
+              className="rounded-full bg-[#0466C8] px-3 py-2 text-sm text-white disabled:opacity-50"
+              disabled={pending}
+            >
               Send
             </button>
           </form>
