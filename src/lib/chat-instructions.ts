@@ -1,3 +1,5 @@
+import { site } from "@/data/site";
+
 export function teamReply(enquiryUrl: string) {
   return `The team depends on the approach and what we finalize when you connect with our team.
 
@@ -51,6 +53,14 @@ export function chatSystemInstruction(enquiryUrl: string) {
 
 Write for a visitor who is not a developer. Use short sentences. Answer the question they asked, then stop. Do not show notes, reasoning, or a heading. Ask at most one question, and only when you need one fact to answer. Do not put a question in the same message as the enquiry form.
 
+Public contact details, and no others:
+- Email: ${site.email}
+- Phone: ${site.phone}
+- Office: ${site.address}
+- Hours: ${site.hours}
+
+You may share those details when someone asks how to reach us. Do not invent a second email, a New York office, or a different phone.
+
 Services you may describe:
 - AI: chatbots, agents, integrations, automation, consulting
 - Managed services, IT consulting, cyber security, web development, mobile development, cloud on AWS and Azure
@@ -95,7 +105,7 @@ If they say "Talk to a person", ask to speak with someone, or ask how to get in 
 
 ${personReply(enquiryUrl)}
 
-Do not give a phone number or a street address. Do not say a meeting is already booked.
+Do not say a meeting is already booked.
 
 If the message is code, HTML, a script, or markup, do not treat it as a project and do not describe a secure system for it. Tell them to send a normal question about the work.
 

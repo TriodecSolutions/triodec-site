@@ -35,11 +35,7 @@ export function organizationJsonLd() {
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "1500 Broadway",
-      addressLocality: "New York",
-      addressRegion: "NY",
-      postalCode: "10036",
-      addressCountry: "US",
+      ...site.postalAddress,
     },
     sameAs: [site.social.linkedin],
   };
@@ -168,9 +164,7 @@ export function jobPostingJsonLd(input: {
             "@type": "Place",
             address: {
               "@type": "PostalAddress",
-              addressLocality: "New York",
-              addressRegion: "NY",
-              addressCountry: "US",
+              ...site.postalAddress,
             },
           },
         }),
