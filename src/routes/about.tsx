@@ -53,7 +53,7 @@ const timeline = [
   { year: "2023", title: "Cloud and platform work", desc: "Work on AWS and Azure, for companies that already had a system in place." },
   { year: "2024", title: "Software for work that already runs", desc: "Portals, jobs, stock, bookings, and billing for teams that already run that work." },
   { year: "2025", title: "Products in production", desc: "BMS Portal, Occasion, AR Workflow, and F2F. Systems in use by the teams that run them." },
-  { year: "2026", title: "AI on top of the platforms", desc: "Chatbots, agents, and automation, on the systems a company already runs." },
+  { year: "2026", title: "Super intelligent on top of the platforms", desc: "Chatbots, agents, and automation, on the systems a company already runs." },
 ];
 
 const operatingNotes = [
