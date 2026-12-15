@@ -8,9 +8,15 @@ export type CaseStudy = {
   industry: string;
   duration: string;
   cover: string;
+  coverAlt?: string;
+  coverCaption?: string;
   bullets: string[];
   challenge: string;
   solution: string;
+  /** Product capabilities, shown under the metric row when present. */
+  highlights?: string[];
+  /** Extra screenshots, shown after the situation and the work. */
+  figures?: { src: string; alt: string; caption: string }[];
   results: { metric: string; label: string }[];
   outcomes: string[];
   quote?: { text: string; author: string; role: string };
@@ -20,25 +26,43 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "bms-portal",
     category: "Operations",
-    title: "Business Management System Portal",
+    title: "Business Matrix Solutions",
     excerpt:
-      "One place for sites, work orders, stock, and purchasing, so the office and the field are looking at the same job.",
+      "Job management for contractors and trades. Tasks, the crew, the calendar, stock, estimates, and invoices sit in one portal.",
     description:
-      "A portal for field and install teams. Sites, work orders, schedules, stock, bills of material, purchase orders, estimates, vendors, files, and the calendar sit on the same job, so the office and the people on site share one record.",
-    client: "Field and install teams",
-    industry: "Field operations",
+      "Business Matrix Solutions builds My Business Portal for contractors, trades, and service companies. Jobs, the people on them, the calendar, customers, inventory, estimates, and invoices share one record. The same portal opens on a desktop, a tablet, or a phone, in the office or on the job.",
+    client: "Contractors and trades",
+    industry: "Trade and service",
     duration: "In production",
-    cover: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
-    bullets: ["Sites and work orders", "Stock and purchasing"],
+    cover: "/case-studies/business-matrix-solutions.jpg",
+    coverAlt: "My Business Portal on a phone, tablet, laptop, and desktop",
+    coverCaption: "The same portal on the desk and on the job.",
+    bullets: ["Jobs, crew, and calendar", "Estimates, invoices, and stock"],
     challenge:
-      "Jobs, parts, and purchase orders were easy to lose once the work left the office. The people on site and the people buying parts were not looking at the same record.",
+      "A contractor can keep the job in one place, the schedule in another, the parts list in a spreadsheet, and the invoice in email. The person on site and the person sending the estimate are not looking at the same record.",
     solution:
-      "We built and improved a business management portal that keeps the site, the work order, the schedule, the bill of materials, and the purchase order together. Estimates, vendors, files, and the calendar sit on the same job.",
+      "We built and improved My Business Portal so the job, the crew, the schedule, the stock, the estimate, and the invoice stay together. The dashboard shows tasks, priorities, and how the work is moving. The office assigns a job, sets a deadline, and can see who is on it. Inventory and orders sit next to that job. An estimate goes to the customer, and the invoice and the payment stay on the same account.",
+    highlights: [
+      "A dashboard for the tasks, priorities, and progress on the jobs in front of the team",
+      "A live view of who is working, what they are on, and when it is due",
+      "Assigning jobs, setting priorities, and following the crew from one place",
+      "Inventory and orders, so the next job is not waiting on a missing part",
+      "Estimates a customer can read, then invoices and payment tracking on the same account",
+      "Accounting, the calendar, customers, inventory, and the work itself, without a second tool for each",
+      "The same record on a desktop, a tablet, or a phone",
+    ],
+    figures: [
+      {
+        src: "/case-studies/my-business-portal.jpg",
+        alt: "Field work from My Business Portal: wiring, a cut, a roof, and a crew on a house",
+        caption: "Work from the job, kept with the record.",
+      },
+    ],
     results: [
-      { metric: "Sites", label: "Locations on the job" },
-      { metric: "Orders", label: "Work orders and tasks" },
-      { metric: "Stock", label: "Parts and bills of material" },
-      { metric: "Buying", label: "Purchase orders" },
+      { metric: "Jobs", label: "Tasks and crew" },
+      { metric: "Schedule", label: "Calendar and deadlines" },
+      { metric: "Bills", label: "Estimates and invoices" },
+      { metric: "Stock", label: "Inventory and orders" },
     ],
     outcomes: [
       "Clearer product structure so office and field workflows sit in one place",
@@ -52,57 +76,81 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "occasion",
     category: "Bookings",
-    title: "Occasion Venue Booking Platform",
+    title: "Occasion",
     excerpt:
-      "Bookings, orders, and gift cards for venues and hosts, including the hours when the front desk is already full.",
+      "Booking for classes, workshops, and events. A one-off, a series, a drop-in, and the front desk all land on the same calendar.",
     description:
-      "A booking platform for venues and hosts. Venues, rooms, products, and time slots sit with guest orders, payments, gift cards, coupons, email, and SMS, so the front desk is not juggling separate tools for a single visit.",
-    client: "Venues and hosts",
-    industry: "Events",
+      "Occasion is booking software for businesses that run classes, workshops, and events. A host sets up a one-time session, a multi-week series, a camp, a drop-in, or a private event. Guests book on the site, by phone, or at the desk. The calendar, the waitlist, checkout, coupons, gift cards, reminders, and check-in stay on that listing.",
+    client: "Studios and event hosts",
+    industry: "Classes and events",
     duration: "In production",
-    cover: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=80",
-    bullets: ["Time slots and orders", "Gift cards"],
+    cover: "/case-studies/occasion.jpg",
+    coverAlt: "Occasion, the booking platform for classes, workshops, and events",
+    coverCaption: "One-time sessions, a series, a drop-in, or a private event, on the same calendar.",
+    bullets: ["Classes, series, and drop-ins", "Waitlist and check-in"],
     challenge:
-      "A venue can sell a time, take a payment, and hand someone a gift card, and still have those three records in different tools.",
+      "A studio can sell a class, keep a waitlist in a text thread, and take the payment somewhere else. The person at the desk and the person booking online are not looking at the same seats.",
     solution:
-      "We delivered a booking platform where hosts configure venues, rooms, products, and time slots in one place. Guests place an order, pay, and can buy or redeem a gift card. Coupons, customer mail, and SMS sit next to the order.",
+      "We built and improved Occasion so the listing, the calendar, and the guest stay together. Hosts embed a calendar on their site and take a booking online, by phone, or at the front desk. A sold-out class can hold a waitlist and offer the seat when one opens. Checkout can carry a coupon or a gift card, and payment can run through Square or Stripe. Confirmation, a reminder, and a note after class go out on their own. Guests check in from a link on a phone or a tablet, without a separate login.",
+    highlights: [
+      "A calendar the host can brand and embed on their own site",
+      "One-time sessions, multi-week series, camps, drop-ins, and private events",
+      "A waitlist that tells the next person when a seat opens",
+      "Bookings from the website, the phone, and the front desk on one calendar",
+      "Checkout in the host's logo and colors, with coupons and gift cards",
+      "Confirmation, a reminder, and a follow-up, plus a note when someone leaves without booking",
+      "Check-in from a link on a phone or a tablet, with no extra login",
+      "Customer records, rosters, and a text or email to the people on a class",
+    ],
     results: [
-      { metric: "Slots", label: "Times a guest can book" },
-      { metric: "Orders", label: "Checkout and payment" },
-      { metric: "Cards", label: "Gift cards" },
-      { metric: "Hosts", label: "Venues and rooms" },
+      { metric: "Classes", label: "Sessions, series, drop-ins" },
+      { metric: "Calendar", label: "Embedded on the site" },
+      { metric: "Seats", label: "Waitlist and check-in" },
+      { metric: "Pay", label: "Coupons and gift cards" },
     ],
     outcomes: [
-      "Clearer structure for venues, rooms, slots, orders, and gift cards",
-      "Architecture work so booking, payment, and messaging stay connected",
-      "Code improvements across host setup and guest checkout paths",
-      "Database changes that keep orders, customers, and gift cards aligned",
-      "Database optimisation for busy booking and redemption traffic",
+      "Clearer structure for listings, calendars, orders, and gift cards",
+      "Architecture work so booking, payment, and reminders stay connected",
+      "Code improvements across host setup and guest checkout",
+      "Database changes that keep orders, customers, credits, and gift cards aligned",
+      "Database optimisation for busy booking and check-in traffic",
       "Stronger security around payments, customer data, and account access",
     ],
   },
   {
     slug: "ar-workflow",
     category: "Billing",
-    title: "Accounts Receivable Workflow Platform",
+    title: "AR Workflow",
     excerpt:
-      "Invoices, card and bank payments, and a sync into QuickBooks, so the bill and the books stay together.",
+      "AI follow-up on unpaid invoices for contractors on QuickBooks. Email, text, and voicemail go out on a schedule, and the customer can pay from the message.",
     description:
-      "A billing platform for businesses that invoice. Invoices, card and bank payments, customer accounts, SMS notices, and QuickBooks sync stay on one path so the bill and the books do not drift apart.",
-    client: "Businesses that invoice",
-    industry: "Billing",
+      "AR Workflow is accounts receivable software for contractors who use QuickBooks Online. AI follows up on the invoices a business chooses, by email, text, and a delivered voicemail. When a customer replies, AI drafts the answer and the team approves it before it sends. The message can include a card or ACH payment link, and the invoice and the payment stay in sync with QuickBooks.",
+    client: "Contractors on QuickBooks",
+    industry: "Accounts receivable",
     duration: "In production",
-    cover: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80",
-    bullets: ["Invoices", "QuickBooks"],
+    cover: "/case-studies/ar-workflow.jpg",
+    coverAlt: "AR Workflow following up on a past-due invoice by email, text, and voicemail",
+    coverCaption: "Email, a text, and a voicemail on the schedule the business sets, with QuickBooks still the books.",
+    bullets: ["Email, text, and voicemail", "QuickBooks and payment links"],
     challenge:
-      "Sending an invoice, taking the payment, and recording it in the books are three steps. They drift apart when each one lives in its own tool. Payment handling had also grown across separate codebases, which made releases and support harder to keep aligned.",
+      "The job is done, and the invoice is still open. Someone has to remember the email, the text, and the call, then remember again next week. When the office is busy, the follow-up slips, and the books get updated later.",
     solution:
-      "We consolidated the product onto a single Rails platform. Application logic was migrated from the earlier Node.js repository into Rails, and two dedicated Rails payment services were brought into the parent application so invoicing, card and bank payments, and QuickBooks sync run in one codebase. Customers and the business stay on the same account, with SMS when a bill needs to go out.",
+      "We consolidated AR Workflow onto a single Rails platform. Application logic moved from the earlier Node.js repository into Rails, and two payment services came into the parent application, so follow-up, payment, and QuickBooks sync run in one codebase. The business connects QuickBooks Online, picks the invoices, and sets the channels, the tone, and how often a customer hears from them. AI sends the routine email, text, and voicemail. A reply is drafted for the team to approve. Disputes, a missed promise to pay, and an account that needs a real call are flagged. The customer can pay by card or ACH from the message, and the payment syncs back to QuickBooks.",
+    highlights: [
+      "Connect QuickBooks Online and bring open invoices in without typing them again",
+      "Choose the invoices, the contacts, the channels, the tone, and how often customers hear from you",
+      "Personalized email and text on that schedule, with a payment link on the message",
+      "A delivered voicemail for the routine reminder, not a live phone call",
+      "When a customer replies, AI drafts the answer and the team approves it before it sends",
+      "Disputes, missed payment promises, and accounts that need a call rise to the top",
+      "Card or ACH payment from the message, then the balance syncs back to QuickBooks",
+      "Start with one invoice, and pause or stop a workflow at any time",
+    ],
     results: [
-      { metric: "Bills", label: "Invoices" },
-      { metric: "Pay", label: "Card and bank payments" },
-      { metric: "Books", label: "QuickBooks sync" },
-      { metric: "SMS", label: "A note when it matters" },
+      { metric: "Email", label: "A reminder they can open" },
+      { metric: "Text", label: "A short note, on schedule" },
+      { metric: "Voice", label: "A voicemail, no one dials" },
+      { metric: "Books", label: "QuickBooks stays current" },
     ],
     outcomes: [
       "Platform consolidation from a Node.js codebase into a unified Rails application",
@@ -116,33 +164,349 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "f2f",
     category: "Conferences",
-    title: "F2F Conference Registration Platform",
+    title: "Face to Face",
     excerpt:
-      "Signup for a conference: sessions, add-ons, and checkout, with a view for the organizer.",
+      "Conference booking for sessions, speakers, and add-ons. Each organization has its own admin panel, and attendees pay at checkout.",
     description:
-      "A conference registration platform designed and delivered by Triodec. Events, sessions, pricing, add-ons, attendee checkout, and organizer reports sit together so signup and what was sold stay on one path.",
+      "Face to Face is a conference and booking platform. An organization plans sessions, speakers, and add-ons in one place. Attendees book and pay. Each organization has its own admin panel, and each speaker has a page.",
     client: "Conference organizers",
     industry: "Conferences",
     duration: "In production",
-    cover: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=80",
-    bullets: ["Sessions and add-ons", "Checkout"],
+    cover: "/case-studies/face-to-face.jpg",
+    coverAlt: "A Face to Face registration page with the venue, the dates, ticket options, and add-ons",
+    coverCaption: "The venue, the dates, and the add-ons on one registration page.",
+    bullets: ["Sessions, speakers, and add-ons", "An admin panel per organization"],
     challenge:
-      "A conference signup is more than a ticket. People pick sessions, add extras, and pay, and the organizer still has to see who is coming. There was no existing product to extend; the registration flow had to be defined end to end.",
+      "A conference signup is sessions, speakers, extras, and payment, and more than one organization may run events on the same system. The booking flow had to be defined from the start.",
     solution:
-      "Triodec designed and built the full registration platform. Organizers configure conferences, sessions, and pricing. Attendees choose add-ons and complete checkout. The organizer dashboard and reports show what was sold. Structure, data model, payments, and security were established as part of the delivery.",
+      "Triodec designed and built Face to Face from the interface through to deployment. Organizers plan sessions and speakers, and set optional add-ons. Each organization has its own admin panel. Attendees book what they want and pay. Speaker pages sit with the session plan, so the program and the signup stay on one path.",
+    highlights: [
+      "Sessions, speakers, and add-ons planned from one place",
+      "Attendees book a session and pay, with more than one payment method",
+      "A page for each speaker on the program",
+      "An admin panel for each organization",
+      "Optional add-ons on the same registration",
+      "Several organizations can run events on the platform at once",
+    ],
     results: [
-      { metric: "Events", label: "Conferences" },
-      { metric: "Sessions", label: "What people sign up for" },
-      { metric: "Add-ons", label: "Extras on the ticket" },
-      { metric: "Pay", label: "Checkout" },
+      { metric: "Sessions", label: "What people book" },
+      { metric: "Speakers", label: "A page for each one" },
+      { metric: "Add-ons", label: "Chosen at checkout" },
+      { metric: "Panels", label: "One per organization" },
     ],
     outcomes: [
-      "End-to-end product design for events, sessions, add-ons, and checkout",
-      "Application architecture defined for organizer setup and attendee registration",
-      "Full codebase delivery covering registration, pricing, payments, and reporting",
-      "Database schema built for conferences, sessions, and attendee records",
+      "End-to-end product design for sessions, speakers, add-ons, and checkout",
+      "Architecture for more than one organization, each with its own admin panel",
+      "Full codebase from the interface through registration, payments, and deployment",
+      "Database schema for conferences, sessions, speakers, and attendee records",
       "Database optimisation for signup peaks and organizer dashboards",
       "Security controls for payments, attendee data, and organizer accounts",
+    ],
+  },
+  {
+    slug: "gms",
+    category: "Commerce",
+    title: "GMS",
+    excerpt:
+      "Electronics stores for more than one region. A visitor lands on the store for their country, with that language, tax, shipping, and trade-in.",
+    description:
+      "GMS is a trade-in and storefront platform for electronics. A visitor is sent to the store for their region. That store has its own language, prices, tax, shipping, returns, and trade-in. The catalog and the orders stay in sync with the ERP.",
+    client: "Regional electronics stores",
+    industry: "Electronics",
+    duration: "In production",
+    cover: "/case-studies/gms.jpg",
+    coverAlt: "The GMS store, with a trade-in campaign and the device catalog",
+    coverCaption: "The store for that region, with the trade-in and the catalog on one page.",
+    bullets: ["A store for each region", "Trade-in, tax, and shipping"],
+    challenge:
+      "Language, tax, shipping, prices, returns, and the trade-in change from one country to the next. Each region needs its own store, and the catalog still has to match the ERP.",
+    solution:
+      "We built one Rails platform that sends each visitor to the store for their region. Language, prices, tax, shipping, returns, and the trade-in follow that store. A new region is another store on the same platform, with its own admin and storefront. The catalog and the orders stay in sync with the ERP.",
+    highlights: [
+      "A visitor opens the store for their country",
+      "Language, prices, tax, and shipping follow that store",
+      "Returns and the trade-in use the rules for that region",
+      "The trade-in and the device catalog sit on the same storefront",
+      "Another region is another store, on the same platform",
+      "The catalog and the orders stay in sync with the ERP",
+    ],
+    results: [
+      { metric: "Stores", label: "One for each region" },
+      { metric: "Locale", label: "Language, tax, shipping" },
+      { metric: "Trade-in", label: "The local rules" },
+      { metric: "ERP", label: "Catalog and orders" },
+    ],
+    outcomes: [
+      "A proxy that sends each visitor to the store for their region",
+      "Architecture for language, pricing, tax, shipping, and returns per store",
+      "Storefront and admin that can take another region on the same platform",
+      "ERP integration so the catalog and the orders stay together",
+      "A Rails application for the stores, the trade-in, and the admin",
+      "Deployment for the stores and the routing in front of them",
+    ],
+  },
+  {
+    slug: "aais",
+    category: "Security",
+    title: "AAIS",
+    excerpt:
+      "Awareness software for a suspicious email. A Gmail add-in, an Outlook add-in, and the APIs that take the report.",
+    description:
+      "AAIS is cybersecurity software that trains people to notice a fake message. Triodec worked on the application in Django: the APIs, a Gmail add-in, an Outlook add-in, and the documentation for them.",
+    client: "Security teams",
+    industry: "Cybersecurity",
+    duration: "In production",
+    cover: "/case-studies/aais.jpg",
+    coverAlt: "An AAIS report button on a suspicious payment email",
+    coverCaption: "A report from the inbox, with the message and the checks on the same screen.",
+    bullets: ["Gmail and Outlook add-ins", "APIs and documentation"],
+    challenge:
+      "A suspicious email is easy to delete and hard to hand to the security team. The report has to start in the mailbox the person already has open, and the application has to receive it through an API.",
+    solution:
+      "We worked on the AAIS application in Django. The Gmail add-in and the Outlook add-in sit in the inbox, so a person can report the message they are reading. The APIs carry that report into the application. The documentation describes the APIs and the add-ins for the people who run them.",
+    highlights: [
+      "A Gmail add-in in the mailbox people already open",
+      "An Outlook add-in on the same path",
+      "APIs that take the report from the add-in into the application",
+      "Documentation for those APIs and add-ins",
+    ],
+    results: [
+      { metric: "Gmail", label: "A report from the inbox" },
+      { metric: "Outlook", label: "The same path" },
+      { metric: "APIs", label: "The add-in and the app" },
+      { metric: "Docs", label: "For the people who run it" },
+    ],
+    outcomes: [
+      "API work so the mailbox add-ins and the application stay connected",
+      "A Gmail add-in and an Outlook add-in in the inbox people already use",
+      "Documentation for the APIs and the add-ins",
+      "Django application work around those integrations",
+    ],
+  },
+  {
+    slug: "dacche",
+    category: "Access",
+    title: "Dacche",
+    excerpt:
+      "An access request that starts in Azure AD. A person approves or rejects by email, and an approval updates the user in SAP.",
+    description:
+      "Dacche is an access request tool. It reads the person from Azure AD, sends an approve or reject email, and on approval sends the update to SAP.",
+    client: "IT teams",
+    industry: "Identity",
+    duration: "In production",
+    cover: "/case-studies/dacche.jpg",
+    coverAlt: "An access request that reads Azure AD, asks for approval by email, and updates SAP",
+    coverCaption: "The directory, the email, and the SAP update on one request.",
+    bullets: ["Azure AD and an approval email", "The update goes to SAP"],
+    challenge:
+      "A new account has to be checked before it exists in SAP. The request, the approval, and the update were separate.",
+    solution:
+      "We built a web application that reads the person from Azure AD. The approver gets an email and can approve or reject. An approval sends the payload to SAP so the user record is updated.",
+    highlights: [
+      "The request reads the person from Azure AD",
+      "An email to approve or reject",
+      "An approved request sends the update to SAP",
+      "The web app is deployed for the team that runs it",
+    ],
+    results: [
+      { metric: "Azure", label: "The person, from the directory" },
+      { metric: "Email", label: "Approve or reject" },
+      { metric: "SAP", label: "The user record updates" },
+      { metric: "App", label: "One request, end to end" },
+    ],
+    outcomes: [
+      "Azure AD and Microsoft Graph so the request starts from the directory",
+      "An email flow for approve and reject",
+      "The payload to SAP after an approval",
+      "Deployment of the web application",
+    ],
+  },
+  {
+    slug: "cosmo-chemistry",
+    category: "Industry",
+    title: "Cosmo Chemistry",
+    excerpt:
+      "The public site for a chemicals company. The pages and the words, so a buyer can see the work and ask.",
+    description:
+      "Cosmo Chemistry supplies and makes industrial chemicals. Triodec built the frontend and wrote the content, so the company, the products, and the way to enquire sit on one site.",
+    client: "Chemical buyers",
+    industry: "Chemicals",
+    duration: "In production",
+    cover: "/case-studies/cosmo-chemistry.jpg",
+    coverAlt: "The Cosmo Chemistry site, with the company name and a way to request a quote",
+    coverCaption: "The company, the products, and a way to ask, on one site.",
+    bullets: ["Frontend", "The words on the pages"],
+    challenge:
+      "A buyer needs a site they can read. The pages and the words had to be settled together.",
+    solution:
+      "We built the frontend and wrote the content. The site introduces the company and the products, and a buyer can ask from the page they are on.",
+    highlights: [
+      "A frontend a buyer can move through",
+      "The words for the company and the products",
+      "A way to ask from the site",
+    ],
+    results: [
+      { metric: "Pages", label: "The company and the products" },
+      { metric: "Words", label: "Written for the site" },
+      { metric: "Ask", label: "A quote from the page" },
+      { metric: "Site", label: "One place to read it" },
+    ],
+    outcomes: [
+      "Frontend for the public site",
+      "Content for the company and the products",
+      "The pages and the words kept on one build",
+    ],
+  },
+  {
+    slug: "indotech",
+    category: "Inspection",
+    title: "Indotech",
+    excerpt:
+      "A site for a third-party inspection agency. The layout, the service pages, the words, and the search setup.",
+    description:
+      "Indotech inspects goods and advises on quality for buyers. Triodec designed and built the site: the layout, the service pages, the content, and the search setup.",
+    client: "Buyers and importers",
+    industry: "Inspection",
+    duration: "In production",
+    cover: "/case-studies/indotech.jpg",
+    coverAlt: "The Indotech services page, with the warehouse, the trucks, and the company name",
+    coverCaption: "The services page, with the warehouse behind the company name.",
+    bullets: ["Layout and service pages", "Content and search"],
+    challenge:
+      "A buyer looking for an inspection needs a page that explains the work, and that page has to be findable.",
+    solution:
+      "We designed the layout, wrote the content, and built the site around the inspection work. Search was part of the build, so the pages can be found.",
+    highlights: [
+      "A layout for the inspection work",
+      "Pages for the services",
+      "The words on those pages",
+      "Search setup so the pages can be found",
+    ],
+    results: [
+      { metric: "Layout", label: "The pages, in order" },
+      { metric: "Services", label: "The inspection work" },
+      { metric: "Words", label: "Written for the site" },
+      { metric: "Search", label: "The pages can be found" },
+    ],
+    outcomes: [
+      "Layout and interface for the public site",
+      "Service pages for the inspection work",
+      "Content written for those pages",
+      "Search setup so the site can be found",
+    ],
+  },
+  {
+    slug: "solidus",
+    category: "Open source",
+    title: "Solidus",
+    excerpt:
+      "Merged work on Solidus and its extensions. A brand on a product, permalink history for taxons, subscriptions, and extensions brought onto Solidus 4.",
+    description:
+      "Solidus is the open-source commerce framework. Triodec merged changes on the core, the starter storefront, subscriptions, and several extensions, so a store on a current Solidus can keep using them.",
+    client: "Stores on Solidus",
+    industry: "Commerce",
+    duration: "Open source",
+    cover: "/case-studies/solidus.jpg",
+    coverAlt: "The Solidus sample store, with the bottles and the tote on the homepage",
+    coverCaption: "The public Solidus store. The work is in the project.",
+    bullets: ["Core, storefront, and subscriptions", "Extensions on Solidus 4"],
+    challenge:
+      "A store on a newer Solidus still needs the extensions it already runs. The catalog still needs a brand, and a category still needs its old address after the link changes.",
+    solution:
+      "We merged the changes into Solidus and into the extensions. A product can read its brand from a taxonomy. A taxon keeps a history of its permalink, and the starter storefront sends the old address to the new one. Subscriptions run on Solidus 4.4, and a line can be subscribed only when the product allows it. Related products, the redirector, static pages, zip zones, multi-domain, and virtual gift cards were updated for Solidus 4.",
+    highlights: [
+      "A brand on a product, read from the Brands taxonomy",
+      "Permalink history for taxons, with redirects on the starter storefront",
+      "Subscriptions on Solidus 4.4, and a check that the product can be subscribed",
+      "Related products, the redirector, static pages, zip zones, multi-domain, and virtual gift cards on Solidus 4",
+    ],
+    results: [
+      { metric: "Brand", label: "On the product" },
+      { metric: "Address", label: "Old taxon links redirect" },
+      { metric: "Subscriptions", label: "On Solidus 4.4" },
+      { metric: "Extensions", label: "Brought onto Solidus 4" },
+    ],
+    outcomes: [
+      "Brand selection on a product, through a configurable selector",
+      "Permalink history for taxons",
+      "Redirects for taxon permalinks and product slugs on the starter storefront",
+      "Subscriptions updated for Solidus 4.4, with a check on subscribable products",
+      "Compatibility work merged for related products, the redirector, static pages, zip zones, multi-domain, and virtual gift cards",
+    ],
+  },
+  {
+    slug: "gmail-addon",
+    category: "Add-on",
+    title: "Gmail add-on",
+    excerpt:
+      "A Gmail add-on and a Chrome extension for in-house use. From a message, they save the contact and a note.",
+    description:
+      "Triodec built a Gmail add-on and a Chrome extension for use inside the company. From a message, either one saves the contact information and a note, so both stay with the mailbox.",
+    client: "In-house teams",
+    industry: "Internal tools",
+    duration: "In production",
+    cover: "/case-studies/gmail-addon.jpg",
+    coverAlt: "The Gmail add-on open on a message, and the Chrome extension that saved the same contact",
+    coverCaption: "The add-on on the message, and the Chrome extension beside it.",
+    bullets: ["Gmail add-on and Chrome extension", "Contacts and notes from the message"],
+    challenge:
+      "A contact and a note taken from a message tend to land in a separate list. The person writing them is already in the mailbox.",
+    solution:
+      "We built a Gmail add-on and a Chrome extension for in-house use. From the message, each one saves the contact information and a note.",
+    highlights: [
+      "Contact information saved from Gmail",
+      "A note kept with that contact",
+      "A Chrome extension that saves the same contact from the browser",
+      "Used inside the company",
+    ],
+    results: [
+      { metric: "Contact", label: "Saved from the message" },
+      { metric: "Note", label: "Kept with the contact" },
+      { metric: "Add-on", label: "Open in the mailbox" },
+      { metric: "Extension", label: "Open in the browser" },
+    ],
+    outcomes: [
+      "A Gmail add-on for saving contacts",
+      "A Chrome extension for the same save",
+      "Notes stored with those contacts",
+      "Built for in-house use",
+    ],
+  },
+  {
+    slug: "magento",
+    category: "Privacy",
+    title: "Magento",
+    excerpt:
+      "A Magento application that creates a stand-in email and phone, and keeps them in sync with the original account.",
+    description:
+      "Triodec built a Magento application so a person can use a new email address and phone number. Those stand-ins stay in sync with the original account, and the original details stay off what gets shared.",
+    client: "Account holders",
+    industry: "Privacy",
+    duration: "In production",
+    cover: "/case-studies/magento.jpg",
+    coverAlt: "The Magento screen for a stand-in email and phone, in sync with the original account",
+    coverCaption: "The stand-in email and phone, in sync with the original account.",
+    bullets: ["A stand-in email and phone", "Synced with the original account"],
+    challenge:
+      "Sharing a personal email or phone number hands over the real account. A stand-in still has to reach that account.",
+    solution:
+      "We built a Magento application that creates an email address and a phone number for personal use, and syncs them with the original account. What gets shared is the stand-in.",
+    highlights: [
+      "A new email address, in place of the original",
+      "A new phone number, in place of the original",
+      "The stand-ins stay in sync with the original account",
+      "The original details stay off what gets shared",
+    ],
+    results: [
+      { metric: "Email", label: "A stand-in address" },
+      { metric: "Phone", label: "A stand-in number" },
+      { metric: "Sync", label: "Tied to the original account" },
+      { metric: "Share", label: "The stand-in goes out" },
+    ],
+    outcomes: [
+      "A Magento application that creates the stand-in email and phone",
+      "Sync with the original accounts",
+      "The contact that gets shared is the stand-in",
     ],
   },
 ];

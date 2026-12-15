@@ -63,10 +63,13 @@ function CaseStudyDetail() {
           <Reveal className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-surface shadow-soft">
             <img
               src={study.cover}
-              alt={study.title}
+              alt={study.coverAlt ?? study.title}
               className="absolute inset-0 size-full object-cover"
             />
           </Reveal>
+          {study.coverCaption ? (
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{study.coverCaption}</p>
+          ) : null}
         </Container>
       </section>
 
@@ -106,6 +109,24 @@ function CaseStudyDetail() {
         </Container>
       </section>
 
+      {study.figures?.map((figure) => (
+        <section key={figure.src} className="pb-16">
+          <Container>
+            <Reveal>
+              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-surface shadow-soft">
+                <img
+                  src={figure.src}
+                  alt={figure.alt}
+                  loading="lazy"
+                  className="absolute inset-0 size-full object-cover"
+                />
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{figure.caption}</p>
+            </Reveal>
+          </Container>
+        </section>
+      ))}
+
       <section className="bg-surface py-20">
         <Container>
           <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">In the product</div>
@@ -120,6 +141,20 @@ function CaseStudyDetail() {
               </StaggerItem>
             ))}
           </Stagger>
+          {study.highlights?.length ? (
+            <Stagger className="mt-8 grid gap-4 md:grid-cols-2">
+              {study.highlights.map((item) => (
+                <StaggerItem key={item}>
+                  <div className="flex h-full items-start gap-3 rounded-2xl border border-border bg-card p-5 shadow-soft">
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
+                      <Check className="size-3.5" />
+                    </span>
+                    <p className="text-sm leading-relaxed text-ink-deep/85">{item}</p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          ) : null}
         </Container>
       </section>
 
