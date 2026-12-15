@@ -27,6 +27,12 @@ export function organizationJsonLd() {
     ...(telephone ? { telephone } : {}),
     foundingDate: String(site.founded),
     description: site.description,
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/logo.png"),
+      width: 1080,
+      height: 266,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "1500 Broadway",

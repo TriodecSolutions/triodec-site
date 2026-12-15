@@ -5,7 +5,7 @@ import { aiServices } from "@/data/ai";
 import { solutions } from "@/data/solutions";
 import { industries } from "@/data/industries";
 import { ArrowUpRight, Linkedin } from "lucide-react";
-import logoUrl from "@/assets/triodec-logo.svg";
+import logoUrl from "@/assets/brand/logo-navy.png";
 import { AtmosphereLayer } from "@/components/system-visuals/AtmosphereLayer";
 import { motion } from "framer-motion";
 

@@ -104,6 +104,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Triodec. Software, cloud, and AI" },
       { name: "twitter:description", content: site.description },
+      { name: "theme-color", content: "#02124E" },
+      { property: "og:image", content: absoluteUrl("/og/triodec.png") },
+      { property: "og:image:alt", content: site.name },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: absoluteUrl("/og/triodec.png") },
       ...(siteVerification
         ? [{ name: "google-site-verification", content: siteVerification }]
         : []),
@@ -111,6 +117,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { "script:ld+json": websiteJsonLd() },
     ],
     links: [
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", type: "image/png", href: "/favicon-32.png", sizes: "32x32" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "stylesheet", href: appCss },
       {
         rel: "alternate",

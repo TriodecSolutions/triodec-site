@@ -8,8 +8,8 @@ import { solutions } from "@/data/solutions";
 import { industries } from "@/data/industries";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import logoUrl from "@/assets/triodec-logo.svg";
-import logoWhiteUrl from "@/assets/triodec-logo-white.svg";
+import logoUrl from "@/assets/brand/logo-navy.png";
+import logoWhiteUrl from "@/assets/brand/logo-white.png";
 
 function Logo({ light = false }: { light?: boolean }) {
   return (
