@@ -30,11 +30,11 @@ export function ExperienceEditorial() {
           <Reveal className="lg:col-span-5">
             <div className="editorial-eyebrow">Company started in 2022</div>
             <h2 className="display-section mt-5 text-ink-deep">
-              Same Team.
+              The team you meet.
               <br />
-              Close Collaboration.
+              Stays to build it.
               <br />
-              <span className="text-gradient-brand">Software that fits your business.</span>
+              <span className="text-gradient-brand">Software that fits.</span>
             </h2>
             <p className="lede mt-8">
               Triodec started in 2022. The job is software, cloud, and AI that
