@@ -12,7 +12,7 @@ import { Stagger, StaggerItem, Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { aiServices } from "@/data/ai";
 import { absoluteUrl, breadcrumbJsonLd, canonicalLink, faqJsonLd } from "@/lib/seo";
-
+import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
 const questions = [
   {
     q: "How does a first project start?",
@@ -61,6 +61,7 @@ export const Route = createFileRoute("/ai/")({
     meta: [
       { title: "Super intelligent. Chatbots, agents, and automation | Triodec" },
       { name: "description", content: "Chatbots, agents, integrations, and automation built on the data and the process you already have. A person stays on the steps that can go wrong." },
+      { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
       { property: "og:title", content: "Super intelligent. Triodec" },
       { property: "og:description", content: "Chatbots, agents, and automation built on your own data, with a person on the steps that can go wrong." },
       { property: "og:url", content: absoluteUrl("/ai") },

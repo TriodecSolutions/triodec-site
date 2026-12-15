@@ -12,6 +12,7 @@ import { ProcessTimeline } from "@/components/sections/ProcessTimeline";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { absoluteUrl, canonicalLink } from "@/lib/seo";
+import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
 
 
 export const Route = createFileRoute("/")({
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/")({
           "An engineering studio for web platforms, internal tools, cloud, and AI that has to live inside an existing business.",
       },
       { property: "og:url", content: absoluteUrl("/") },
+      { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
     ],
     links: [canonicalLink("/")],
   }),

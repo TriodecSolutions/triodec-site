@@ -6,6 +6,7 @@ import { VendorTabs } from "@/components/sections/VendorTabs";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { absoluteUrl, canonicalLink } from "@/lib/seo";
+import { keywordMetaContent, keywordsForSolution } from "@/data/keywords";
 
 export const Route = createFileRoute("/solutions/")({
   head: () => ({
@@ -15,6 +16,17 @@ export const Route = createFileRoute("/solutions/")({
       { property: "og:title", content: "Solutions. Triodec" },
       { property: "og:description", content: "Support, advice, security, web, mobile, and cloud. A small team that stays on the work." },
       { property: "og:url", content: absoluteUrl("/solutions") },
+      {
+        name: "keywords",
+        content: keywordMetaContent([
+          ...keywordsForSolution("web-development"),
+          ...keywordsForSolution("mobile-development"),
+          ...keywordsForSolution("it-consulting-advisory"),
+          ...keywordsForSolution("managed-services"),
+          ...keywordsForSolution("cloud-services"),
+          ...keywordsForSolution("cyber-security"),
+        ]),
+      },
     ],
     links: [canonicalLink("/solutions")],
   }),

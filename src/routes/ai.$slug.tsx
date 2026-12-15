@@ -12,7 +12,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { aiServices, type AIService } from "@/data/ai";
 import { absoluteUrl, breadcrumbJsonLd, canonicalLink, faqJsonLd, serviceJsonLd } from "@/lib/seo";
-
+import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
 export const Route = createFileRoute("/ai/$slug")({
   loader: ({ params }) => {
     const service = aiServices.find((s) => s.slug === params.slug);
@@ -27,6 +27,7 @@ export const Route = createFileRoute("/ai/$slug")({
       meta: [
         { title: `${service?.title ?? "Super intelligent"} services | Triodec` },
         { name: "description", content: service?.short ?? "" },
+        { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
         { property: "og:title", content: `${service?.title ?? ""} | Triodec` },
         { property: "og:description", content: service?.short ?? "" },
         { property: "og:url", content: absoluteUrl(path) },

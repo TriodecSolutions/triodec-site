@@ -10,7 +10,7 @@ import { solutions } from "@/data/solutions";
 import { Check, ArrowRight, Target, Package, Workflow } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { absoluteUrl, canonicalLink, serviceJsonLd } from "@/lib/seo";
-
+import { keywordMetaContent, keywordsForSolution } from "@/data/keywords";
 export const Route = createFileRoute("/solutions/$slug")({
   loader: ({ params }) => {
     const solution = solutions.find((s) => s.slug === params.slug);
@@ -21,10 +21,12 @@ export const Route = createFileRoute("/solutions/$slug")({
   head: ({ loaderData }) => {
     const solution = loaderData?.solution;
     const path = solution ? `/solutions/${solution.slug}` : "/solutions";
+    const keywords = keywordMetaContent(keywordsForSolution(solution?.slug ?? ""));
     return {
       meta: [
         { title: `${solution?.title ?? "Solution"} | Triodec` },
         { name: "description", content: solution?.short ?? "" },
+        { name: "keywords", content: keywords },
         { property: "og:title", content: `${solution?.title ?? ""} | Triodec` },
         { property: "og:description", content: solution?.short ?? "" },
         { property: "og:url", content: absoluteUrl(path) },
