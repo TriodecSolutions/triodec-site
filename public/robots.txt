@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# Answer engines. These are the crawlers that can cite the site in ChatGPT, Perplexity, and Claude.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Short guide for those systems: https://triodec.com/llms.txt
+
+Sitemap: https://triodec.com/sitemap.xml

@@ -1,0 +1,63 @@
+# Triodec
+
+> Triodec is an engineering studio founded in 2022. We build software, cloud platforms, and AI for companies that already have customers, staff, and a stack.
+
+Triodec works on managed IT, cyber security, cloud moves, web and mobile apps, and practical AI (chatbots, agents, automation). The same people stay on a project from the first call through launch. Contact: hello@triodec.com. New York office: 1500 Broadway, New York, NY 10036.
+
+## Primary pages
+
+- [Home](https://triodec.com/): Overview of the studio and the work
+- [AI](https://triodec.com/ai): Chatbots, agents, automation, integrations, consulting, generative AI
+- [Solutions](https://triodec.com/solutions): Managed services, consulting, security, web, mobile, cloud
+- [Industries](https://triodec.com/industries): Manufacturing, logistics, healthcare, banks and insurance, consulting firms, non-profits
+- [Case studies](https://triodec.com/case-studies): Three shipped projects with outcomes
+- [About](https://triodec.com/about): Company story, team, and principles
+- [Blog](https://triodec.com/blog): Notes on legacy IT, SOC, cloud migration, agents, internal tools, build vs buy
+- [Careers](https://triodec.com/careers): Open roles
+- [Contact](https://triodec.com/contact): Book a 30-minute call
+
+## AI services
+
+- [AI chatbots](https://triodec.com/ai/ai-chatbots)
+- [AI agents](https://triodec.com/ai/ai-agents)
+- [AI integrations](https://triodec.com/ai/ai-integrations)
+- [Intelligent automation](https://triodec.com/ai/intelligent-automation)
+- [AI consulting](https://triodec.com/ai/ai-consulting)
+- [Generative AI development](https://triodec.com/ai/generative-ai-development)
+
+## Solutions
+
+- [Managed services](https://triodec.com/solutions/managed-services)
+- [IT consulting and advisory](https://triodec.com/solutions/it-consulting-advisory)
+- [Cyber security](https://triodec.com/solutions/cyber-security)
+- [Web development](https://triodec.com/solutions/web-development)
+- [Mobile development](https://triodec.com/solutions/mobile-development)
+- [Cloud services](https://triodec.com/solutions/cloud-services)
+
+## Industries
+
+- [Manufacturing](https://triodec.com/industries/industry-manufacturing)
+- [Transportation and logistics](https://triodec.com/industries/transportation-logistics)
+- [Healthcare](https://triodec.com/industries/healthcare)
+- [Banks and insurance](https://triodec.com/industries/banks-insurance)
+- [Consulting providers](https://triodec.com/industries/consulting-providers)
+- [Non-profit](https://triodec.com/industries/non-profit)
+
+## Case studies
+
+- [Insurance data move](https://triodec.com/case-studies/major-insurance-provider-saves-750k-per-month-with-big-data-migration)
+- [Coffee retail stack](https://triodec.com/case-studies/maximizing-efficiency-with-proper-technology-implementation-coffee-success-story)
+- [London travel app](https://triodec.com/case-studies/strategic-move-to-an-ai-supported-application-for-public-safety-travel-app-in-london)
+
+## Blog
+
+- [What the old systems cost](https://triodec.com/blog/the-quiet-cost-of-legacy-it)
+- [What a good SOC looks like](https://triodec.com/blog/what-good-soc-actually-looks-like)
+- [Cloud migration](https://triodec.com/blog/cloud-migration-without-the-drama)
+- [Agents that stay on the source](https://triodec.com/blog/designing-agents-that-do-not-hallucinate)
+- [Internal tools](https://triodec.com/blog/the-quiet-power-of-internal-tools)
+- [Buying or building](https://triodec.com/blog/buying-vs-building-in-the-age-of-ai)
+
+## Optional
+
+- [Sitemap](https://triodec.com/sitemap.xml): Full list of public URLs

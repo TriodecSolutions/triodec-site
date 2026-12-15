@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 53.59 57">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-3 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient-4);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="42.12" y1="546.11" x2="32.98" y2="512.89" gradientTransform="translate(0 570.75) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0466c8"/>
+      <stop offset="1" stop-color="#71bdf4"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="39.78" y1="541.11" x2="28.33" y2="553.7" gradientTransform="translate(0 570.75) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#95d1fe"/>
+      <stop offset="1" stop-color="#1298fb"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="10.82" y1="534.05" x2="18.53" y2="570.6" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-4" x1="13.82" y1="543.39" x2="25.26" y2="530.8" xlink:href="#linear-gradient-2"/>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path class="cls-3" d="M28.88,18.8l3.18,6.26c3.76,7.38,2.5,16.36-3.12,22.4-2.71,2.9-4.76,5.12-4.76,5.12-1.97,2.09,.5,5.46,3.06,4.12l22.61-11.82c1.97-.99,3.2-2.86,3.59-4.89,.5-2.33-.15-4.85-1.99-6.6L32.95,15.7c-2.06-1.99-5.39,.51-4.06,3.1h0Z"/>
+      <path class="cls-1" d="M46.57,28.66l-14.12-13.42c-1.4-1.32-4.94-1.98-7.13,.28-1.85,1.94-2.74,9.98,9.73,10.29,4.37,.11,5.72,.06,11.52,2.85Z"/>
+      <path class="cls-2" d="M24.71,38.2l-3.18-6.26c-3.76-7.38-2.5-16.36,3.12-22.4,2.71-2.9,4.76-5.12,4.76-5.12,1.97-2.09-.5-5.46-3.06-4.12L3.75,12.12c-1.97,.99-3.2,2.86-3.59,4.89-.5,2.33,.15,4.85,1.99,6.6l18.49,17.7c2.06,1.99,5.39-.51,4.06-3.1h0Z"/>
+      <path class="cls-4" d="M7.03,28.34l14.12,13.42c1.4,1.32,4.94,1.98,7.13-.28,1.85-1.94,2.74-9.98-9.73-10.29-4.37-.11-5.72-.06-11.52-2.85Z"/>
+    </g>
+  </g>
+</svg>
