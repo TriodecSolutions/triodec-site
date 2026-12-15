@@ -99,7 +99,7 @@ export function ProblemSolveStack() {
             outcome
           </span>
           <span className="font-display text-[13px] font-semibold text-ink-deep">
-            Once it's running
+            The team uses it daily
           </span>
         </div>
       </motion.div>
