@@ -94,21 +94,21 @@ export function ContactForm({ id }: { id?: string }) {
               No discovery decks. No 20-page RFPs. An engineer reads the message. A team member will reply within one business day.
             </p>
 
-            {/* live chat preview card */}
+            {/* example of a message and the email reply */}
             <div className="mt-10 rounded-3xl border border-border bg-card p-5 shadow-soft">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                <span className="size-2 animate-pulse rounded-full bg-primary" />
+                <Mail className="size-3.5" />
                 An example
               </div>
               <div className="mt-4 space-y-3">
-                <ChatBubble side="them" name="You">
-                  The support tickets pile up in Zendesk. We need the ones a person should see to show up in Slack.
+                <ChatBubble side="them" name="Your message">
+                  The platform that runs orders and billing can't take a change without an outage. I need one workflow off it, with the rest of the business still running.
                 </ChatBubble>
-                <ChatBubble side="us" name="Priya · AI Lead">
-                  That's clear. Send one example ticket if you have it. I'll reply with a couple of questions and two times for a short call.
+                <ChatBubble side="us" name={site.name}>
+                  Thanks. This is enough to start. We'll write back with a couple of questions, and two times for a short call if that would help.
                 </ChatBubble>
                 <div className="font-mono text-[11px] text-muted-foreground">
-                  A team member will reply within one business day.
+                  We reply by email within one business day.
                 </div>
               </div>
             </div>

@@ -27,13 +27,15 @@ export function organizationJsonLd() {
     ...(telephone ? { telephone } : {}),
     foundingDate: String(site.founded),
     description: site.description,
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/logo.png"),
+      width: 1080,
+      height: 266,
+    },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "1500 Broadway",
-      addressLocality: "New York",
-      addressRegion: "NY",
-      postalCode: "10036",
-      addressCountry: "US",
+      ...site.postalAddress,
     },
     sameAs: [site.social.linkedin],
   };
@@ -76,6 +78,9 @@ export function articleJsonLd(input: {
   image?: string;
   datePublished?: string;
   authorName?: string;
+  authorRole?: string;
+  section?: string;
+  type?: "Article" | "BlogPosting";
 }) {
   const published = input.datePublished
     ? (() => {
@@ -86,19 +91,33 @@ export function articleJsonLd(input: {
 
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": input.type ?? "Article",
     headline: input.title,
     description: input.description,
     url: input.url,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": input.url,
+    },
     image: input.image ? [input.image] : undefined,
     datePublished: published,
+    inLanguage: "en",
+    ...(input.section ? { articleSection: input.section } : {}),
     author: input.authorName
-      ? { "@type": "Person", name: input.authorName }
+      ? {
+          "@type": "Person",
+          name: input.authorName,
+          ...(input.authorRole ? { jobTitle: input.authorRole } : {}),
+        }
       : { "@type": "Organization", name: site.name },
     publisher: {
       "@type": "Organization",
       name: site.name,
       url: site.url,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/logo.png"),
+      },
     },
   };
 }
@@ -162,9 +181,7 @@ export function jobPostingJsonLd(input: {
             "@type": "Place",
             address: {
               "@type": "PostalAddress",
-              addressLocality: "New York",
-              addressRegion: "NY",
-              addressCountry: "US",
+              ...site.postalAddress,
             },
           },
         }),

@@ -1,9 +1,18 @@
+import { aiPilotToProduction } from "./posts/ai-pilot-to-production";
+import { integratingAiWithErpCrm } from "./posts/integrating-ai-with-erp-crm";
+import { serverMigrationChecklist } from "./posts/server-migration-checklist";
+import { cloudCostOptimization } from "./posts/cloud-cost-optimization";
+import { applicationPerformanceOptimization } from "./posts/application-performance";
+import { applicationCloudSecurity } from "./posts/application-cloud-security";
+
 export type PostBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
+  | { type: "checklist"; items: string[] }
+  | { type: "table"; caption?: string; headers: string[]; rows: string[][] }
   | { type: "quote"; text: string; cite?: string }
   | { type: "callout"; title: string; text: string };
 
@@ -11,16 +20,28 @@ export type Post = {
   slug: string;
   title: string;
   excerpt: string;
+  /** Document title before the site name. Falls back to `title`. */
+  seoTitle?: string;
+  /** Meta and social description. Falls back to `excerpt`. */
+  seoDescription?: string;
   category: string;
   date: string;
   readTime: string;
   cover: string;
-  author: { name: string; role: string };
+  coverAlt?: string;
   tags: string[];
+  /** Slugs of articles to show after this one. */
+  related?: string[];
   body: PostBlock[];
 };
 
 export const posts: Post[] = [
+  aiPilotToProduction,
+  integratingAiWithErpCrm,
+  serverMigrationChecklist,
+  cloudCostOptimization,
+  applicationPerformanceOptimization,
+  applicationCloudSecurity,
   {
     slug: "the-quiet-cost-of-legacy-it",
     title: "What the old systems cost",
@@ -30,7 +51,6 @@ export const posts: Post[] = [
     date: "May 2, 2025",
     readTime: "9 min read",
     cover: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
-    author: { name: "Aarav Mehta", role: "Principal Consultant" },
     tags: ["Modernization", "Cost", "Architecture"],
     body: [
       { type: "p", text: "Most leadership teams underestimate what their old systems cost. The line on the budget, the licence, the hosting, the maintenance contract, is rarely the whole bill. The rest sits in teams, in quarters, and in decisions that never get made because the platform under them cannot take a change." },
@@ -73,7 +93,6 @@ export const posts: Post[] = [
     date: "April 18, 2025",
     readTime: "10 min read",
     cover: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
-    author: { name: "Sara Lindqvist", role: "Head of Security" },
     tags: ["SOC", "MDR", "MITRE ATT&CK"],
     body: [
       { type: "p", text: "Buying managed detection and response is one of the highest-stakes procurement decisions a security team makes. It's also one of the least transparent. Vendors compete on dashboards and brand recognition; the actual capability you're paying for is hidden two layers behind a salesperson." },
@@ -114,7 +133,6 @@ export const posts: Post[] = [
     date: "March 30, 2025",
     readTime: "8 min read",
     cover: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
-    author: { name: "Diego Romero", role: "Cloud Architect" },
     tags: ["Cloud", "Migration", "Playbook"],
     body: [
       { type: "p", text: "The riskiest part of a cloud migration is rarely the technology. It's the change around it. New on-call rotations, an unfamiliar bill, and a team that has run a data centre for a decade now asked to think in regions and IAM policies." },
@@ -147,7 +165,6 @@ export const posts: Post[] = [
     date: "March 12, 2025",
     readTime: "11 min read",
     cover: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80",
-    author: { name: "Priya Nair", role: "AI Engineering Lead" },
     tags: ["Agents", "RAG", "Evals"],
     body: [
       { type: "p", text: "Many production AI failures share the same root. Somebody treated the model as the product. The model is one part. The product is the system around it: what it can look up, which tools it can call, how you test a change, when a person has to step in, and whether you can see what it did." },
@@ -183,7 +200,6 @@ export const posts: Post[] = [
     date: "February 24, 2025",
     readTime: "7 min read",
     cover: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=80",
-    author: { name: "Mark Chen", role: "Platform Engineering" },
     tags: ["Internal tools", "DX", "Productivity"],
     body: [
       { type: "p", text: "Internal tools rarely get the budget they deserve, and almost always return it five times over. A two-week build that saves an operations team an hour a day pays back in a quarter. A platform that removes a recurring bottleneck pays back forever." },
@@ -201,13 +217,12 @@ export const posts: Post[] = [
   },
   {
     slug: "buying-vs-building-in-the-age-of-ai",
-    title: "When to buy an AI tool, and when to build one",
+    title: "When to buy a super intelligent tool, and when to build one",
     excerpt: "A way to decide when to use an off-the-shelf model, and when to build your own, before a year and a budget are gone.",
     category: "Strategy",
     date: "February 8, 2025",
     readTime: "8 min read",
     cover: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=80",
-    author: { name: "Aarav Mehta", role: "Principal Consultant" },
     tags: ["AI", "Strategy", "Build vs buy"],
     body: [
       { type: "p", text: "The default should be to integrate, not to build. Most teams underestimate what it takes to run their own model. The data pipeline, the test set, the on-call rotation, the safety reviews, and the cost as usage grows." },

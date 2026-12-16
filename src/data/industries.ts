@@ -21,10 +21,10 @@ export const industries: Industry[] = [
     titleAccent: "Manufacturing",
     short: "Software for jobs, stock, and purchasing.",
     long:
-      "Jobs, stock, and purchasing for a team that already runs sites and work orders. The same kind of software as BMS Portal.",
+      "Jobs, stock, and purchasing for a team that already runs sites and work orders. The same kind of software as Business Matrix Solutions.",
     overview: [
       "A plant or a field team already has jobs, parts, and purchase orders. The software has to follow that work.",
-      "We can build the same kind of system BMS Portal covers: sites, work orders, stock, and purchasing.",
+      "We can build the same kind of system Business Matrix Solutions covers: sites, work orders, schedules, stock, estimates, and invoices.",
       "The page stays on that work: jobs, parts, and purchase orders for a team that already runs them.",
     ],
     challenges: [

@@ -12,7 +12,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { aiServices, type AIService } from "@/data/ai";
 import { absoluteUrl, breadcrumbJsonLd, canonicalLink, faqJsonLd, serviceJsonLd } from "@/lib/seo";
-
+import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
 export const Route = createFileRoute("/ai/$slug")({
   loader: ({ params }) => {
     const service = aiServices.find((s) => s.slug === params.slug);
@@ -25,14 +25,15 @@ export const Route = createFileRoute("/ai/$slug")({
     const path = service ? `/ai/${service.slug}` : "/ai";
     return {
       meta: [
-        { title: `${service?.title ?? "AI"} services | Triodec` },
+        { title: `${service?.title ?? "Super intelligent"} services | Triodec` },
         { name: "description", content: service?.short ?? "" },
+        { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
         { property: "og:title", content: `${service?.title ?? ""} | Triodec` },
         { property: "og:description", content: service?.short ?? "" },
         { property: "og:url", content: absoluteUrl(path) },
         {
           "script:ld+json": serviceJsonLd({
-            name: service?.title ?? "AI",
+            name: service?.title ?? "Super intelligent",
             description: service?.short ?? "",
             url: absoluteUrl(path),
           }),
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/ai/$slug")({
           "script:ld+json": breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "AI", path: "/ai" },
-            { name: service?.title ?? "AI", path },
+            { name: service?.title ?? "Super intelligent", path },
           ]),
         },
       ],
@@ -52,7 +53,7 @@ export const Route = createFileRoute("/ai/$slug")({
   notFoundComponent: () => (
     <div className="grid min-h-screen place-items-center text-center">
       <div>
-        <div className="font-display text-5xl font-semibold">AI service not found</div>
+        <div className="font-display text-5xl font-semibold">Super intelligent service not found</div>
         <Link to="/ai" className="mt-6 inline-block text-primary hover:underline">
           Back to AI services
         </Link>

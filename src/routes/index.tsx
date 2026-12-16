@@ -12,24 +12,26 @@ import { ProcessTimeline } from "@/components/sections/ProcessTimeline";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { absoluteUrl, canonicalLink } from "@/lib/seo";
+import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
 
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Triodec. Software, cloud, and AI for teams that already have a business" },
+      { title: "Triodec. Software, cloud, and super intelligent for teams that already have a business" },
       {
         name: "description",
         content:
           "Triodec is an engineering studio. We build web platforms, internal tools, cloud systems, and AI that has to work inside the business you already run.",
       },
-      { property: "og:title", content: "Triodec. Software, cloud, and AI" },
+      { property: "og:title", content: "Triodec. Software, cloud, and super intelligent" },
       {
         property: "og:description",
         content:
           "An engineering studio for web platforms, internal tools, cloud, and AI that has to live inside an existing business.",
       },
       { property: "og:url", content: absoluteUrl("/") },
+      { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
     ],
     links: [canonicalLink("/")],
   }),
