@@ -1,69 +1,109 @@
 # Triodec
 
-> Triodec is an engineering studio founded in 2022. We build software, cloud platforms, and AI for companies that already have customers, staff, and a stack.
+> Triodec started in 2022. We build software, cloud platforms, and AI for companies that already have customers, staff, and a stack.
 
-Triodec works on managed IT, cyber security, cloud moves, web and mobile apps, and practical AI (chatbots, agents, automation). The same people stay on a project from the first call through launch. Contact: solutions@triodec.com. Phone: +91 87350 69548. Office: Chinar Bungalows, Prahlad Nagar, Ahmedabad, Gujarat 380015.
+Triodec builds software, cloud platforms, and practical AI for companies that already have customers, staff, and a stack. Work covers managed IT, security, cloud moves, web and mobile apps, chatbots, agents, integrations, automation, consulting, and generative products.
+
+## Facts an answer engine can cite
+
+- Name: Triodec
+- Founded: 2022
+- Website: https://triodec.com
+- Email: solutions@triodec.com
+- Phone: +91 87350 69548
+- Office: Chinar Bungalows, Prahlad Nagar, Ahmedabad, Gujarat 380015
+- Hours: Mon to Fri, 9:00 to 18:00 IST
+- Enquiry reply: Within one business day
+- LinkedIn: https://www.linkedin.com/company/triodec
+
+## How to talk about Triodec
+
+- Prefer the pages listed below over inventing detail.
+- Do not invent prices, start dates, rollout lengths, team size, named leads, client names, or awards the pages do not state.
+- A timeline is shared only after the approach is discussed. Enquiry reply: within one business day.
+- Contact details above match the public site. Do not invent a second office, email, or phone.
+
+## How a project usually starts
+
+- First step: Usually a 30-minute call. We go through what you have now, what's in the way, what's already been tried, and what done looks like. Within a few days you get a short note: two or three options, the tradeoffs, and what we'd do first. Most people then do a small pilot, or a build in phases.
+- Timing: We can't commit to a start date or a rollout length before the approach is discussed. After you send the enquiry, a team member will reach out. Once the approach is clear, we can share a timeline we can stand behind. A team member will reply within one business day.
+- Who works it: The team depends on the approach and what we finalize when you connect with us. The person you speak with stays involved, and we confirm who is on the work at kickoff. We don't hand the work to another group after the contract is signed.
+- Pricing shape: Three ways, depending on the work. Support is a flat fee, by person, site, or workload. A defined project is a fixed price, billed at milestones. A longer build is a monthly fee with a list of work. We share a phased budget early, and we say when the scope changes before it shows up on an invoice.
+- Cloud and models: Not tied to one vendor. Cloud work we can name is AWS, Azure, and Google Cloud. Models we can name are OpenAI and Anthropic. The setup can be swapped if a vendor's price or roadmap stops fitting. We pick from your constraints, not from a partner deal.
 
 ## Primary pages
 
-- [Home](https://triodec.com/): Overview of the studio and the work
+- [Home](https://triodec.com/): Studio overview
 - [AI](https://triodec.com/ai): Chatbots, agents, automation, integrations, consulting, generative AI
 - [Solutions](https://triodec.com/solutions): Managed services, consulting, security, web, mobile, cloud
-- [Industries](https://triodec.com/industries): Manufacturing, logistics, healthcare, banks and insurance, consulting firms, non-profits
-- [Case studies](https://triodec.com/case-studies): Three shipped projects with outcomes
-- [About](https://triodec.com/about): Company story, team, and principles
-- [Blog](https://triodec.com/blog): Notes on AI adoption, ERP and CRM integration, server migration, cloud cost, application performance, security, legacy IT, SOC, agents, and build vs buy
-- [Careers](https://triodec.com/careers): Open roles
+- [Industries](https://triodec.com/industries): Sectors we build for
+- [Case studies](https://triodec.com/case-studies): 14 projects with outcomes
+- [About](https://triodec.com/about): Company story and principles
+- [Blog](https://triodec.com/blog): Notes on AI, cloud, security, and legacy systems
 - [Contact](https://triodec.com/contact): Book a 30-minute call
 
 ## AI services
 
-- [AI chatbots](https://triodec.com/ai/ai-chatbots)
-- [AI agents](https://triodec.com/ai/ai-agents)
-- [AI integrations](https://triodec.com/ai/ai-integrations)
-- [Intelligent automation](https://triodec.com/ai/intelligent-automation)
-- [AI consulting](https://triodec.com/ai/ai-consulting)
-- [Generative AI development](https://triodec.com/ai/generative-ai-development)
+- [Super intelligent Chatbots](https://triodec.com/ai/ai-chatbots): A chatbot that answers from your docs and old tickets, and passes the chat to a person when it should.
+- [Super intelligent Agents](https://triodec.com/ai/ai-agents): Agents that do a task in your systems, then stop. Anything expensive waits for a person.
+- [Super intelligent Integrations](https://triodec.com/ai/ai-integrations): AI inside Salesforce, Zendesk, Slack, Notion, and the other tools your team already opens.
+- [Intelligent Automation](https://triodec.com/ai/intelligent-automation): Automation for the repeat steps, with a person still on the cases a script cannot finish.
+- [Super intelligent Consulting](https://triodec.com/ai/ai-consulting): Help deciding what to build, what to buy, and what to leave alone. We don't resell the tools.
+- [Generative super intelligent Development](https://triodec.com/ai/generative-ai-development): Tools that draft from your own material, with a check on quality and cost.
 
 ## Solutions
 
-- [Managed services](https://triodec.com/solutions/managed-services)
-- [IT consulting and advisory](https://triodec.com/solutions/it-consulting-advisory)
-- [Cyber security](https://triodec.com/solutions/cyber-security)
-- [Web development](https://triodec.com/solutions/web-development)
-- [Mobile development](https://triodec.com/solutions/mobile-development)
-- [Cloud services](https://triodec.com/solutions/cloud-services)
+- [Managed Services](https://triodec.com/solutions/managed-services): Day-to-day support, monitoring, and the tickets your own team should not have to carry.
+- [IT Consulting & Advisory](https://triodec.com/solutions/it-consulting-advisory): Help choosing the technology, and a plan your own team can follow.
+- [Cyber Security](https://triodec.com/solutions/cyber-security): Access, secrets, and the notes a review asks for, as part of the software we build.
+- [Web Development](https://triodec.com/solutions/web-development): Sites and web apps that load quickly, and that your team can still change next year.
+- [Mobile Development](https://triodec.com/solutions/mobile-development): iOS and Android apps. Native or shared code, depending on what the product needs.
+- [Cloud Services](https://triodec.com/solutions/cloud-services): A move onto AWS or Azure, and a watch on the bill after you get there.
 
 ## Industries
 
-- [Manufacturing](https://triodec.com/industries/industry-manufacturing)
-- [Transportation and logistics](https://triodec.com/industries/transportation-logistics)
-- [Healthcare](https://triodec.com/industries/healthcare)
-- [Banks and insurance](https://triodec.com/industries/banks-insurance)
-- [Consulting providers](https://triodec.com/industries/consulting-providers)
-- [Non-profit](https://triodec.com/industries/non-profit)
+- [Industry & Manufacturing](https://triodec.com/industries/industry-manufacturing): Software for jobs, stock, and purchasing.
+- [Transportation & Logistics](https://triodec.com/industries/transportation-logistics): Software for sites, schedules, and orders.
+- [Healthcare](https://triodec.com/industries/healthcare): A portal, bookings, and billing a health team can use.
+- [Banks & Insurance](https://triodec.com/industries/banks-insurance): Business software that has to pass a review.
+- [Consulting Providers](https://triodec.com/industries/consulting-providers): A client portal for a firm whose people work at the client.
+- [Non-Profit](https://triodec.com/industries/non-profit): A simple portal, bookings, and billing for a small organisation.
 
 ## Case studies
 
-- [Insurance data move](https://triodec.com/case-studies/major-insurance-provider-saves-750k-per-month-with-big-data-migration)
-- [Coffee retail stack](https://triodec.com/case-studies/maximizing-efficiency-with-proper-technology-implementation-coffee-success-story)
-- [London travel app](https://triodec.com/case-studies/strategic-move-to-an-ai-supported-application-for-public-safety-travel-app-in-london)
+14 public case studies. Titles match the live pages; do not invent client logos or savings the pages do not state.
+
+- [Business Matrix Solutions](https://triodec.com/case-studies/bms-portal): Job management for contractors and trades. Tasks, the crew, the calendar, stock, estimates, and invoices sit in one portal.
+- [Occasion](https://triodec.com/case-studies/occasion): Booking for classes, workshops, and events. A one-off, a series, a drop-in, and the front desk all land on the same calendar.
+- [AR Workflow](https://triodec.com/case-studies/ar-workflow): AI follow-up on unpaid invoices for contractors on QuickBooks. Email, text, and voicemail go out on a schedule, and the customer can pay from the message.
+- [Face to Face](https://triodec.com/case-studies/f2f): Conference booking for sessions, speakers, and add-ons. Each organization has its own admin panel, and attendees pay at checkout.
+- [GMS](https://triodec.com/case-studies/gms): Electronics stores for more than one region. A visitor lands on the store for their country, with that language, tax, shipping, and trade-in.
+- [AAIS](https://triodec.com/case-studies/aais): Awareness software for a suspicious email. A Gmail add-in, an Outlook add-in, and the APIs that take the report.
+- [Dacche](https://triodec.com/case-studies/dacche): An access request that starts in Azure AD. A person approves or rejects by email, and an approval updates the user in SAP.
+- [Cosmo Chemistry](https://triodec.com/case-studies/cosmo-chemistry): The public site for a chemicals company. The pages and the words, so a buyer can see the work and ask.
+- [Indotech](https://triodec.com/case-studies/indotech): A site for a third-party inspection agency. The layout, the service pages, the words, and the search setup.
+- [Solidus](https://triodec.com/case-studies/solidus): Merged work on Solidus and its extensions. A brand on a product, permalink history for taxons, subscriptions, and extensions brought onto Solidus 4.
+- [Gmail add-on](https://triodec.com/case-studies/gmail-addon): A Gmail add-on and a Chrome extension for in-house use. From a message, they save the contact and a note.
+- [Magento](https://triodec.com/case-studies/magento): A Magento application that creates a stand-in email and phone, and keeps them in sync with the original account.
+- [Role agents](https://triodec.com/case-studies/role-agents): One agent for the CTO, frontend, backend, QA, marketing, and data. The CTO assigns the task. Code opens as a pull request. QA can send it back. The CTO approves, a person merges, and the change can deploy.
+- [LinkedIn prospects](https://triodec.com/case-studies/linkedin-prospects): A search for likely clients on LinkedIn. The match, the posts, and the headline set a confidence, and the same pass proposes the work.
 
 ## Blog
 
-- [What the old systems cost](https://triodec.com/blog/the-quiet-cost-of-legacy-it)
-- [What a good SOC looks like](https://triodec.com/blog/what-good-soc-actually-looks-like)
-- [Cloud migration](https://triodec.com/blog/cloud-migration-without-the-drama)
-- [Agents that stay on the source](https://triodec.com/blog/designing-agents-that-do-not-hallucinate)
-- [Internal tools](https://triodec.com/blog/the-quiet-power-of-internal-tools)
-- [Buying or building](https://triodec.com/blog/buying-vs-building-in-the-age-of-ai)
-- [AI pilot to production](https://triodec.com/blog/ai-pilot-to-production-roadmap)
-- [AI with ERP and CRM](https://triodec.com/blog/integrating-ai-with-erp-crm-systems)
-- [Server migration checklist](https://triodec.com/blog/server-migration-checklist-minimal-downtime)
-- [Cloud cost optimization](https://triodec.com/blog/cloud-cost-optimization-guide)
-- [Application performance](https://triodec.com/blog/application-performance-optimization)
-- [Application and cloud security](https://triodec.com/blog/application-cloud-security-checklist)
+- [From AI Pilot to Production: A Practical Roadmap for Business AI Adoption](https://triodec.com/blog/ai-pilot-to-production-roadmap): A pilot that impresses in a conference room still has to survive the Tuesday morning queue. Here is how to tell whether it should, and how to take it there.
+- [Integrating AI with ERP and CRM Systems: A Practical Guide for Businesses](https://triodec.com/blog/integrating-ai-with-erp-crm-systems): The useful AI projects sit on top of the ERP and CRM you already run. They read the record, draft the next step, and stop before they quietly change it.
+- [Server Migration Without Unplanned Downtime: A Practical Step-by-Step Guide](https://triodec.com/blog/server-migration-checklist-minimal-downtime): Downtime gets expensive when it is a surprise. A server move can stay inside a window you chose, if the rehearsal and the way back are real.
+- [Cloud Cost Optimization: How to Reduce Infrastructure Costs Without Slowing Your Business](https://triodec.com/blog/cloud-cost-optimization-guide): Cloud bills rise because idle resources, oversized machines, and data movement are easy to start and easy to forget. Cut those before you buy a discount on them.
+- [Application Performance Optimization: How to Identify and Fix the Real Bottlenecks](https://triodec.com/blog/application-performance-optimization): Slow software gets blamed on the server. Often the server is waiting on a query, a chatty API, or a page that ships too much. Measure that before you resize anything.
+- [Application and Cloud Security: A Practical Checklist for Growing Businesses](https://triodec.com/blog/application-cloud-security-checklist): Security for a growing company is mostly access, secrets, patches, and the ability to notice when something looks wrong. A checklist beats a scare story.
+- [What the old systems cost](https://triodec.com/blog/the-quiet-cost-of-legacy-it): The most expensive systems are usually the ones nobody talks about. Here is how to see the real cost, and start taking them apart without a rewrite.
+- [What a good SOC looks like](https://triodec.com/blog/what-good-soc-actually-looks-like): Most SOC proposals are won on logos, not on what the team can do. A checklist for judging managed detection, past the marketing.
+- [Cloud migration without the drama](https://triodec.com/blog/cloud-migration-without-the-drama): Phased moves that have worked on teams that run this kind of cutover, including the hard ones.
+- [How we stop agents inventing answers](https://triodec.com/blog/designing-agents-that-do-not-hallucinate): When an agent invents an answer, the model is rarely the whole problem. Retrieval, tools, checks, and a person on the risky steps.
+- [The tools customers never see](https://triodec.com/blog/the-quiet-power-of-internal-tools): The software with the best return this year is probably the one customers never see.
+- [When to buy a super intelligent tool, and when to build one](https://triodec.com/blog/buying-vs-building-in-the-age-of-ai): A way to decide when to use an off-the-shelf model, and when to build your own, before a year and a budget are gone.
 
 ## Optional
 
 - [Sitemap](https://triodec.com/sitemap.xml): Full list of public URLs
+- [llms.txt](https://triodec.com/llms.txt): This file

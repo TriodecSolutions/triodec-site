@@ -11,50 +11,9 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Stagger, StaggerItem, Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { aiServices } from "@/data/ai";
+import { faqs } from "@/data/faqs";
 import { absoluteUrl, breadcrumbJsonLd, canonicalLink, faqJsonLd } from "@/lib/seo";
 import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
-const questions = [
-  {
-    q: "How does a first project start?",
-    a: "A 30-minute call. We go through how it works today, what's stuck, and what you've already tried. Within a few days you get a short note: a couple of options, the tradeoffs, and what we'd do first.",
-  },
-  {
-    q: "How soon can we start?",
-    a: "We can't commit to a start date or a rollout length before the approach is discussed. After you send the enquiry, a team member will reach out. Once the approach is clear, we can share a timeline we can stand behind. A team member will reply within one business day.",
-  },
-  {
-    q: "Who does the work?",
-    a: "The team depends on the approach and what we finalize when you connect with our team. The person you speak with stays involved. We don't hand the work to another group after the contract is signed.",
-  },
-  {
-    q: "What does it cost?",
-    a: "It depends on the shape of the work. Managed support is a flat rate. A defined project is a fixed price, billed at milestones. A longer build is a monthly retainer with a backlog we agree. We show a phased budget early, and we say so before a change becomes an invoice.",
-  },
-  {
-    q: "Are you tied to one cloud or one model?",
-    a: "No. We have shipped on AWS, and Azure. We can change the model later. The recommendation follows your constraints, not a reseller deal.",
-  },
-  {
-    q: "Can you work with our security reviews?",
-    a: "Yes. When a project has to pass a review, we can write the diagrams and notes a reviewer asks for. Name a standard only if that project had to meet it.",
-  },
-  {
-    q: "We tried this before and it didn't stick.",
-    a: "Usually there was no check on the answers, nobody watching it after launch, and no owner. We treat those as part of the build, and we can stay on so the answers don't get worse over time.",
-  },
-  {
-    q: "Can you work next to our team?",
-    a: "Yes. Most projects sit beside an in-house team or another vendor. We write down what we build. At the end, your team can run it.",
-  },
-  {
-    q: "What happens after it goes live?",
-    a: "You can take it in-house, or we can stay on. If we stay, that covers monitoring, being on call, updates, and a look every few months at what should change.",
-  },
-  {
-    q: "What if we don't know what we need yet?",
-    a: "That's a normal start. We begin with the problem, then a short note: a plan and a small test of the riskiest piece. If you stop there, you keep the notes.",
-  },
-];
 
 export const Route = createFileRoute("/ai/")({
   head: () => ({
@@ -65,7 +24,7 @@ export const Route = createFileRoute("/ai/")({
       { property: "og:title", content: "Super intelligent. Triodec" },
       { property: "og:description", content: "Chatbots, agents, and automation built on your own data, with a person on the steps that can go wrong." },
       { property: "og:url", content: absoluteUrl("/ai") },
-      { "script:ld+json": faqJsonLd(questions) },
+      { "script:ld+json": faqJsonLd(faqs) },
       {
         "script:ld+json": breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -133,8 +92,8 @@ function AIHub() {
                 <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
                   <div className="grid grid-cols-3 gap-3">
                     <div className="text-center">
-                      <div className="font-display text-2xl font-semibold text-foreground">6 wks</div>
-                      <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Usual first launch</div>
+                      <div className="font-display text-2xl font-semibold text-foreground">First</div>
+                      <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Approach, then a timeline</div>
                     </div>
                     <div className="text-center">
                       <div className="font-display text-2xl font-semibold text-foreground">100%</div>
@@ -185,7 +144,7 @@ function AIHub() {
       <VendorStack />
       <CaseStudiesRow />
       <FAQ
-        items={questions}
+        items={faqs}
         eyebrow="Questions"
         title={<>Questions we get <span className="text-gradient-brand">before a project.</span></>}
         lead="Timing, cost, security, and what happens after it goes live."

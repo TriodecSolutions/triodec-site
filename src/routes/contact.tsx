@@ -14,9 +14,9 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact Triodec | Book a 30-minute call" },
-      { name: "description", content: "A short note is enough. What the problem is, and when you need it. An engineer replies within a business day." },
+      { name: "description", content: "A short note is enough. What the problem is, and when you need it. A team member replies within a business day." },
       { property: "og:title", content: "Contact Triodec" },
-      { property: "og:description", content: "Book a 30-minute call. We reply within one business day, usually sooner." },
+      { property: "og:description", content: "Book a 30-minute call. We reply within one business day." },
       { property: "og:url", content: absoluteUrl("/contact") },
       { "script:ld+json": faqJsonLd(faqs) },
     ],
@@ -33,7 +33,7 @@ const expectations = [
   },
   {
     icon: MessageSquare,
-    title: "An engineer writes back",
+    title: "A team member writes back",
     desc: "The first reply comes from someone who can scope the problem. The same person tends to stay on the work.",
   },
   {
@@ -62,7 +62,7 @@ function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title={<>Tell us about <span className="text-gradient-brand">the problem.</span></>}
-        lead="A short note is enough. What the problem is, and when you need it. An engineer replies within a business day. No slide deck."
+        lead="A short note is enough. What the problem is, and when you need it. A team member replies within a business day. No slide deck."
       />
 
       <ContactForm />

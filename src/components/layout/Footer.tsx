@@ -33,7 +33,7 @@ export function Footer() {
 
           <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--border)] md:grid-cols-3">
             {[
-              { k: "01", t: "Within one business day", d: "An engineer replies. A few questions about the work, not a stack of meeting invites." },
+              { k: "01", t: "Within one business day", d: "A team member replies. A few questions about the work, not a stack of meeting invites." },
               { k: "02", t: "A 30-minute call", d: "How it works today, what's stuck, and what you've already tried." },
               { k: "03", t: "A short note back", d: "A couple of options, the tradeoffs, and what we'd do first. You can keep it either way." },
             ].map((s, i) => (
