@@ -23,23 +23,33 @@
   <url><loc>https://triodec.com/industries/consulting-providers</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/industries/non-profit</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/case-studies</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://triodec.com/case-studies/major-insurance-provider-saves-750k-per-month-with-big-data-migration</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://triodec.com/case-studies/maximizing-efficiency-with-proper-technology-implementation-coffee-success-story</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://triodec.com/case-studies/strategic-move-to-an-ai-supported-application-for-public-safety-travel-app-in-london</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/bms-portal</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/occasion</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/ar-workflow</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/f2f</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/gms</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/aais</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/dacche</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/cosmo-chemistry</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/indotech</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/solidus</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/gmail-addon</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/magento</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/role-agents</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/case-studies/linkedin-prospects</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://triodec.com/blog/the-quiet-cost-of-legacy-it</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://triodec.com/blog/what-good-soc-actually-looks-like</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://triodec.com/blog/cloud-migration-without-the-drama</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://triodec.com/blog/designing-agents-that-do-not-hallucinate</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://triodec.com/blog/the-quiet-power-of-internal-tools</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://triodec.com/blog/buying-vs-building-in-the-age-of-ai</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/blog/ai-pilot-to-production-roadmap</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/blog/integrating-ai-with-erp-crm-systems</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/blog/server-migration-checklist-minimal-downtime</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/blog/cloud-cost-optimization-guide</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/blog/application-performance-optimization</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/blog/application-cloud-security-checklist</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://triodec.com/careers</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/blog/the-quiet-cost-of-legacy-it</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/blog/what-good-soc-actually-looks-like</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/blog/cloud-migration-without-the-drama</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/blog/designing-agents-that-do-not-hallucinate</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/blog/the-quiet-power-of-internal-tools</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://triodec.com/blog/buying-vs-building-in-the-age-of-ai</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

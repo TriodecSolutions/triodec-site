@@ -9,7 +9,7 @@ export const faqs = [
   },
   {
     q: "Who does the work?",
-    a: "The team depends on the approach and what we finalize when you connect with our team. The person you speak with stays involved. We don't hand the work to another group after the contract is signed.",
+    a: "The team depends on the approach and what we finalize when you connect with us. The person you speak with stays involved, and we confirm who is on the work at kickoff. We don't hand the work to another group after the contract is signed.",
   },
   {
     q: "How do you charge?",
@@ -17,7 +17,7 @@ export const faqs = [
   },
   {
     q: "Are you tied to one cloud or one model?",
-    a: "No. Cloud work we can name is AWS and Azure. Models we can name are OpenAI and Anthropic. The setup can be swapped if a vendor's price or roadmap stops fitting. We pick from your constraints, not from a partner deal.",
+    a: "No. Cloud work we can name is AWS, Azure, and Google Cloud. Models we can name are OpenAI and Anthropic. The setup can be swapped if a vendor's price or roadmap stops fitting. We pick from your constraints, not from a partner deal.",
   },
   {
     q: "Can you handle compliance?",
