@@ -18,13 +18,13 @@ export function ProcessTimeline() {
         <Reveal>
           <div className="editorial-eyebrow">How a project runs</div>
           <h2 className="display-section mt-5 max-w-[18ch] text-ink-deep">
-            Same people,
+            Five steps
             <br />
-            <span className="text-gradient-brand">start to finish.</span>
+            <span className="text-gradient-brand">to launch.</span>
           </h2>
           <p className="lede mt-8">
-            The engineer on the first call is still on the project months later.
-            We don't pass you to another team after the contract is signed.
+            A project moves through discovery, design, building, deployment,
+            and ongoing support.
           </p>
         </Reveal>
 
