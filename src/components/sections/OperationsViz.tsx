@@ -4,11 +4,11 @@ import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 
 const agents = [
-  { name: "job-runner", status: "Running", tone: "ok" as const, meta: "A job in progress" },
-  { name: "support-bot", status: "Running", tone: "ok" as const, meta: "Answers from your docs" },
-  { name: "deploy", status: "Deploying", tone: "warn" as const, meta: "A release going out" },
-  { name: "doc-reader", status: "Idle", tone: "muted" as const, meta: "Waiting for the next file" },
-  { name: "billing-check", status: "Running", tone: "ok" as const, meta: "A bill being checked" },
+  { name: "job-runner", status: "Running", tone: "ok" as const, meta: "Example · a job in progress" },
+  { name: "support-bot", status: "Running", tone: "ok" as const, meta: "Example · answers from your docs" },
+  { name: "deploy", status: "Deploying", tone: "warn" as const, meta: "Example · a release going out" },
+  { name: "doc-reader", status: "Idle", tone: "muted" as const, meta: "Example · waiting for the next file" },
+  { name: "billing-check", status: "Running", tone: "ok" as const, meta: "Example · a bill being checked" },
 ];
 
 const tools = [
@@ -19,11 +19,11 @@ const tools = [
 ];
 
 const events = [
-  { t: "Job", txt: "A job finished." },
-  { t: "Deploy", txt: "A deploy went out." },
-  { t: "Support", txt: "A question went to a person." },
-  { t: "Release", txt: "A release went out in stages." },
-  { t: "Review", txt: "One item is waiting for a person." },
+  { t: "Example", txt: "A job finished." },
+  { t: "Example", txt: "A deploy went out." },
+  { t: "Example", txt: "A question went to a person." },
+  { t: "Example", txt: "A release went out in stages." },
+  { t: "Example", txt: "One item is waiting for a person." },
 ];
 
 export function OperationsViz() {
@@ -47,8 +47,8 @@ export function OperationsViz() {
           </Reveal>
           <Reveal className="lg:col-span-4 lg:col-start-9">
             <p className="lede">
-              An illustration of a screen after a system ships: jobs, deploys,
-              and a question that needs a person.
+              An example of the screen after a system ships: jobs, deploys, and
+              a question that needs a person. The numbers here are samples.
             </p>
           </Reveal>
         </div>
@@ -66,16 +66,16 @@ export function OperationsViz() {
                     <Sparkles className="size-4" />
                   </span>
                   <div>
-                    <div className="text-sm font-semibold text-foreground">Operations overview</div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Jobs · Deploys · A question for a person</div>
+                    <div className="text-sm font-semibold text-foreground">Example screen</div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Example · Jobs · Deploys · A question for a person</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 text-[11px]">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-1 font-medium text-emerald-700">
-                    <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse-soft" /> Running
+                    <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse-soft" /> Example
                   </span>
                   <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2 py-1 font-medium text-primary">
-                    <Gauge className="size-3" /> Overview
+                    <Gauge className="size-3" /> Sample view
                   </span>
                 </div>
               </div>
@@ -85,8 +85,8 @@ export function OperationsViz() {
                 {/* Left: Agents */}
                 <div className="lg:col-span-4">
                   <div className="mb-3 flex items-center justify-between">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Jobs</div>
-                    <span className="text-[10px] text-muted-foreground">Status</span>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Example jobs</div>
+                    <span className="text-[10px] text-muted-foreground">Sample</span>
                   </div>
                   <div className="space-y-2">
                     {agents.map((a) => (
@@ -126,7 +126,7 @@ export function OperationsViz() {
 
                 {/* Center: Flow graph */}
                 <div className="relative lg:col-span-4">
-                  <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Flow</div>
+                  <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Example flow</div>
                   <div className="relative h-[340px] overflow-hidden rounded-2xl border border-border/60 bg-gradient-soft">
                     <svg viewBox="0 0 300 340" className="absolute inset-0 h-full w-full">
                       <defs>
@@ -191,9 +191,9 @@ export function OperationsViz() {
                 {/* Right: Event stream */}
                 <div className="lg:col-span-4">
                   <div className="mb-3 flex items-center justify-between">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Activity</div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Example log</div>
                     <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
-                      <Activity className="size-3" /> recent
+                      <Activity className="size-3" /> sample
                     </span>
                   </div>
                   <div className="space-y-2">
@@ -215,8 +215,11 @@ export function OperationsViz() {
 
               {/* Footer strip */}
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4 text-[11px] text-muted-foreground">
-                <span className="font-mono">Jobs · Deploys · A question for a person</span>
-                <span>Jobs, releases, and items waiting for review</span>
+                <span className="font-mono">Example · Jobs · Deploys · A question for a person</span>
+                <span className="inline-flex items-center gap-3">
+                  <span><span className="text-foreground font-semibold">Example</span> screen</span>
+                  <span><span className="text-foreground font-semibold">Sample</span> view</span>
+                </span>
               </div>
             </div>
           </div>

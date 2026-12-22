@@ -5,19 +5,19 @@ import { AtmosphereLayer } from "@/components/system-visuals/AtmosphereLayer";
 const points = [
   {
     title: "Started in 2022",
-    text: "Triodec began in 2022, building software, cloud platforms, and AI.",
+    text: "Triodec builds software, cloud platforms, and AI for a company that already has customers, staff, and a stack.",
   },
   {
     title: "The same people",
-    text: "The person on the first call stays involved in the work from start to finish.",
+    text: "The person on the first call stays on the work. We don't pass you to another group after the contract is signed.",
   },
   {
     title: "A reply within one business day",
-    text: "Send a short note about the work. A team member replies within one business day.",
+    text: "Send a short note about the work. An engineer writes back within one business day.",
   },
   {
     title: "The approach comes first",
-    text: "We share a timeline, and confirm who will do the work, once the approach is agreed.",
+    text: "A timeline and who will do the work are shared after the approach is discussed. We don't commit to either before that.",
   },
 ];
 
@@ -30,16 +30,19 @@ export function ExperienceEditorial() {
           <Reveal className="lg:col-span-5">
             <div className="editorial-eyebrow">Company started in 2022</div>
             <h2 className="display-section mt-5 text-ink-deep">
-              The people you meet
+              The team you meet.
               <br />
-              <span className="text-gradient-brand">stay on the work.</span>
+              Stays to build it.
+              <br />
+              <span className="text-gradient-brand">Software that fits.</span>
             </h2>
             <p className="lede mt-8">
-              We build software, cloud systems, and AI.
+              Triodec started in 2022. The job is software, cloud, and AI that
+              has to sit inside a business you already run.
             </p>
             <p className="lede mt-4">
-              We write down who owns the system, what to do when something
-              breaks, and how your team can run it after handover.
+              Who owns it, what breaks, and whether someone else can operate it
+              after we leave.
             </p>
           </Reveal>
 

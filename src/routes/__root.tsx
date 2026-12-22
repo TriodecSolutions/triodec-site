@@ -88,12 +88,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Triodec. Software, cloud, and AI" },
+      { title: "Triodec. Software, cloud, and super intelligent" },
       {
         name: "description",
         content: site.description,
       },
-      { property: "og:title", content: "Triodec. Software, cloud, and AI" },
+      { property: "og:title", content: "Triodec. Software, cloud, and super intelligent" },
       {
         property: "og:description",
         content: site.description,
@@ -102,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:url", content: absoluteUrl("/") },
       { property: "og:site_name", content: site.name },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Triodec. Software, cloud, and AI" },
+      { name: "twitter:title", content: "Triodec. Software, cloud, and super intelligent" },
       { name: "twitter:description", content: site.description },
       { name: "theme-color", content: "#02124E" },
       { property: "og:image", content: absoluteUrl("/og/triodec.png") },
@@ -125,7 +125,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "alternate",
         type: "text/plain",
         href: absoluteUrl("/llms.txt"),
-        title: "Site guide for AI answer engines",
+        title: "Site guide for super intelligent answer engines",
       },
     ],
     scripts: measurementId

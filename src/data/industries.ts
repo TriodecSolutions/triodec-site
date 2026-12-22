@@ -186,9 +186,9 @@ export const industries: Industry[] = [
     titleAccent: "Non-Profit",
     short: "A simple portal, bookings, and billing for a small organisation.",
     long:
-      "An organisation can use a simple portal, bookings, and billing. The same kind of software as a business that already runs.",
+      "A small organisation can use a simple portal, bookings, and billing. The same kind of software as a business that already runs.",
     overview: [
-      "An organisation already has people to book, events to run, and bills to send.",
+      "A small organisation already has people to book, events to run, and bills to send.",
       "A simple portal, bookings, and billing can cover that work.",
       "A small team can run the screen: who signed up, what is booked, and what was billed.",
     ],

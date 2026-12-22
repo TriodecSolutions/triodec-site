@@ -97,7 +97,7 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-2 gap-12 lg:col-span-8 lg:grid-cols-4">
-            <FooterCol title="AI" items={aiServices.slice(0, 6).map((s) => ({ label: s.title.replace(/super intelligent/gi, "AI"), to: "/ai/$slug", slug: s.slug }))} />
+            <FooterCol title="Super intelligent" items={aiServices.slice(0, 6).map((s) => ({ label: s.title, to: "/ai/$slug", slug: s.slug }))} />
             <FooterCol title="Engineering" items={solutions.slice(0, 6).map((s) => ({ label: s.title, to: "/solutions/$slug", slug: s.slug }))} />
             <FooterCol title="Industries" items={industries.slice(0, 6).map((i) => ({ label: i.title, to: "/industries/$slug", slug: i.slug }))} />
             <div>

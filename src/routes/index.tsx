@@ -18,13 +18,13 @@ import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Triodec. Software, cloud, and AI for businesses that are already running" },
+      { title: "Triodec. Software, cloud, and super intelligent for teams that already have a business" },
       {
         name: "description",
         content:
-          "Triodec is an engineering studio. We build web platforms, internal tools, cloud systems, and AI that work with the systems your business uses.",
+          "Triodec is an engineering studio. We build web platforms, internal tools, cloud systems, and AI that has to work inside the business you already run.",
       },
-      { property: "og:title", content: "Triodec. Software, cloud, and AI" },
+      { property: "og:title", content: "Triodec. Software, cloud, and super intelligent" },
       {
         property: "og:description",
         content:
