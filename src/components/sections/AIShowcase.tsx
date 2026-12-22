@@ -10,7 +10,7 @@ type Solution = { slug: string; title: string; tag: string; one: string; icon: t
 const solutions: Solution[] = [
   { slug: "ai-chatbots", title: "Support chat that closes tickets.", tag: "Conversational", one: "Answers from your own docs. A person takes over when the question gets odd.", icon: Bot },
   { slug: "ai-agents", title: "Agents that do a task, then stop.", tag: "Agentic", one: "They can call your tools. Anything expensive or hard to undo waits for a person.", icon: BrainCircuit },
-  { slug: "ai-integrations", title: "Inside the apps you already pay for.", tag: "Native", one: "Salesforce, Zendesk, Slack, Notion. Same login your team has today.", icon: Plug },
+  { slug: "ai-integrations", title: "Inside the apps your team uses.", tag: "Native", one: "Salesforce, Zendesk, Slack, Notion. Same login your team has today.", icon: Plug },
   { slug: "intelligent-automation", title: "Automation for steps that keep changing.", tag: "Automated", one: "Work that a fixed script usually breaks in the second week.", icon: Workflow },
 ];
 
@@ -33,8 +33,8 @@ export function AIShowcase() {
           </Reveal>
           <Reveal className="lg:col-span-4 lg:col-start-9">
             <p className="lede">
-              Pick one problem. We add the next one after people are using the
-              first.
+              Start with one problem. Once your team is using that solution,
+              we can take on the next task.
             </p>
           </Reveal>
         </div>
@@ -61,7 +61,7 @@ export function AIShowcase() {
                 <div className="relative mt-10 grid gap-3">
                   {[
                     { who: "user", t: "How do I refund order #38219?" },
-                    { who: "agent", t: "Refunding $48.20 to original payment. Customer notified. Ticket closed." },
+                    { who: "agent", t: "Refunding the order to the original payment method. Customer notified. Ticket closed." },
                   ].map((m, i) => (
                     <motion.div
                       key={i}

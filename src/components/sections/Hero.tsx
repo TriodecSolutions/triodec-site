@@ -33,9 +33,9 @@ export function Hero() {
               transition={{ duration: 1.1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="display-hero-sm mt-7 text-ink-deep"
             >
-              Software for the work{" "}
+              Software, cloud, and AI{" "}
               <span className="text-gradient-brand">
-                your team already does
+                for the business you run
               </span>
               .
             </motion.h1>
@@ -46,9 +46,8 @@ export function Hero() {
               transition={{ duration: 0.9, delay: 0.35 }}
               className="mt-7 max-w-[58ch] text-[17px] leading-[1.7] text-ink-deep/65 mx-auto lg:mx-0"
             >
-              Web platforms, internal tools, cloud, and AI that has to sit
-              inside a business you already run. Same people from the first
-              call through the launch.
+              We build web platforms, internal tools, cloud systems, and AI
+              that work with the systems your business uses.
             </motion.p>
 
             <motion.div
