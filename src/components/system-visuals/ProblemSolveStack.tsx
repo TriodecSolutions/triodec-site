@@ -207,7 +207,7 @@ function PainCard({ pain, index, reduce }: { pain: Pain; index: number; reduce: 
                 className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.2em] text-amber-600"
               >
                 <AlertTriangle className="size-2.5" />
-                pain
+                issue
               </motion.span>
             )}
           </AnimatePresence>
