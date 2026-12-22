@@ -4,8 +4,10 @@ import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { caseStudies } from "@/data/case-studies";
 
-export function CaseStudiesRow({ limit = 4 }: { limit?: number }) {
-  const items = caseStudies.slice(0, limit);
+export function CaseStudiesRow({ limit = 4, slugs }: { limit?: number; slugs?: string[] }) {
+  const items = slugs
+    ? slugs.flatMap((slug) => caseStudies.filter((study) => study.slug === slug))
+    : caseStudies.slice(0, limit);
   const [featured, ...rest] = items;
   if (!featured) return null;
 

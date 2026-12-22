@@ -18,10 +18,11 @@ import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
 export const Route = createFileRoute("/ai/")({
   head: () => ({
     meta: [
-      { title: "Super intelligent. Chatbots, agents, and automation | Triodec" },
-      { name: "description", content: "Chatbots, agents, integrations, and automation built on the data and the process you already have. A person stays on the steps that can go wrong." },
+      { title: "AI. Chatbots, agents, and automation | Triodec" },
+      { name: "description", content: "Chatbots, agents, integrations, and automation built on your data and the process your team follows. A person stays on the steps that can go wrong." },
       { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
-      { property: "og:title", content: "Super intelligent. Triodec" },
+      { property: "og:title", content: "AI. Triodec" },
+      { name: "twitter:title", content: "AI. Triodec" },
       { property: "og:description", content: "Chatbots, agents, and automation built on your own data, with a person on the steps that can go wrong." },
       { property: "og:url", content: absoluteUrl("/ai") },
       { "script:ld+json": faqJsonLd(faqs) },
@@ -42,7 +43,7 @@ function AIHub() {
     <>
       <PageHeader
         eyebrow="AI"
-        title={<>Super intelligent for work <span className="text-gradient-brand">you already do.</span></>}
+        title={<>AI for the work <span className="text-gradient-brand">you do.</span></>}
         lead="Chatbots, agents, and the automation around them. We start from the data and the process you have. A person stays on the steps that can go wrong."
       >
         <Container className="!px-0"><Breadcrumbs items={[{ label: "AI" }]} /></Container>
@@ -70,7 +71,7 @@ function AIHub() {
                   a case nobody wrote down. If the system invents an answer and someone senior sees it, the project stops.
                 </p>
                 <p>
-                  We start with the data you have and the steps people already follow. An answer has to point at your
+                  We start with the data you have and the steps people follow. An answer has to point at your
                   own material. We check a set of real questions before a release. If the system is not sure, a person gets it.
                 </p>
                 <p>
@@ -83,8 +84,8 @@ function AIHub() {
                 <div className="rounded-3xl border border-primary/20 bg-primary-soft p-6 md:p-7">
                   <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">What we mean by live</div>
                   <ul className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/85">
-                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Answers come from your data, not a generic chat window with your logo.</li>
-                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> We check the answers before anyone relies on them, not after the first bad one.</li>
+                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Answers come from your data and point back to that material.</li>
+                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> We check the answers against real questions before anyone relies on them.</li>
                     <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Cost, speed, and whether the answers are right are numbers you can see.</li>
                     <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> We are not tied to one model. We change it when the work or the contract says so.</li>
                   </ul>
@@ -92,8 +93,8 @@ function AIHub() {
                 <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
                   <div className="grid grid-cols-3 gap-3">
                     <div className="text-center">
-                      <div className="font-display text-2xl font-semibold text-foreground">First</div>
-                      <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Approach, then a timeline</div>
+                      <div className="font-display text-2xl font-semibold text-foreground">Approach</div>
+                      <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Agreed before a timeline</div>
                     </div>
                     <div className="text-center">
                       <div className="font-display text-2xl font-semibold text-foreground">100%</div>
@@ -116,7 +117,7 @@ function AIHub() {
           <SectionHeading
             eyebrow="The work"
             title={<>Six things <span className="text-gradient-brand">we take on.</span></>}
-            lead="Start with one problem. The others can wait until people are using the first."
+            lead="Start with one problem. Once your team is using that solution, we can take on the next task."
           />
           <Stagger className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {aiServices.map((s) => (
@@ -142,7 +143,7 @@ function AIHub() {
       </section>
 
       <VendorStack />
-      <CaseStudiesRow />
+      <CaseStudiesRow slugs={["ar-workflow", "role-agents"]} />
       <FAQ
         items={faqs}
         eyebrow="Questions"

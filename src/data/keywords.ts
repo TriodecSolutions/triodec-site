@@ -2,13 +2,12 @@ export type KeywordGroup = { label: string; keywords: string[] };
 
 export const aiKeywords: string[] = [
   "AI",
-  "super intelligent",
-  "super intelligent services",
+  "AI services",
   "AI development",
   "AI consulting",
-  "super intelligent chatbots",
-  "super intelligent agents",
-  "super intelligent automation",
+  "AI chatbots",
+  "AI agents",
+  "AI automation",
 ];
 
 const webDevelopment: string[] = [
