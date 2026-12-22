@@ -38,7 +38,7 @@ function SolutionsHub() {
     <>
       <PageHeader
         eyebrow="Solutions"
-        title={<>IT work, <span className="text-gradient-brand">from support to the next build.</span></>}
+        title={<>IT work, <span className="text-gradient-brand">done by a small team.</span></>}
         lead="Support, advice, security, web, mobile, and cloud. Start with the one you need. The same people can take on the rest later."
       />
 

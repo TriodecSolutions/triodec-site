@@ -18,7 +18,7 @@ export function SolutionsGrid({ limit }: { limit?: number }) {
                 Six kinds of <span className="text-gradient-brand">work.</span>
               </>
             }
-            lead="Start with the one you need. The same team can take on the rest later."
+            lead="Start with the one you need. The same small team can take on the rest later."
           />
           <Link
             to="/solutions"

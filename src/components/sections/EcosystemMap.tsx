@@ -12,22 +12,22 @@ export function EcosystemMap() {
           <Reveal className="lg:col-span-4">
             <div className="editorial-eyebrow">How a system is put together</div>
             <h2 className="display-section mt-5 text-ink-deep">
-              One
+              The whole system.
               <br />
-              <span className="text-gradient-brand">system.</span>
+              <span className="text-gradient-brand">We cover it.</span>
             </h2>
             <p className="lede mt-8">
-              We work across the application, the integrations that connect it,
-              the databases underneath, and the cloud it runs on.
+              An agent on top, something to coordinate it, the databases and
+              services underneath, and the cloud it runs in.
             </p>
             <ul className="mt-8 space-y-3 text-sm text-ink-deep/75">
               <li className="flex items-start gap-3">
                 <span className="mt-2 size-1.5 rounded-full bg-primary" />
-                We choose each part to fit the job.
+                We pick the pieces. You are not stuck with a bundle.
               </li>
               <li className="flex items-start gap-3">
                 <span className="mt-2 size-1.5 rounded-full bg-primary" />
-                Cloud work on AWS and Azure, alongside the systems you use today.
+                Cloud work on AWS and Azure, for a system that is already in place.
               </li>
               <li className="flex items-start gap-3">
                 <span className="mt-2 size-1.5 rounded-full bg-primary" />

@@ -8,9 +8,9 @@ import { motion } from "framer-motion";
 
 const items = [
   { icon: Code2, title: "Full-stack development", desc: "Customer sites, internal tools, and the APIs between them. Mostly React, Node, and Python.", span: "lg:col-span-7", visual: "fullstack" as const },
-  { icon: Cloud, title: "Cloud", desc: "Work on AWS and Azure, including the systems you use today. We watch the bill.", span: "lg:col-span-5", visual: "cloud" as const },
+  { icon: Cloud, title: "Cloud", desc: "Work on AWS and Azure, for a system that is already in place. We watch the bill.", span: "lg:col-span-5", visual: "cloud" as const },
   { icon: GitBranch, title: "DevOps", desc: "Pipelines and infrastructure as code, so a release is a normal Tuesday instead of an event.", span: "lg:col-span-5", visual: "devops" as const },
-  { icon: Brain, title: "AI", desc: "Chatbots and agents tied to your own data. We measure them before anyone relies on the answers.", span: "lg:col-span-7", visual: "ai" as const },
+  { icon: Brain, title: "Super intelligent", desc: "Chatbots and agents tied to your own data. We measure them before anyone relies on the answers.", span: "lg:col-span-7", visual: "ai" as const },
   { icon: Layers, title: "Platform", desc: "Shared login, deploy, and logging, so product teams stop rebuilding the same pieces.", span: "lg:col-span-4" },
   { icon: Plug, title: "Integrations", desc: "Salesforce, SAP, Workday, ServiceNow, and the custom APIs sitting between them.", span: "lg:col-span-4" },
   { icon: Smartphone, title: "Mobile", desc: "Apps for field staff and customers, including the hours they have no signal.", span: "lg:col-span-4" },
@@ -26,9 +26,9 @@ export function CapabilitiesGrid() {
           <Reveal className="lg:col-span-7">
             <div className="editorial-eyebrow">What we take on</div>
             <h2 className="display-section mt-5 text-ink-deep">
-              Built for
+              The work after
               <br />
-              <span className="text-gradient-brand">everyday use.</span>
+              <span className="text-gradient-brand">the demo ships.</span>
             </h2>
           </Reveal>
           <Reveal className="lg:col-span-4 lg:col-start-9">
@@ -206,7 +206,7 @@ function EmbeddedVisual({ kind }: { kind: "fullstack" | "cloud" | "ai" | "securi
             {[
               { t: "retrieve", v: "vendor_terms.pdf §4.2", c: "text-primary" },
               { t: "tool", v: "erp.match_lines(po=44213)", c: "text-emerald-600" },
-              { t: "verify", v: "amounts match · within tolerance", c: "text-ink-deep/55" },
+              { t: "verify", v: "delta=$0.00 · within tolerance", c: "text-ink-deep/55" },
               { t: "write", v: "post_journal(je=88471) ✓", c: "text-emerald-600" },
             ].map((r, i) => (
               <motion.div
