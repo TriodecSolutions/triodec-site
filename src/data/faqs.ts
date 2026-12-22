@@ -9,7 +9,7 @@ export const faqs = [
   },
   {
     q: "Who does the work?",
-    a: "The team depends on the approach and what we finalize when you connect with us. The person you speak with stays involved, and we confirm who is on the work at kickoff. We don't hand the work to another group after the contract is signed.",
+    a: "The team depends on the approach and what we finalize when you connect with us. The person you speak with stays involved, and we confirm who is on the work at kickoff.",
   },
   {
     q: "How do you charge?",
@@ -21,7 +21,7 @@ export const faqs = [
   },
   {
     q: "Can you handle compliance?",
-    a: "Yes. When a project has to pass a review, we can write the diagrams and notes a reviewer asks for. Name a standard only if that project had to meet it.",
+    a: "Yes. When a project has to pass a review, we can write the diagrams and notes a reviewer asks for.",
   },
   {
     q: "We tried AI and it didn't stick. What do you do differently?",

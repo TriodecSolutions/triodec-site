@@ -25,7 +25,7 @@ export const Route = createFileRoute("/ai/$slug")({
     const path = service ? `/ai/${service.slug}` : "/ai";
     return {
       meta: [
-        { title: `${service?.title ?? "Super intelligent"} services | Triodec` },
+        { title: `${service?.title ?? "AI"} services | Triodec` },
         { name: "description", content: service?.short ?? "" },
         { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
         { property: "og:title", content: `${service?.title ?? ""} | Triodec` },
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/ai/$slug")({
         { property: "og:url", content: absoluteUrl(path) },
         {
           "script:ld+json": serviceJsonLd({
-            name: service?.title ?? "Super intelligent",
+            name: service?.title ?? "AI",
             description: service?.short ?? "",
             url: absoluteUrl(path),
           }),
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/ai/$slug")({
           "script:ld+json": breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "AI", path: "/ai" },
-            { name: service?.title ?? "Super intelligent", path },
+            { name: service?.title ?? "AI", path },
           ]),
         },
       ],
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/ai/$slug")({
   notFoundComponent: () => (
     <div className="grid min-h-screen place-items-center text-center">
       <div>
-        <div className="font-display text-5xl font-semibold">Super intelligent service not found</div>
+        <div className="font-display text-5xl font-semibold">AI service not found</div>
         <Link to="/ai" className="mt-6 inline-block text-primary hover:underline">
           Back to AI services
         </Link>
@@ -229,7 +229,9 @@ function AIDetail() {
         flat
       />
 
-      <CaseStudiesRow />
+      <CaseStudiesRow
+        slugs={service.slug === "ai-agents" ? ["role-agents", "ar-workflow"] : ["ar-workflow", "role-agents"]}
+      />
       <CTABanner
         eyebrow="If this is the work"
         title={

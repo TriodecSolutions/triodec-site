@@ -12,7 +12,7 @@ export function VendorStack() {
             <SectionHeading
               eyebrow="Tools"
               title={<>Tools we <span className="text-gradient-brand">work with.</span></>}
-              lead="We don't resell these. We pick the one that fits the job."
+              lead="We choose the tool that fits the job."
               align="left"
             />
             <Reveal className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -32,9 +32,6 @@ export function VendorStack() {
                 </div>
               ))}
             </Reveal>
-            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-              We pick the one that fits the job.
-            </p>
           </div>
           <div className="lg:col-span-7">
             <Reveal>
