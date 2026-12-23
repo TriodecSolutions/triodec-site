@@ -29,7 +29,7 @@ const webDevelopment: string[] = [
   "affordable web development services",
   "e-commerce website development",
   "SaaS web application development",
-  "legacy web application modernization",
+  "legacy web application modernisation",
   "cloud-based web development for startups",
   "responsive website design and development",
   "progressive web apps development",
@@ -78,7 +78,7 @@ const digitalTransformation: string[] = [
   "digital transformation strategy",
   "business digital transformation",
   "enterprise transformation consulting",
-  "digital modernization consulting",
+  "digital modernisation consulting",
   "digital strategy consulting",
   "technology transformation services",
 ];
@@ -96,7 +96,7 @@ const cloudServices: string[] = [
   "Google Cloud services",
   "hybrid cloud migration",
   "multi-cloud strategy",
-  "cloud cost optimization",
+  "cloud cost optimisation",
 ];
 
 const erpSolutions: string[] = [
@@ -148,7 +148,7 @@ const ecommerce: string[] = [
   "mobile-first e-commerce website design",
   "enterprise e-commerce development USA",
   "affordable WooCommerce development agency",
-  "e-commerce conversion rate optimization services",
+  "e-commerce conversion rate optimisation services",
   "secure PCI-DSS compliant e-commerce development",
   "migration from Magento to Shopify Plus",
   "API-driven e-commerce headless CMS integration",

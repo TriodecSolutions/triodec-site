@@ -41,7 +41,7 @@ export const applicationCloudSecurity: Post = {
     },
     {
       type: "p",
-      text: "The OWASP Top 10 is a consensus list of the most serious web application risks, updated as the industry's data changes. The 2025 edition still puts broken access control first. Security misconfiguration moved up, and software supply chain failures expanded the older category about vulnerable components. You do not need to memorize ten labels to act on that. It means: check who can reach which record, check the defaults you left on, and check the libraries and build plugins you did not write. The [OWASP Top 10 project](https://owasp.org/www-project-top-ten/) is the list itself. Treat it as a backlog, not as a score.",
+      text: "The OWASP Top 10 is a consensus list of the most serious web application risks, updated as the industry's data changes. The 2025 edition still puts broken access control first. Security misconfiguration moved up, and software supply chain failures expanded the older category about vulnerable components. You do not need to memorise ten labels to act on that. It means: check who can reach which record, check the defaults you left on, and check the libraries and build plugins you did not write. The [OWASP Top 10 project](https://owasp.org/www-project-top-ten/) is the list itself. Treat it as a backlog, not as a score.",
     },
     { type: "h2", text: "Identity, MFA, and least privilege" },
     {
@@ -69,7 +69,7 @@ export const applicationCloudSecurity: Post = {
     },
     {
       type: "p",
-      text: "Authenticate every route that is not deliberately public. Authorize against the record, not only against the fact that a token was valid. Rate-limit authentication and anything expensive. The [OWASP API Security project](https://owasp.org/API-Security/) collects these failures in one place if you want a longer list for an engineering review. Rotate credentials that have been in a shipped client. You should assume a mobile binary can be read.",
+      text: "Authenticate every route that is not deliberately public. Authorise against the record, not only against the fact that a token was valid. Rate-limit authentication and anything expensive. The [OWASP API Security project](https://owasp.org/API-Security/) collects these failures in one place if you want a longer list for an engineering review. Rotate credentials that have been in a shipped client. You should assume a mobile binary can be read.",
     },
     { type: "h2", text: "Secrets and credentials" },
     {
@@ -143,7 +143,7 @@ export const applicationCloudSecurity: Post = {
     {
       type: "ul",
       items: [
-        "Review changes that touch authentication, authorization, and anything that handles payment or personal data. The rest of the review can stay ordinary.",
+        "Review changes that touch authentication, authorisation, and anything that handles payment or personal data. The rest of the review can stay ordinary.",
         "Separate production credentials from the laptops developers use.",
         "Run a dependency and secret scan in the pipeline, and fail the build on a known leaked key.",
         "Give staging data that is useful and not a full copy of production personal data, unless you have treated staging with production controls.",
@@ -190,7 +190,7 @@ export const applicationCloudSecurity: Post = {
     { type: "h3", text: "Is encryption enough?" },
     {
       type: "p",
-      text: "Encryption protects data from someone who obtains a disk or who is sitting on the network without the keys. It does not replace authentication and authorization. A valid user, or a bug that returns another customer's record, reads plaintext the application has already decrypted.",
+      text: "Encryption protects data from someone who obtains a disk or who is sitting on the network without the keys. It does not replace authentication and authorisation. A valid user, or a bug that returns another customer's record, reads plaintext the application has already decrypted.",
     },
     { type: "h3", text: "How often should we review access?" },
     {

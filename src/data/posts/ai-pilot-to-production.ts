@@ -60,7 +60,7 @@ export const aiPilotToProduction: Post = {
     },
     {
       type: "p",
-      text: "Score candidates on four things before anyone opens a model catalog. Volume: does this happen often enough to matter. Consistency: do two experienced people mostly agree on the right outcome. Access: can the system read the documents and records it needs, with permission. Reversibility: if the output is wrong, can a person catch it before money, a customer, or a regulated record moves.",
+      text: "Score candidates on four things before anyone opens a model catalogue. Volume: does this happen often enough to matter. Consistency: do two experienced people mostly agree on the right outcome. Access: can the system read the documents and records it needs, with permission. Reversibility: if the output is wrong, can a person catch it before money, a customer, or a regulated record moves.",
     },
     {
       type: "p",
@@ -69,13 +69,13 @@ export const aiPilotToProduction: Post = {
     { type: "h2", text: "How to tell whether the business is ready" },
     {
       type: "p",
-      text: "Readiness is practical. You do not need a data platform program, and you do need enough of the following that a small team can finish one workflow.",
+      text: "Readiness is practical. You do not need a data platform programme, and you do need enough of the following that a small team can finish one workflow.",
     },
     {
       type: "ul",
       items: [
         "A named business owner who feels the pain this month, not a sponsor who will see a readout next quarter.",
-        "A source of truth for the task: the ticket system, the contract folder, the product catalog, the policy page.",
+        "A source of truth for the task: the ticket system, the contract folder, the product catalogue, the policy page.",
         "Someone who can explain the exceptions. The happy path is rarely where the time goes.",
         "A place to put the output that staff already open. A new portal that nobody checks is a failed integration.",
         "A decision on what the system must never do unattended.",
@@ -212,7 +212,7 @@ export const aiPilotToProduction: Post = {
     { type: "h2", text: "Scaling past the first team" },
     {
       type: "p",
-      text: "Scale by repeating a pattern, not by announcing an AI program. The second workflow should reuse the same logging, the same approval habit, and the same test discipline. It can use a different prompt and different tools.",
+      text: "Scale by repeating a pattern, not by announcing an AI programme. The second workflow should reuse the same logging, the same approval habit, and the same test discipline. It can use a different prompt and different tools.",
     },
     {
       type: "p",
@@ -220,7 +220,7 @@ export const aiPilotToProduction: Post = {
     },
     {
       type: "p",
-      text: "A light center of practice helps: one place for provider accounts, evaluation habits, and the list of approved actions. The business teams still own the workflows. Central teams that try to invent the use cases for everyone tend to ship demos. Business teams with no shared guardrails tend to paste customer data into consumer tools.",
+      text: "A light centre of practice helps: one place for provider accounts, evaluation habits, and the list of approved actions. The business teams still own the workflows. Central teams that try to invent the use cases for everyone tend to ship demos. Business teams with no shared guardrails tend to paste customer data into consumer tools.",
     },
     { type: "h2", text: "An AI implementation roadmap" },
     {
@@ -281,7 +281,7 @@ export const aiPilotToProduction: Post = {
     { type: "h3", text: "When is a company ready to scale AI across departments?" },
     {
       type: "p",
-      text: "After one workflow has an owner, a test set, a stable way to escalate, and a result you would be willing to show a finance lead. Scaling earlier copies the pilot's gaps into more teams. The shared pieces worth centralizing are access, logging, evaluation habits, and the list of actions that require a person.",
+      text: "After one workflow has an owner, a test set, a stable way to escalate, and a result you would be willing to show a finance lead. Scaling earlier copies the pilot's gaps into more teams. The shared pieces worth centralising are access, logging, evaluation habits, and the list of actions that require a person.",
     },
   ],
 };

@@ -19,7 +19,7 @@ const row2 = [
   "Fleet Telematics",
   "Knowledge AI",
   "Donor CRM",
-  "POS Modernization",
+  "POS Modernisation",
   "Learning Platforms",
 ];
 

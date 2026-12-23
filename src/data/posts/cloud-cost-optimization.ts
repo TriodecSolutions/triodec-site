@@ -3,10 +3,10 @@ import type { Post } from "../posts";
 export const cloudCostOptimization: Post = {
   slug: "cloud-cost-optimization-guide",
   title:
-    "Cloud Cost Optimization: How to Reduce Infrastructure Costs Without Slowing Your Business",
-  seoTitle: "Cloud Cost Optimization: Cut Waste, Keep Performance",
+    "Cloud Cost Optimisation: How to Reduce Infrastructure Costs Without Slowing Your Business",
+  seoTitle: "Cloud Cost Optimisation: Cut Waste, Keep Performance",
   seoDescription:
-    "How cloud bills grow, and a practical cloud cost optimization checklist: unused resources, right-sizing, storage, data transfer, commitments, and budget alerts.",
+    "How cloud bills grow, and a practical cloud cost optimisation checklist: unused resources, right-sizing, storage, data transfer, commitments, and budget alerts.",
   excerpt:
     "Cloud bills rise because idle resources, oversized machines, and data movement are easy to start and easy to forget. Cut those before you buy a discount on them.",
   category: "Cloud",
@@ -28,7 +28,7 @@ export const cloudCostOptimization: Post = {
     },
     {
       type: "p",
-      text: "Cloud cost optimization is the habit of paying for the capacity the business is actually using, and of noticing when a saving would make the product slower or riskier. Reduce cloud costs by removing waste first. A discount on waste is still waste, and it is harder to unwind.",
+      text: "Cloud cost optimisation is the habit of paying for the capacity the business is actually using, and of noticing when a saving would make the product slower or riskier. Reduce cloud costs by removing waste first. A discount on waste is still waste, and it is harder to unwind.",
     },
     {
       type: "callout",
@@ -59,7 +59,7 @@ export const cloudCostOptimization: Post = {
     },
     {
       type: "p",
-      text: "On Azure, Microsoft Cost Management analyzes cost at billing account, subscription, resource group, and management group scope, and it can alert on budgets and anomalies. The [Cost Management overview](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/overview-cost-management) explains that split. Azure Advisor adds cost recommendations on top. Use the recommendations as a queue for a person, not as a script that resizes production on a Friday.",
+      text: "On Azure, Microsoft Cost Management analyses cost at billing account, subscription, resource group, and management group scope, and it can alert on budgets and anomalies. The [Cost Management overview](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/overview-cost-management) explains that split. Azure Advisor adds cost recommendations on top. Use the recommendations as a queue for a person, not as a script that resizes production on a Friday.",
     },
     { type: "h2", text: "Unused and underused resources" },
     {
@@ -78,7 +78,7 @@ export const cloudCostOptimization: Post = {
     },
     {
       type: "p",
-      text: "Stopping these is the cleanest form of IT cost optimization. Confirm with the owner anyway. The idle-looking server is occasionally the license server or the monthly batch host. The inventory from a [server migration](/blog/server-migration-checklist-minimal-downtime) is a good cross-check if you have just moved.",
+      text: "Stopping these is the cleanest form of IT cost optimisation. Confirm with the owner anyway. The idle-looking server is occasionally the licence server or the monthly batch host. The inventory from a [server migration](/blog/server-migration-checklist-minimal-downtime) is a good cross-check if you have just moved.",
     },
     { type: "h2", text: "Right-sizing compute" },
     {
@@ -87,7 +87,7 @@ export const cloudCostOptimization: Post = {
     },
     {
       type: "p",
-      text: "AWS Compute Optimizer recommends sizes from observed utilization. If Cost Optimization Hub is enabled, AWS says those estimates can reflect your Savings Plans and reserved pricing. If it is not, you are looking at a more generic price. Read the recommendation against the last month of your own metrics, including the batch window and the Monday morning peak. The [Compute Optimizer guide](https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html) describes the service. A recommendation that ignores a monthly close will be wrong in a way the average CPU graph hides.",
+      text: "AWS Compute Optimizer recommends sizes from observed utilisation. If Cost Optimization Hub is enabled, AWS says those estimates can reflect your Savings Plans and reserved pricing. If it is not, you are looking at a more generic price. Read the recommendation against the last month of your own metrics, including the batch window and the Monday morning peak. The [Compute Optimizer guide](https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html) describes the service. A recommendation that ignores a monthly close will be wrong in a way the average CPU graph hides.",
     },
     {
       type: "p",
@@ -153,7 +153,7 @@ export const cloudCostOptimization: Post = {
       type: "p",
       text: "The sequence when a service is both expensive and slow: find the bottleneck before you buy a bigger instance, and do not shrink the instance before you know the bottleneck is elsewhere. Bigger is sometimes the right answer for a real peak. It is an expensive answer for an N+1 query. Measure, then change one thing.",
     },
-    { type: "h2", text: "A cloud cost optimization checklist" },
+    { type: "h2", text: "A cloud cost optimisation checklist" },
     {
       type: "checklist",
       items: [
@@ -174,7 +174,7 @@ export const cloudCostOptimization: Post = {
       text: "Triodec's [cloud services](/solutions/cloud-services) include the move onto AWS or Azure and a watch on the bill after you are there. [Managed services](/solutions/managed-services) fit when the monthly review should not depend on whoever has a spare hour. [IT consulting](/solutions/it-consulting-advisory) fits when you need the spend explained in a form a finance lead can act on. [Contact us](/contact) with the account and the line on the invoice that nobody can explain.",
     },
     { type: "h2", text: "Frequently asked questions" },
-    { type: "h3", text: "Will cloud cost optimization slow our applications?" },
+    { type: "h3", text: "Will cloud cost optimisation slow our applications?" },
     {
       type: "p",
       text: "Removing idle resources does not. Shrinking a busy database or dropping a cache can. Separate waste from headroom. Change production size only with a metric you can watch and a previous size you can restore.",

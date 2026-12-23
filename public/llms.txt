@@ -27,7 +27,7 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 
 - First step: Usually a 30-minute call. We go through what you have now, what's in the way, what's already been tried, and what done looks like. Within a few days you get a short note: two or three options, the tradeoffs, and what we'd do first. Most people then do a small pilot, or a build in phases.
 - Timing: We can't commit to a start date or a rollout length before the approach is discussed. After you send the enquiry, a team member will reach out. Once the approach is clear, we can share a timeline we can stand behind. A team member will reply within one business day.
-- Who works it: The team depends on the approach and what we finalize when you connect with us. The person you speak with stays involved, and we confirm who is on the work at kickoff. We don't hand the work to another group after the contract is signed.
+- Who works it: The team depends on the approach and what we finalise when you connect with us. The person you speak with stays involved, and we confirm who is on the work at kickoff. We don't hand the work to another group after the contract is signed.
 - Pricing shape: Three ways, depending on the work. Support is a flat fee, by person, site, or workload. A defined project is a fixed price, billed at milestones. A longer build is a monthly fee with a list of work. We share a phased budget early, and we say when the scope changes before it shows up on an invoice.
 - Cloud and models: Not tied to one vendor. Cloud work we can name is AWS, Azure, and Google Cloud. Models we can name are OpenAI and Anthropic. The setup can be swapped if a vendor's price or roadmap stops fitting. We pick from your constraints, not from a partner deal.
 
@@ -62,12 +62,12 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 
 ## Industries
 
-- [Industry & Manufacturing](https://triodec.com/industries/industry-manufacturing): Software for jobs, stock, and purchasing.
-- [Transportation & Logistics](https://triodec.com/industries/transportation-logistics): Software for sites, schedules, and orders.
-- [Healthcare](https://triodec.com/industries/healthcare): A portal, bookings, and billing a health team can use.
-- [Banks & Insurance](https://triodec.com/industries/banks-insurance): Business software that has to pass a review.
-- [Consulting Providers](https://triodec.com/industries/consulting-providers): A client portal for a firm whose people work at the client.
-- [Non-Profit](https://triodec.com/industries/non-profit): A simple portal, bookings, and billing for a small organisation.
+- [Industry & Manufacturing](https://triodec.com/industries/industry-manufacturing): Production, inventory, purchasing, and day-to-day operations.
+- [Transportation & Logistics](https://triodec.com/industries/transportation-logistics): Shipments, schedules, deliveries, and the teams coordinating them.
+- [Healthcare](https://triodec.com/industries/healthcare): Appointments, patient administration, billing, and staff workflows.
+- [Banks & Insurance](https://triodec.com/industries/banks-insurance): Records, approvals, reporting, and internal financial workflows.
+- [Consulting Providers](https://triodec.com/industries/consulting-providers): Client projects, documents, deliverables, and team coordination.
+- [Non-Profit](https://triodec.com/industries/non-profit): People, volunteers, programmes, events, donors, and reporting.
 
 ## Case studies
 
@@ -76,7 +76,7 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 - [Business Matrix Solutions](https://triodec.com/case-studies/bms-portal): Job management for contractors and trades. Tasks, the crew, the calendar, stock, estimates, and invoices sit in one portal.
 - [Occasion](https://triodec.com/case-studies/occasion): Booking for classes, workshops, and events. A one-off, a series, a drop-in, and the front desk all land on the same calendar.
 - [AR Workflow](https://triodec.com/case-studies/ar-workflow): AI follow-up on unpaid invoices for contractors on QuickBooks. Email, text, and voicemail go out on a schedule, and the customer can pay from the message.
-- [Face to Face](https://triodec.com/case-studies/f2f): Conference booking for sessions, speakers, and add-ons. Each organization has its own admin panel, and attendees pay at checkout.
+- [Face to Face](https://triodec.com/case-studies/f2f): Conference booking for sessions, speakers, and add-ons. Each organisation has its own admin panel, and attendees pay at checkout.
 - [GMS](https://triodec.com/case-studies/gms): Electronics stores for more than one region. A visitor lands on the store for their country, with that language, tax, shipping, and trade-in.
 - [AAIS](https://triodec.com/case-studies/aais): Awareness software for a suspicious email. A Gmail add-in, an Outlook add-in, and the APIs that take the report.
 - [Dacche](https://triodec.com/case-studies/dacche): An access request that starts in Azure AD. A person approves or rejects by email, and an approval updates the user in SAP.
@@ -93,8 +93,8 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 - [From AI Pilot to Production: A Practical Roadmap for Business AI Adoption](https://triodec.com/blog/ai-pilot-to-production-roadmap): A pilot that impresses in a conference room still has to survive the Tuesday morning queue. Here is how to tell whether it should, and how to take it there.
 - [Integrating AI with ERP and CRM Systems: A Practical Guide for Businesses](https://triodec.com/blog/integrating-ai-with-erp-crm-systems): The useful AI projects sit on top of the ERP and CRM you already run. They read the record, draft the next step, and stop before they quietly change it.
 - [Server Migration Without Unplanned Downtime: A Practical Step-by-Step Guide](https://triodec.com/blog/server-migration-checklist-minimal-downtime): Downtime gets expensive when it is a surprise. A server move can stay inside a window you chose, if the rehearsal and the way back are real.
-- [Cloud Cost Optimization: How to Reduce Infrastructure Costs Without Slowing Your Business](https://triodec.com/blog/cloud-cost-optimization-guide): Cloud bills rise because idle resources, oversized machines, and data movement are easy to start and easy to forget. Cut those before you buy a discount on them.
-- [Application Performance Optimization: How to Identify and Fix the Real Bottlenecks](https://triodec.com/blog/application-performance-optimization): Slow software gets blamed on the server. Often the server is waiting on a query, a chatty API, or a page that ships too much. Measure that before you resize anything.
+- [Cloud Cost Optimisation: How to Reduce Infrastructure Costs Without Slowing Your Business](https://triodec.com/blog/cloud-cost-optimization-guide): Cloud bills rise because idle resources, oversized machines, and data movement are easy to start and easy to forget. Cut those before you buy a discount on them.
+- [Application Performance Optimisation: How to Identify and Fix the Real Bottlenecks](https://triodec.com/blog/application-performance-optimization): Slow software gets blamed on the server. Often the server is waiting on a query, a chatty API, or a page that ships too much. Measure that before you resize anything.
 - [Application and Cloud Security: A Practical Checklist for Growing Businesses](https://triodec.com/blog/application-cloud-security-checklist): Security for a growing company is mostly access, secrets, patches, and the ability to notice when something looks wrong. A checklist beats a scare story.
 - [What the old systems cost](https://triodec.com/blog/the-quiet-cost-of-legacy-it): The most expensive systems are usually the ones nobody talks about. Here is how to see the real cost, and start taking them apart without a rewrite.
 - [What a good SOC looks like](https://triodec.com/blog/what-good-soc-actually-looks-like): Most SOC proposals are won on logos, not on what the team can do. A checklist for judging managed detection, past the marketing.

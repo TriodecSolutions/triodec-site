@@ -48,11 +48,11 @@ export const aiServices: AIService[] = [
       "Answers come from your own material. Anything uncertain goes to a person. A first version after the approach and the source material are clear.",
     overview: [
       "The demo is rarely the problem. The real inbox is. People ask half a question, leave out the order number, or phrase the same thing three ways. If the bot invents an answer and someone senior sees it, the project stops.",
-      "We start with what you already have: the docs, the closed tickets, the catalog, the runbooks. An answer has to point at something in that material. If it cannot, the chat goes to a person, with the transcript attached.",
+      "We start with what you already have: the docs, the closed tickets, the catalogue, the runbooks. An answer has to point at something in that material. If it cannot, the chat goes to a person, with the transcript attached.",
       "The bot takes the questions that come in every day. The strange ones still reach someone on the team. Support can see what people keep asking, which is often more useful than the deflection number.",
     ],
     capabilities: [
-      { title: "Answers from your material", description: "Docs, tickets, runbooks, and the product catalog, searched with Pinecone, pgvector, or Azure AI Search." },
+      { title: "Answers from your material", description: "Docs, tickets, runbooks, and the product catalogue, searched with Pinecone, pgvector, or Azure AI Search." },
       { title: "More than the website", description: "The same answers on the site, inside the product, in Slack or Teams, on WhatsApp, and on the phone." },
       { title: "A person takes over", description: "When the bot is unsure, a live agent gets the transcript and a short note on what the question seems to be." },
       { title: "Checks before a release", description: "We grade a fixed set of questions for being right, for tone, for speed, and for whether the ticket closed." },
@@ -394,9 +394,9 @@ export const aiServices: AIService[] = [
     faqs: [
       { q: "Do we need to fine-tune a model?", a: "Usually no. Strong prompts plus retrieval beat fine-tuning for most use cases. We tune when the eval data demands it, not because it sounds impressive." },
       { q: "Can we use open-source models?", a: "Yes, when cost, control, or where the model runs matters. We compare options on your own cases and pick from that, not from a preferred vendor list." },
-      { q: "How do you handle copyright and IP?", a: "We use models with commercial licenses where the product needs them, keep clear notes on what material was used, and avoid grey areas. Legal sign-off stays with your counsel." },
+      { q: "How do you handle copyright and IP?", a: "We use models with commercial licences where the product needs them, keep clear notes on what material was used, and avoid grey areas. Legal sign-off stays with your counsel." },
       { q: "What does it cost to run?", a: "We plan for cost from day one: routing, caching, and smaller models where they fit." },
-      { q: "Can we own the IP?", a: "Yes. Code, prompts, and any fine-tuned weights you commission are yours, with vendor licenses documented where they apply." },
+      { q: "Can we own the IP?", a: "Yes. Code, prompts, and any fine-tuned weights you commission are yours, with vendor licences documented where they apply." },
       { q: "What if model providers change pricing?", a: "We design so a provider swap is possible. How much work that takes depends on the product. We watch pricing and tell you when a change is worth making." },
     ],
   },

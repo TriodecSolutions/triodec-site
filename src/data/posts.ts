@@ -51,7 +51,7 @@ export const posts: Post[] = [
     date: "May 2, 2025",
     readTime: "9 min read",
     cover: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
-    tags: ["Modernization", "Cost", "Architecture"],
+    tags: ["Modernisation", "Cost", "Architecture"],
     body: [
       { type: "p", text: "Most leadership teams underestimate what their old systems cost. The line on the budget, the licence, the hosting, the maintenance contract, is rarely the whole bill. The rest sits in teams, in quarters, and in decisions that never get made because the platform under them cannot take a change." },
       { type: "p", text: "We've spent the last three years helping mid-market companies untangle systems that were built when the business looked different. The more important an old platform is, the harder it is to talk about it honestly." },

@@ -9,7 +9,7 @@ export const faqs = [
   },
   {
     q: "Who does the work?",
-    a: "The team depends on the approach and what we finalize when you connect with us. The person you speak with stays involved, and we confirm who is on the work at kickoff. We don't hand the work to another group after the contract is signed.",
+    a: "The team depends on the approach and what we finalise when you connect with us. The person you speak with stays involved, and we confirm who is on the work at kickoff. We don't hand the work to another group after the contract is signed.",
   },
   {
     q: "How do you charge?",

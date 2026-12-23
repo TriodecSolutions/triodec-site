@@ -13,7 +13,7 @@ export const serverMigrationChecklist: Post = {
   readTime: "11 min read",
   cover:
     "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=80",
-  coverAlt: "Illuminated server racks in a data center aisle",
+  coverAlt: "Illuminated server racks in a data centre aisle",
   tags: ["Migration", "Servers", "Downtime"],
   related: [
     "cloud-migration-without-the-drama",
@@ -23,7 +23,7 @@ export const serverMigrationChecklist: Post = {
   body: [
     {
       type: "p",
-      text: "Companies move servers because the hardware is aging, the data centre contract is ending, a region is wrong for the users, or the team can no longer patch what it runs. The technology for copying a disk is mature. The outages come from everything around the disk: a job that only runs on that host, a partner who allow-listed the old address, a DNS record nobody lowered, and a rollback that existed only as a sentence in the plan.",
+      text: "Companies move servers because the hardware is ageing, the data centre contract is ending, a region is wrong for the users, or the team can no longer patch what it runs. The technology for copying a disk is mature. The outages come from everything around the disk: a job that only runs on that host, a partner who allow-listed the old address, a DNS record nobody lowered, and a rollback that existed only as a sentence in the plan.",
     },
     {
       type: "p",
@@ -80,7 +80,7 @@ export const serverMigrationChecklist: Post = {
         "Inbound callers: other applications, partner allow-lists, VPN users, scanners, and the monitoring system.",
         "Outbound calls: payment providers, SMTP relays, SFTP drops, APIs that expect this server's address.",
         "Scheduled tasks, cron, Windows task scheduler, and SQL Agent jobs. Include the ones that run monthly or yearly.",
-        "File shares, local disk paths baked into config, license servers, and hardware dongles.",
+        "File shares, local disk paths baked into config, licence servers, and hardware dongles.",
         "Accounts that run the services, and where those passwords live.",
         "Certificates, who can renew them, and which names are on them.",
         "Backup product, where the backups land, and when you last restored one.",
@@ -114,7 +114,7 @@ export const serverMigrationChecklist: Post = {
         "Is this OS version supported on the target, including the kernel or Windows build you actually run, not the one in the standard image.",
         "32-bit components, old TLS, SMBv1, and software that binds to a MAC address or a specific CPU flag.",
         "Time sync. Authentication and certificates fail in ways that look like random application bugs when the clock is off.",
-        "License reactivation. Some products treat a new virtual machine as a new install and will not start until a person talks to the vendor.",
+        "Licence reactivation. Some products treat a new virtual machine as a new install and will not start until a person talks to the vendor.",
         "Hard-coded IP addresses in application config, in partners' firewalls, and in other servers you are not moving this wave.",
       ],
     },
@@ -165,7 +165,7 @@ export const serverMigrationChecklist: Post = {
     },
     {
       type: "p",
-      text: "Once users write to the new server, rolling back means moving those writes too, or losing them. That is a different project. On Azure, Microsoft's documented position is stricter still: after final migration shuts down the source, rollback to on-premises is not available. On AWS, reverting a cutover is a feature of the migration tool before you finalize it. Finalizing stops replication and discards the replication resources. Read that as 'the tool will not save you after you tell it you are done.'",
+      text: "Once users write to the new server, rolling back means moving those writes too, or losing them. That is a different project. On Azure, Microsoft's documented position is stricter still: after final migration shuts down the source, rollback to on-premises is not available. On AWS, reverting a cutover is a feature of the migration tool before you finalise it. Finalising stops replication and discards the replication resources. Read that as 'the tool will not save you after you tell it you are done.'",
     },
     {
       type: "p",
@@ -191,7 +191,7 @@ export const serverMigrationChecklist: Post = {
         "Name the business owner and the abort criteria for the window.",
         "List hostnames, IPs, DNS records, certificates, and service accounts.",
         "List inbound and outbound dependencies, including partner allow-lists and scheduled jobs.",
-        "Confirm the target supports the operating system and the license can move.",
+        "Confirm the target supports the operating system and the licence can move.",
         "Take a backup and restore a sample from it before cutover.",
         "Replicate or rebuild into a non-production test and run a realistic acceptance pass.",
         "Time the rehearsal. Set the window from that number.",

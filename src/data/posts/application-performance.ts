@@ -2,10 +2,10 @@ import type { Post } from "../posts";
 
 export const applicationPerformanceOptimization: Post = {
   slug: "application-performance-optimization",
-  title: "Application Performance Optimization: How to Identify and Fix the Real Bottlenecks",
-  seoTitle: "Application Performance Optimization: Find the Bottleneck",
+  title: "Application Performance Optimisation: How to Identify and Fix the Real Bottlenecks",
+  seoTitle: "Application Performance Optimisation: Find the Bottleneck",
   seoDescription:
-    "Find the real bottleneck before you add hardware. A practical guide to application performance optimization across the front end, APIs, queries, and caching.",
+    "Find the real bottleneck before you add hardware. A practical guide to application performance optimisation across the front end, APIs, queries, and caching.",
   excerpt:
     "Slow software gets blamed on the server. Often the server is waiting on a query, a chatty API, or a page that ships too much. Measure that before you resize anything.",
   category: "Engineering",
@@ -23,7 +23,7 @@ export const applicationPerformanceOptimization: Post = {
   body: [
     {
       type: "p",
-      text: "Users describe a slow application as one thing. The trace usually shows several: a page waiting on a large script, an API waiting on a query, a query waiting on a lock, and a lock waiting on a job that should never have been on the request. Application performance optimization is the work of finding which of those is actually on the critical path, and of fixing that one before you buy a larger instance or rewrite the product.",
+      text: "Users describe a slow application as one thing. The trace usually shows several: a page waiting on a large script, an API waiting on a query, a query waiting on a lock, and a lock waiting on a job that should never have been on the request. Application performance optimisation is the work of finding which of those is actually on the critical path, and of fixing that one before you buy a larger instance or rewrite the product.",
     },
     {
       type: "p",
@@ -78,7 +78,7 @@ export const applicationPerformanceOptimization: Post = {
     { type: "h2", text: "Frontend bottlenecks" },
     {
       type: "p",
-      text: "On a website or web app, the browser has to download, parse, and run what you sent. Common contributors are images larger than the slot they sit in, third-party tags that block the main thread, and a bundle that includes the admin UI for a public page. Website speed optimization here is mostly subtraction.",
+      text: "On a website or web app, the browser has to download, parse, and run what you sent. Common contributors are images larger than the slot they sit in, third-party tags that block the main thread, and a bundle that includes the admin UI for a public page. Website speed optimisation here is mostly subtraction.",
     },
     {
       type: "p",
@@ -91,7 +91,7 @@ export const applicationPerformanceOptimization: Post = {
     { type: "h2", text: "APIs and the work on the request" },
     {
       type: "p",
-      text: "API performance optimization starts with one trace of one request: time in authentication, time in each downstream call, time in serialization, time in the database. If the handler makes forty calls to fetch a list, you have an N+1 problem and a larger instance will wait forty times as well.",
+      text: "API performance optimisation starts with one trace of one request: time in authentication, time in each downstream call, time in serialisation, time in the database. If the handler makes forty calls to fetch a list, you have an N+1 problem and a larger instance will wait forty times as well.",
     },
     {
       type: "p",
@@ -194,7 +194,7 @@ export const applicationPerformanceOptimization: Post = {
     },
     {
       type: "p",
-      text: "Triodec's [web development](/solutions/web-development) work treats load time as part of the build, not a later campaign. When the slow path is an older system, [cloud services](/solutions/cloud-services) and application modernization are how you change the hosting without guessing at the bottleneck. If you have a trace, or even a screen name and a time of day, [contact us](/contact). The first question we will ask is which action is slow, and what it is waiting on.",
+      text: "Triodec's [web development](/solutions/web-development) work treats load time as part of the build, not a later campaign. When the slow path is an older system, [cloud services](/solutions/cloud-services) and application modernisation are how you change the hosting without guessing at the bottleneck. If you have a trace, or even a screen name and a time of day, [contact us](/contact). The first question we will ask is which action is slow, and what it is waiting on.",
     },
     { type: "h2", text: "Frequently asked questions" },
     { type: "h3", text: "Should we upgrade the server first?" },
@@ -202,7 +202,7 @@ export const applicationPerformanceOptimization: Post = {
       type: "p",
       text: "Upgrade when the trace shows efficient work and the machine is saturated at the moment users feel the pain. If the request is waiting on a query, a lock, or a fan-out of API calls, a larger server waits more expensively. Spend an afternoon on one trace before you change the instance.",
     },
-    { type: "h3", text: "Which metric should we optimize?" },
+    { type: "h3", text: "Which metric should we optimise?" },
     {
       type: "p",
       text: "The latency of a named action at a high percentile, plus the error rate. For a public website, also watch Core Web Vitals on real user data. Averages and server CPU, on their own, will send you after the wrong fix.",
