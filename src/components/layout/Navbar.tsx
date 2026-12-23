@@ -140,7 +140,7 @@ export function Navbar() {
           <Container className="py-8">
             {hover === "ai" && <MegaPanel title="Super intelligent services" subtitle="Production AI engineered for your business." items={aiMega} />}
             {hover === "solutions" && <MegaPanel title="Solutions" subtitle="The IT backbone behind every AI deployment." items={solutionsMega} />}
-            {hover === "industries" && <MegaPanel title="Industries" subtitle="Six sectors. Software for work that already runs." items={industriesMega} />}
+            {hover === "industries" && <MegaPanel title="Industries" subtitle="Software built around the way your industry works." items={industriesMega} />}
           </Container>
         </div>
       </div>

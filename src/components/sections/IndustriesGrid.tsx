@@ -13,14 +13,14 @@ export function IndustriesGrid({ limit }: { limit?: number }) {
     <section className="bg-surface py-24 md:py-32">
       <Container>
         <SectionHeading
-          eyebrow="The sectors"
+          eyebrow="Industries"
           title={
             <>
-              Start with the one{" "}
-              <span className="text-gradient-brand">you are in.</span>
+              Industries we{" "}
+              <span className="text-gradient-brand">work with.</span>
             </>
           }
-          lead="Each page says what usually gets in the way, and the kind of software that fits."
+          lead="From manufacturing floors to healthcare teams, financial services and growing organisations, we build software around the needs of the people using it."
         />
         <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((it, i) => {
@@ -41,7 +41,7 @@ export function IndustriesGrid({ limit }: { limit?: number }) {
                   <h3 className="mt-6 font-display text-xl font-semibold tracking-tight">
                     {it.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{it.short}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{it.card}</p>
                 </Link>
               </StaggerItem>
             );
