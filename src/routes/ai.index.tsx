@@ -18,10 +18,10 @@ import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
 export const Route = createFileRoute("/ai/")({
   head: () => ({
     meta: [
-      { title: "Super intelligent. Chatbots, agents, and automation | Triodec" },
+      { title: "AI. Chatbots, agents, and automation | Triodec" },
       { name: "description", content: "Chatbots, agents, integrations, and automation built on the data and the process you already have. A person stays on the steps that can go wrong." },
       { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
-      { property: "og:title", content: "Super intelligent. Triodec" },
+      { property: "og:title", content: "AI. Triodec" },
       { property: "og:description", content: "Chatbots, agents, and automation built on your own data, with a person on the steps that can go wrong." },
       { property: "og:url", content: absoluteUrl("/ai") },
       { "script:ld+json": faqJsonLd(faqs) },
@@ -42,7 +42,7 @@ function AIHub() {
     <>
       <PageHeader
         eyebrow="AI"
-        title={<>Super intelligent for work <span className="text-gradient-brand">you already do.</span></>}
+        title={<>AI for work <span className="text-gradient-brand">you already do.</span></>}
         lead="Chatbots, agents, and the automation around them. We start from the data and the process you have. A person stays on the steps that can go wrong."
       >
         <Container className="!px-0"><Breadcrumbs items={[{ label: "AI" }]} /></Container>

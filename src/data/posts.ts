@@ -217,7 +217,7 @@ export const posts: Post[] = [
   },
   {
     slug: "buying-vs-building-in-the-age-of-ai",
-    title: "When to buy a super intelligent tool, and when to build one",
+    title: "When to buy an AI tool, and when to build one",
     excerpt: "A way to decide when to use an off-the-shelf model, and when to build your own, before a year and a budget are gone.",
     category: "Strategy",
     date: "February 8, 2025",
