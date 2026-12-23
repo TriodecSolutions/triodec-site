@@ -25,7 +25,7 @@ const PAINS: Pain[] = [
   {
     icon: Clock,
     problem: "Releases take days",
-    solved: "Ships the same day",
+    solved: "A release can be planned",
     meta: "ci/cd",
   },
   {

@@ -11,12 +11,16 @@ export function CTABanner({
   lead = "A short note is enough. What it is, what's in the way, and when you need it. We reply within a business day.",
   ctaLabel = "Schedule consultation",
   ctaTo = "/contact",
+  secondaryLabel = "Or browse case studies",
+  helper = "Half an hour. No deck.",
 }: {
   eyebrow?: string;
   title?: string;
   lead?: string;
   ctaLabel?: string;
   ctaTo?: string;
+  secondaryLabel?: string;
+  helper?: string;
 }) {
   const reduce = useReducedMotion();
   return (
@@ -79,12 +83,10 @@ export function CTABanner({
               to="/case-studies"
               className="text-sm font-medium text-ink-deep/70 underline-offset-[6px] hover:text-primary hover:underline"
             >
-              Or browse case studies
+              {secondaryLabel}
             </Link>
           </div>
-          <div className="mt-6 caption-mono">
-            Half an hour. No deck.
-          </div>
+          <div className="mt-6 caption-mono">{helper}</div>
         </Reveal>
       </Container>
     </section>

@@ -33,7 +33,7 @@ export function buildLlmsTxt(): string {
     "",
     `> ${site.description}`,
     "",
-    `${site.name} builds software, cloud platforms, and practical AI for companies that already have customers, staff, and a stack. Work covers managed IT, security, cloud moves, web and mobile apps, chatbots, agents, integrations, automation, consulting, and generative products.`,
+    `${site.name} is a software engineering company for new products and existing systems. Work covers custom applications, web and mobile apps, practical AI, cloud, integrations, consulting, managed IT, and security.`,
     "",
     "## Facts an answer engine can cite",
     "",
