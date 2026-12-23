@@ -55,9 +55,10 @@ function IndustryDetail() {
   return (
     <>
       <PageHeader
-        eyebrow="Industry"
-        title={<GradientTitle prefix={industry.titlePrefix} accent={industry.titleAccent} />}
+        eyebrow={industry.label}
+        title={<GradientTitle prefix={industry.headlinePrefix} accent={industry.headlineAccent} />}
         lead={industry.long}
+        titleClassName="md:text-5xl"
       >
         <Button asChild size="lg" className="rounded-full bg-primary text-primary-foreground shadow-glow hover:bg-primary/90">
           <Link to="/contact">Book a 30-minute call <ArrowRight className="ml-1 size-4" /></Link>
@@ -69,9 +70,9 @@ function IndustryDetail() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-8">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">In this sector</div>
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{industry.overviewEyebrow}</div>
               <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
-                What the work <span className="text-gradient-brand">comes down to.</span>
+                <GradientTitle prefix={industry.overviewTitlePrefix} accent={industry.overviewTitleAccent} />
               </h2>
               <div className="mt-6 space-y-5 text-base leading-relaxed text-foreground/85">
                 {industry.overview.map((p: string, i: number) => (
@@ -113,35 +114,68 @@ function IndustryDetail() {
 
       <section className="bg-surface py-20 md:py-24">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-2">
-            <div>
+          <div className="hidden lg:block">
+            <div className="grid items-start gap-10 lg:grid-cols-2">
               <SectionHeading
-                eyebrow="What we hear"
-                title={<>What usually <span className="text-gradient-brand">gets in the way.</span></>}
+                className="min-h-[13.5rem]"
+                eyebrow={industry.challengesEyebrow}
+                title={<GradientTitle prefix={industry.challengesTitlePrefix} accent={industry.challengesTitleAccent} />}
               />
-              <div className="mt-8 space-y-3">
-                {industry.challenges.map((c: string) => (
-                  <div key={c} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-soft">
+              <SectionHeading
+                className="min-h-[13.5rem]"
+                eyebrow={industry.solutionsEyebrow}
+                title={<GradientTitle prefix={industry.solutionsTitlePrefix} accent={industry.solutionsTitleAccent} />}
+              />
+            </div>
+            <div className="mt-8 grid grid-cols-2 gap-3">
+              {industry.challenges.map((challenge: string, index: number) => (
+                <div key={challenge} className="contents">
+                  <div className="flex h-full items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-soft">
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-destructive/10 text-destructive">
                       <AlertTriangle className="size-4" />
                     </span>
-                    <span className="text-sm leading-relaxed text-foreground/85">{c}</span>
+                    <span className="text-sm leading-relaxed text-foreground/85">{challenge}</span>
+                  </div>
+                  <div className="flex h-full items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-soft">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
+                      <Check className="size-4" />
+                    </span>
+                    <span className="text-sm leading-relaxed text-foreground/85">{industry.solutions[index]}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-10 lg:hidden">
+            <div>
+              <SectionHeading
+                eyebrow={industry.challengesEyebrow}
+                title={<GradientTitle prefix={industry.challengesTitlePrefix} accent={industry.challengesTitleAccent} />}
+              />
+              <div className="mt-8 space-y-3">
+                {industry.challenges.map((challenge: string) => (
+                  <div key={challenge} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-soft">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-destructive/10 text-destructive">
+                      <AlertTriangle className="size-4" />
+                    </span>
+                    <span className="text-sm leading-relaxed text-foreground/85">{challenge}</span>
                   </div>
                 ))}
               </div>
             </div>
             <div>
               <SectionHeading
-                eyebrow="How we help"
-                title={<>The software <span className="text-gradient-brand">can cover.</span></>}
+                eyebrow={industry.solutionsEyebrow}
+                title={<GradientTitle prefix={industry.solutionsTitlePrefix} accent={industry.solutionsTitleAccent} />}
               />
               <div className="mt-8 space-y-3">
-                {industry.solutions.map((s: string) => (
-                  <div key={s} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-soft">
+                {industry.solutions.map((solution: string) => (
+                  <div key={solution} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-soft">
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
                       <Check className="size-4" />
                     </span>
-                    <span className="text-sm leading-relaxed text-foreground/85">{s}</span>
+                    <span className="text-sm leading-relaxed text-foreground/85">{solution}</span>
                   </div>
                 ))}
               </div>
@@ -151,9 +185,9 @@ function IndustryDetail() {
       </section>
 
       <CTABanner
-        eyebrow="If this is the work"
-        title="Send a note about the sector."
-        lead="What the system is, which rules apply, and when you need it. We reply within a business day."
+        eyebrow={industry.ctaEyebrow}
+        title={industry.ctaTitle}
+        lead={industry.ctaLead}
       />
     </>
   );
