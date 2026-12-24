@@ -8,7 +8,7 @@ export type VendorCategory = {
 export const vendorCategories: VendorCategory[] = [
   {
     id: "datacenter",
-    title: "Datacenter & Hosting",
+    title: "Datacentre & Hosting",
     description:
       "Where the servers live. AWS, Azure, and the smaller hosts, picked for the workload.",
     vendors: ["Amazon Web Services", "Microsoft Azure", "RackSpace", "OVH", "DigitalOcean", "Bluehost"],

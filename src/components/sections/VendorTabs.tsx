@@ -13,9 +13,9 @@ export function VendorTabs() {
     <section className="py-24 md:py-32">
       <Container>
         <SectionHeading
-          eyebrow="Tools"
-          title={<>Platforms we <span className="text-gradient-brand">work with.</span></>}
-          lead="Chosen for the job. We don't get paid to pick one over another."
+          eyebrow="Technology platforms"
+          title={<>The right tools <span className="text-gradient-brand">for the job.</span></>}
+          lead="We work with established technology platforms and choose tools based on what your project actually needs. Our recommendations are guided by your requirements, not by a preference for one vendor."
         />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-12">

@@ -4,7 +4,17 @@ import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { caseStudies } from "@/data/case-studies";
 
-export function CaseStudiesRow({ limit = 4 }: { limit?: number }) {
+export function CaseStudiesRow({
+  limit = 4,
+  eyebrow = "Recent work",
+  title = "A few projects",
+  titleAccent = "we can talk about.",
+}: {
+  limit?: number;
+  eyebrow?: string;
+  title?: string;
+  titleAccent?: string;
+}) {
   const items = caseStudies.slice(0, limit);
   const [featured, ...rest] = items;
   if (!featured) return null;
@@ -14,11 +24,11 @@ export function CaseStudiesRow({ limit = 4 }: { limit?: number }) {
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
-            <div className="editorial-eyebrow">Recent work</div>
+            <div className="editorial-eyebrow">{eyebrow}</div>
             <h2 className="display-section mt-5 text-ink-deep">
-              A few projects
+              {title}
               <br />
-              <span className="text-gradient-brand">we can talk about.</span>
+              <span className="text-gradient-brand">{titleAccent}</span>
             </h2>
           </Reveal>
           <Reveal className="lg:col-span-3 lg:col-start-10 lg:text-right">
