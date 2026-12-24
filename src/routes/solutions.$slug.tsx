@@ -60,9 +60,10 @@ function SolutionDetail() {
   return (
     <>
       <PageHeader
-        eyebrow="Solution"
-        title={<GradientTitle prefix={solution.titlePrefix} accent={solution.titleAccent} />}
+        eyebrow={solution.label}
+        title={<GradientTitle prefix={solution.headlinePrefix} accent={solution.headlineAccent} />}
         lead={solution.long}
+        titleClassName="md:text-5xl"
       >
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg" className="rounded-full bg-primary text-primary-foreground shadow-glow hover:bg-primary/90">
@@ -81,9 +82,9 @@ function SolutionDetail() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">The work</div>
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{solution.overviewEyebrow}</div>
               <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
-                What the work <span className="text-gradient-brand">comes down to.</span>
+                <GradientTitle prefix={solution.overviewTitlePrefix} accent={solution.overviewTitleAccent} />
               </h2>
               <div className="mt-6 space-y-5 text-base leading-relaxed text-foreground/85">
                 {solution.overview.map((p: string, i: number) => (
@@ -96,9 +97,9 @@ function SolutionDetail() {
                 <span className="grid size-12 place-items-center rounded-xl bg-gradient-brand text-white">
                   <Icon className="size-5" />
                 </span>
-                <h3 className="mt-6 font-display text-xl font-semibold">Who does the work</h3>
+                <h3 className="mt-6 font-display text-xl font-semibold">{solution.teamTitle}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  A small team, and you meet them. The person on the first call stays on the work. We don't hand it to another group after the contract is signed.
+                  {solution.teamBody}
                 </p>
                 <div className="mt-6 grid grid-cols-3 gap-3">
                   {solution.outcomes.map((o: { value: string; label: string }) => (
@@ -118,8 +119,8 @@ function SolutionDetail() {
       <section className="bg-surface py-24">
         <Container>
           <SectionHeading
-            eyebrow="Included"
-            title={<>What it <span className="text-gradient-brand">includes.</span></>}
+            eyebrow={solution.benefitsEyebrow}
+            title={<GradientTitle prefix={solution.benefitsTitlePrefix} accent={solution.benefitsTitleAccent} />}
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {solution.benefits.map((b: { title: string; description: string }) => (
@@ -139,8 +140,8 @@ function SolutionDetail() {
       <section className="py-24">
         <Container>
           <SectionHeading
-            eyebrow="The steps"
-            title={<>How a project <span className="text-gradient-brand">goes.</span></>}
+            eyebrow={solution.processEyebrow}
+            title={<GradientTitle prefix={solution.processTitlePrefix} accent={solution.processTitleAccent} />}
           />
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {solution.process.map((p: { step: string; title: string; description: string }) => (
@@ -164,10 +165,10 @@ function SolutionDetail() {
                 <span className="grid size-9 place-items-center rounded-lg bg-primary-soft text-primary">
                   <Target className="size-4" />
                 </span>
-                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">In practice</div>
+                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{solution.useCasesEyebrow}</div>
               </div>
               <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">
-                Where this <span className="text-gradient-brand">gets used.</span>
+                <GradientTitle prefix={solution.useCasesTitlePrefix} accent={solution.useCasesTitleAccent} />
               </h3>
               <ul className="mt-6 space-y-3">
                 {solution.useCases.map((u: string) => (
@@ -183,10 +184,10 @@ function SolutionDetail() {
                 <span className="grid size-9 place-items-center rounded-lg bg-primary-soft text-primary">
                   <Package className="size-4" />
                 </span>
-                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">At the end</div>
+                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{solution.deliverablesEyebrow}</div>
               </div>
               <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">
-                What you <span className="text-gradient-brand">leave with.</span>
+                <GradientTitle prefix={solution.deliverablesTitlePrefix} accent={solution.deliverablesTitleAccent} />
               </h3>
               <ul className="mt-6 space-y-3">
                 {solution.deliverables.map((d: string) => (
@@ -201,39 +202,15 @@ function SolutionDetail() {
         </Container>
       </section>
 
-      <CaseStudiesRow />
+      <CaseStudiesRow
+        eyebrow="Examples of our work"
+        title="A few projects"
+        titleAccent="we can talk about."
+      />
       <CTABanner
-        eyebrow="If this is the work"
-        title={
-          solution.slug === "managed-services"
-            ? "Send a note about the tickets."
-            : solution.slug === "it-consulting-advisory"
-              ? "Send a note about the decision."
-              : solution.slug === "cyber-security"
-                ? "Send a note about the risk."
-                : solution.slug === "web-development"
-                  ? "Send a note about the site."
-                  : solution.slug === "mobile-development"
-                    ? "Send a note about the app."
-                    : solution.slug === "cloud-services"
-                      ? "Send a note about the cloud."
-                      : "Send a note about the work."
-        }
-        lead={
-          solution.slug === "managed-services"
-            ? "How many people you support, what keeps breaking, and when you need someone on it. We reply within a business day."
-            : solution.slug === "it-consulting-advisory"
-              ? "What you're choosing between, who has to sign off, and when you need an answer. We reply within a business day."
-              : solution.slug === "cyber-security"
-                ? "What needs locking down, who can open it today, and when you need the notes. We reply within a business day."
-                : solution.slug === "web-development"
-                  ? "What the site has to do, what's slow or stuck, and when you need it. We reply within a business day."
-                  : solution.slug === "mobile-development"
-                    ? "Which phones it has to run on, what it has to do, and when you need a first build. We reply within a business day."
-                    : solution.slug === "cloud-services"
-                      ? "Where it runs today, what the bill looks like, and when you want to move. We reply within a business day."
-                      : "A short note is enough. What it is, what's in the way, and when you need it. We reply within a business day."
-        }
+        eyebrow={solution.ctaEyebrow}
+        title={solution.ctaTitle}
+        lead={solution.ctaLead}
       />
     </>
   );

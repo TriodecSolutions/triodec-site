@@ -11,10 +11,18 @@ import { keywordMetaContent, keywordsForSolution } from "@/data/keywords";
 export const Route = createFileRoute("/solutions/")({
   head: () => ({
     meta: [
-      { title: "Solutions. Support, cloud, security, web, and mobile | Triodec" },
-      { name: "description", content: "Day-to-day IT support, advice, security, web, mobile, and cloud. A small team, and the same people stay on the work." },
+      { title: "Solutions. Technology support and development | Triodec" },
+      {
+        name: "description",
+        content:
+          "IT support, consulting, security, websites, mobile apps and cloud infrastructure. Start with the service you need today, and bring us in for more as your needs grow.",
+      },
       { property: "og:title", content: "Solutions. Triodec" },
-      { property: "og:description", content: "Support, advice, security, web, mobile, and cloud. A small team that stays on the work." },
+      {
+        property: "og:description",
+        content:
+          "Technology support and development, with one team by your side. Start with the service you need today.",
+      },
       { property: "og:url", content: absoluteUrl("/solutions") },
       {
         name: "keywords",
@@ -38,8 +46,13 @@ function SolutionsHub() {
     <>
       <PageHeader
         eyebrow="Solutions"
-        title={<>IT work, <span className="text-gradient-brand">done by a small team.</span></>}
-        lead="Support, advice, security, web, mobile, and cloud. Start with the one you need. The same people can take on the rest later."
+        title={
+          <>
+            Technology support and development,{" "}
+            <span className="text-gradient-brand">with one team by your side.</span>
+          </>
+        }
+        lead="From everyday IT support and cloud infrastructure to custom websites, mobile apps and security, we help businesses make better use of technology. Start with the service you need today, and bring us in for more as your needs grow."
       />
 
       {/* Intro narrative */}
@@ -47,23 +60,26 @@ function SolutionsHub() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">How a project runs</div>
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">How we work</div>
               <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
-                The same people, from <span className="text-gradient-brand">support to the next build.</span>
+                A team that understands both the day-to-day{" "}
+                <span className="text-gradient-brand">and the bigger picture.</span>
               </h2>
               <div className="mt-6 space-y-5 text-base leading-relaxed text-foreground/85">
                 <p>
-                  Some firms only keep the lights on. Others build something and leave. We do both. The people
-                  on your support queue are the ones who can plan a move, tighten security, or add the feature
-                  the team has been asking for.
+                  Technology work doesn't always fit into one category. You might need help resolving an IT
+                  issue today and advice on a larger system change tomorrow. We bring support, consulting and
+                  development together, so the people helping with your technology can understand how everything
+                  fits.
                 </p>
                 <p>
-                  Our in-house team does the work. Notes each week, numbers each month, and a
-                  longer look every quarter at what we said we would do. We don't hand the work to another group
-                  after the contract is signed.
+                  We work with you to understand the problem, agree on an approach and keep you informed as the
+                  work progresses. Our aim is to give your team practical support and solutions that are easier
+                  to manage over time.
                 </p>
                 <p>
-                  Start with the one problem. Add the rest when that one is working.
+                  You may be starting a new project, improving a system you already run, or looking for ongoing
+                  support. You can begin with one service and involve us in more as your needs grow.
                 </p>
               </div>
             </Reveal>
@@ -72,16 +88,16 @@ function SolutionsHub() {
                 <div className="rounded-3xl border border-primary/20 bg-primary-soft p-6 md:p-7">
                   <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">On every job</div>
                   <ul className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/85">
-                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Our in-house team does the work, from the first call through the time we stay on.</li>
-                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Numbers we report against, and a review every quarter.</li>
-                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Notes and runbooks your team can use.</li>
-                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Advice that is not tied to a reseller deal.</li>
+                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> We start by understanding the problem and the result you need.</li>
+                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Support, advice and development can sit with the same team.</li>
+                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Notes and documentation your team can use later.</li>
+                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Recommendations based on your requirements, not a preference for one vendor.</li>
                   </ul>
                 </div>
                 <div className="rounded-3xl border border-border bg-card p-6 text-center shadow-soft">
                   <div className="font-display text-2xl font-semibold text-foreground">6</div>
                   <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Kinds of work, one team</div>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">The approach comes first. A timeline is shared after that. Our in-house team does the work.</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Start with the service you need today. We can help with more as your needs grow.</p>
                 </div>
               </div>
             </Reveal>
@@ -92,9 +108,10 @@ function SolutionsHub() {
       <SolutionsGrid />
       <VendorTabs />
       <CTABanner
-        eyebrow="If this is the work"
-        title="Send a note about the system."
-        lead="What it is, what's breaking, and when you need help. We reply within a business day."
+        eyebrow="Let's talk"
+        title="Not sure which service you need? Let's talk."
+        lead="Tell us a little about your project, the problem you're facing or the support you're looking for. We'll help you understand where to start."
+        ctaLabel="Talk to our team"
       />
     </>
   );

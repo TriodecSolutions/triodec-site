@@ -12,13 +12,13 @@ export function SolutionsGrid({ limit }: { limit?: number }) {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="The work"
+            eyebrow="Our services"
             title={
               <>
-                Six kinds of <span className="text-gradient-brand">work.</span>
+                How we <span className="text-gradient-brand">can help.</span>
               </>
             }
-            lead="Start with the one you need. The same small team can take on the rest later."
+            lead="Whether you need ongoing support, technical advice or a new application, we can help you work out the right next step."
           />
           <Link
             to="/solutions"

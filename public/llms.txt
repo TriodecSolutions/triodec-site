@@ -53,12 +53,12 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 
 ## Solutions
 
-- [Managed Services](https://triodec.com/solutions/managed-services): Day-to-day support, monitoring, and the tickets your own team should not have to carry.
-- [IT Consulting & Advisory](https://triodec.com/solutions/it-consulting-advisory): Help choosing the technology, and a plan your own team can follow.
-- [Cyber Security](https://triodec.com/solutions/cyber-security): Access, secrets, and the notes a review asks for, as part of the software we build.
-- [Web Development](https://triodec.com/solutions/web-development): Sites and web apps that load quickly, and that your team can still change next year.
-- [Mobile Development](https://triodec.com/solutions/mobile-development): iOS and Android apps. Native or shared code, depending on what the product needs.
-- [Cloud Services](https://triodec.com/solutions/cloud-services): A move onto AWS or Azure, and a watch on the bill after you get there.
+- [Managed Services](https://triodec.com/solutions/managed-services): Get help with everyday IT operations, system monitoring, maintenance and support, so your team can focus on its work.
+- [IT Consulting & Advisory](https://triodec.com/solutions/it-consulting-advisory): Get clear technical advice, compare your options and build a practical plan for your technology needs.
+- [Cyber Security](https://triodec.com/solutions/cyber-security): Improve how your applications and systems handle access, sensitive information and security risks.
+- [Web Development](https://triodec.com/solutions/web-development): Build websites, web applications and online platforms that are easy to use and ready to grow with your business.
+- [Mobile Development](https://triodec.com/solutions/mobile-development): Create mobile applications for iOS and Android, from the first idea through development and release.
+- [Cloud Services](https://triodec.com/solutions/cloud-services): Plan your move to the cloud, improve your existing infrastructure and keep performance and costs under control.
 
 ## Industries
 
@@ -76,7 +76,7 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 - [Business Matrix Solutions](https://triodec.com/case-studies/bms-portal): Job management for contractors and trades. Tasks, the crew, the calendar, stock, estimates, and invoices sit in one portal.
 - [Occasion](https://triodec.com/case-studies/occasion): Booking for classes, workshops, and events. A one-off, a series, a drop-in, and the front desk all land on the same calendar.
 - [AR Workflow](https://triodec.com/case-studies/ar-workflow): AI follow-up on unpaid invoices for contractors on QuickBooks. Email, text, and voicemail go out on a schedule, and the customer can pay from the message.
-- [Face to Face](https://triodec.com/case-studies/f2f): Conference booking for sessions, speakers, and add-ons. Each organization has its own admin panel, and attendees pay at checkout.
+- [Face to Face](https://triodec.com/case-studies/f2f): Conference booking for sessions, speakers, and add-ons. Each organisation has its own admin panel, and attendees pay at checkout.
 - [GMS](https://triodec.com/case-studies/gms): Electronics stores for more than one region. A visitor lands on the store for their country, with that language, tax, shipping, and trade-in.
 - [AAIS](https://triodec.com/case-studies/aais): Awareness software for a suspicious email. A Gmail add-in, an Outlook add-in, and the APIs that take the report.
 - [Dacche](https://triodec.com/case-studies/dacche): An access request that starts in Azure AD. A person approves or rejects by email, and an approval updates the user in SAP.
