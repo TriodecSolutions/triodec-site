@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { Container } from "@/components/layout/Container";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { caseStudies } from "@/data/case-studies";
+import { caseStudies, type CaseStudySection } from "@/data/case-studies";
 import { Check, Quote } from "lucide-react";
 import { absoluteUrl, articleJsonLd, canonicalLink } from "@/lib/seo";
 
@@ -51,15 +51,78 @@ export const Route = createFileRoute("/case-studies/$slug")({
   component: CaseStudyDetail,
 });
 
+function CaseStudySectionBlock({
+  section,
+  tone,
+}: {
+  section: CaseStudySection;
+  tone: "plain" | "surface";
+}) {
+  return (
+    <section className={tone === "surface" ? "bg-surface py-20" : "py-16"}>
+      <Container>
+        <Reveal>
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{section.eyebrow}</div>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold md:text-4xl">{section.title}</h2>
+          {section.paragraphs?.map((paragraph) => (
+            <p key={paragraph} className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
+        </Reveal>
+        {section.steps?.length ? (
+          <Stagger className="mt-10 grid gap-4 md:grid-cols-2">
+            {section.steps.map((step, index) => (
+              <StaggerItem key={step.title}>
+                <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-soft">
+                  <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
+                  <h3 className="mt-3 font-display text-lg font-semibold">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        ) : null}
+        {section.features?.length ? (
+          <Stagger className="mt-10 grid gap-4 md:grid-cols-2">
+            {section.features.map((feature) => (
+              <StaggerItem key={feature.title}>
+                <div className="flex h-full items-start gap-3 rounded-2xl border border-border bg-card p-5 shadow-soft">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
+                    <Check className="size-3.5" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-semibold">{feature.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-deep/85">{feature.description}</p>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        ) : null}
+      </Container>
+    </section>
+  );
+}
+
 function CaseStudyDetail() {
   const { study } = Route.useLoaderData();
+  const sections = study.sections ?? [];
+
   return (
     <>
-      <PageHeader eyebrow={study.category} tags={study.tags} title={study.title} lead={study.description} />
+      <PageHeader
+        eyebrow={study.title}
+        tags={study.tags}
+        title={study.headline}
+        lead={study.description}
+        titleClassName="md:text-5xl"
+      />
 
       <section className="pb-4 pt-2">
         <Container>
-          {/* Match Documents blog detail: 16/9, soft border, soft shadow, centered in container */}
           <Reveal className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-surface shadow-soft">
             <img
               src={study.cover}
@@ -92,46 +155,9 @@ function CaseStudyDetail() {
         </Container>
       </section>
 
-      <section className="pb-16">
+      <section className="bg-surface py-16">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-2">
-            <Reveal>
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">The situation</div>
-              <h2 className="mt-3 font-display text-2xl font-semibold md:text-3xl">What was in the way</h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">{study.challenge}</p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">The work</div>
-              <h2 className="mt-3 font-display text-2xl font-semibold md:text-3xl">What we did</h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">{study.solution}</p>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      {study.figures?.map((figure) => (
-        <section key={figure.src} className="pb-16">
-          <Container>
-            <Reveal>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-surface shadow-soft">
-                <img
-                  src={figure.src}
-                  alt={figure.alt}
-                  loading="lazy"
-                  className="absolute inset-0 size-full object-cover"
-                />
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{figure.caption}</p>
-            </Reveal>
-          </Container>
-        </section>
-      ))}
-
-      <section className="bg-surface py-20">
-        <Container>
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">In the product</div>
-          <h2 className="mt-3 font-display text-3xl font-semibold md:text-4xl">What it covers.</h2>
-          <Stagger className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-4">
+          <Stagger className="grid grid-cols-2 gap-5 md:grid-cols-4">
             {study.results.map((r) => (
               <StaggerItem key={r.label}>
                 <div className="rounded-2xl border border-border bg-card p-6 text-center shadow-soft">
@@ -141,46 +167,33 @@ function CaseStudyDetail() {
               </StaggerItem>
             ))}
           </Stagger>
-          {study.highlights?.length ? (
-            <Stagger className="mt-8 grid gap-4 md:grid-cols-2">
-              {study.highlights.map((item) => (
-                <StaggerItem key={item}>
-                  <div className="flex h-full items-start gap-3 rounded-2xl border border-border bg-card p-5 shadow-soft">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
-                      <Check className="size-3.5" />
-                    </span>
-                    <p className="text-sm leading-relaxed text-ink-deep/85">{item}</p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          ) : null}
         </Container>
       </section>
 
-      <section className="py-20">
-        <Container>
-          <Reveal>
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Outcomes</div>
-            <h2 className="mt-3 font-display text-3xl font-semibold md:text-4xl">What we improved.</h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              Beyond the features people use day to day, we tightened how the product is built and run.
-            </p>
-          </Reveal>
-          <Stagger className="mt-10 grid gap-4 md:grid-cols-2">
-            {study.outcomes.map((item) => (
-              <StaggerItem key={item}>
-                <div className="flex h-full items-start gap-3 rounded-2xl border border-border bg-card p-5 shadow-soft">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
-                    <Check className="size-3.5" />
-                  </span>
-                  <p className="text-sm leading-relaxed text-ink-deep/85">{item}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </Container>
-      </section>
+      {sections.map((section, index) => (
+        <div key={`${section.eyebrow}-${section.title}`}>
+          <CaseStudySectionBlock section={section} tone={index % 2 === 0 ? "plain" : "surface"} />
+          {index === 1
+            ? study.figures?.map((figure) => (
+                <section key={figure.src} className="pb-16">
+                  <Container>
+                    <Reveal>
+                      <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-surface shadow-soft">
+                        <img
+                          src={figure.src}
+                          alt={figure.alt}
+                          loading="lazy"
+                          className="absolute inset-0 size-full object-cover"
+                        />
+                      </div>
+                      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{figure.caption}</p>
+                    </Reveal>
+                  </Container>
+                </section>
+              ))
+            : null}
+        </div>
+      ))}
 
       {study.quote && (
         <section className="pb-20">
@@ -197,7 +210,12 @@ function CaseStudyDetail() {
         </section>
       )}
 
-      <CTABanner />
+      <CTABanner
+        eyebrow="Have a project in mind?"
+        title="Have a project you'd like to discuss?"
+        lead="Tell us what you're trying to build, improve or connect. We'll take a look and help you work out the next step."
+        ctaLabel="Talk to our team"
+      />
     </>
   );
 }
