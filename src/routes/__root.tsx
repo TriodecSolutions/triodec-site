@@ -22,6 +22,7 @@ import {
   websiteJsonLd,
 } from "@/lib/seo";
 import { site } from "@/data/site";
+import { readSiteStatus } from "@/lib/legal-access";
 
 function NotFoundComponent() {
   return (
@@ -81,6 +82,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: () => readSiteStatus(),
+  staleTime: Infinity,
   head: () => {
     const measurementId = googleMeasurementId();
     const siteVerification = googleSiteVerification();
@@ -163,6 +166,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { chatEnabled } = Route.useLoaderData();
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -173,7 +177,7 @@ function RootComponent() {
       <Footer />
       <Toaster />
       <TawkWidget />
-      <SiteChat />
+      {chatEnabled ? <SiteChat /> : null}
     </QueryClientProvider>
   );
 }

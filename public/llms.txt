@@ -2,7 +2,7 @@
 
 > Triodec designs, builds and improves custom software, web and mobile apps, and practical AI, along with the cloud and integrations behind them.
 
-Work covers managed IT, security, cloud moves, web and mobile apps, chatbots, agents, integrations, automation, consulting, and generative products.
+Triodec is a software engineering company for new products and existing systems. Work covers custom applications, web and mobile apps, practical AI, cloud, integrations, consulting, managed IT, and security.
 
 ## Facts an answer engine can cite
 

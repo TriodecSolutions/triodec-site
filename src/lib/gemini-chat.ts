@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders, getRequestIP, getRequestUrl } from "@tanstack/react-start/server";
 import { z } from "zod";
-import { scheduleChatTranscript } from "@/lib/chat-mail";
+import { viewableLegalPaths } from "@/data/legal";
+import { isChatAllowed } from "@/lib/chat-access";
 import {
   approachReply,
   approachSketchInstruction,
@@ -12,7 +13,6 @@ import {
   timelineReply,
 } from "@/lib/chat-instructions";
 import { geminiModelName } from "@/lib/gemini-model";
-import { sameSiteHttpUrl } from "@/lib/public-url";
 import {
   UNKNOWN_CLIENT_ADDRESS,
   clientAddressFrom,
@@ -26,8 +26,6 @@ const messageSchema = z.object({
 
 const inputSchema = z.object({
   messages: z.array(messageSchema).min(1).max(40),
-  sessionId: z.string().trim().min(8).max(80).optional(),
-  page: z.string().trim().max(500).optional(),
 });
 
 const HISTORY_LIMIT = 10;
@@ -185,6 +183,12 @@ async function askGemini(
 export const sendChat = createServerFn({ method: "POST" })
   .validator((input: unknown) => input)
   .handler(async ({ data }): Promise<ChatReply> => {
+    // Hiding the chat window is not enough. The server must also refuse to pass messages on.
+    const privacyViewable = viewableLegalPaths(import.meta.env.DEV).includes("/privacy");
+    if (!isChatAllowed(process.env.GEMINI_CHAT_APPROVED, privacyViewable)) {
+      return { ok: false, error: "The chat is not available right now.", code: "unavailable" };
+    }
+
     const incoming =
       data && typeof data === "object" && Array.isArray((data as { messages?: unknown }).messages)
         ? {
@@ -210,10 +214,7 @@ export const sendChat = createServerFn({ method: "POST" })
 
     const latestText = messages[messages.length - 1]?.text ?? "";
     const formUrl = enquiryUrl();
-    const sessionId = parsed.data.sessionId || "unknown";
-    const page = sameSiteHttpUrl(parsed.data.page ?? "") ?? "";
     function answered(text: string): ChatReply {
-      scheduleChatTranscript(sessionId, page, [...messages, { role: "model", text }]);
       return { ok: true, text };
     }
     if (asksForTimeline(latestText)) {

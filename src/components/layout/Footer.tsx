@@ -8,13 +8,21 @@ import { ArrowUpRight, Linkedin } from "lucide-react";
 import logoUrl from "@/assets/brand/logo-navy.png";
 import { AtmosphereLayer } from "@/components/system-visuals/AtmosphereLayer";
 import { motion } from "framer-motion";
+import { useSiteStatus } from "@/lib/use-site-status";
 
 /** The footer uses "AI" as the public term. Service pages keep their own titles. */
 function aiLabel(title: string) {
   return title.replace(/super intelligent/i, "AI");
 }
 
+const legalLinks = [
+  { to: "/privacy", label: "Privacy" },
+  { to: "/terms", label: "Terms" },
+  { to: "/security", label: "Security" },
+] as const;
+
 export function Footer() {
+  const { legalPaths } = useSiteStatus();
   return (
     <footer className="relative overflow-hidden border-t border-[color:var(--border)] bg-[#FCFDFF] text-ink-deep">
       <AtmosphereLayer variant="cinematic" />
@@ -135,9 +143,13 @@ export function Footer() {
         <div className="flex flex-col items-start justify-between gap-4 py-10 text-xs text-ink-deep/55 sm:flex-row sm:items-center">
           <div>© {new Date().getFullYear()} {site.name}. All rights reserved.</div>
           <div className="flex gap-6">
-            <a href="#" className="footer-link">Privacy</a>
-            <a href="#" className="footer-link">Terms</a>
-            <a href="#" className="footer-link">Security</a>
+            {legalLinks
+              .filter((link) => legalPaths.includes(link.to))
+              .map((link) => (
+                <Link key={link.to} to={link.to} className="footer-link">
+                  {link.label}
+                </Link>
+              ))}
             <a href="/llms.txt" className="footer-link">llms.txt</a>
           </div>
         </div>

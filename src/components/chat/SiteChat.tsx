@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ChatNotice } from "@/components/chat/ChatNotice";
 import { sendChat, type ChatReply } from "@/lib/gemini-chat";
 import { sameSiteHttpUrl } from "@/lib/public-url";
 
@@ -38,7 +39,6 @@ export function SiteChat() {
   const [pending, setPending] = useState(false);
   const [messages, setMessages] = useState<Turn[]>([]);
   const [error, setError] = useState("");
-  const [sessionId] = useState(() => crypto.randomUUID());
 
   if (hidden) return null;
 
@@ -51,7 +51,7 @@ export function SiteChat() {
     let reply: ChatReply;
     try {
       reply = await sendChat({
-        data: { messages: next.slice(-10), sessionId, page: window.location.href },
+        data: { messages: next.slice(-10) },
       });
     } catch {
       setPending(false);
@@ -88,6 +88,7 @@ export function SiteChat() {
               Close
             </button>
           </header>
+          <ChatNotice />
           <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm text-slate-800">
             <p className="rounded-2xl bg-slate-100 px-3 py-2">Which do you need help with?</p>
             {messages.length === 0 ? (

@@ -1,0 +1,260 @@
+import {
+  RouterProvider,
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+} from "@tanstack/react-router";
+import { describe, expect, test } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
+import { createElement, type ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ChatNotice } from "../src/components/chat/ChatNotice";
+import { Footer } from "../src/components/layout/Footer";
+import { ContactForm } from "../src/components/sections/ContactForm";
+import { LegalPage } from "../src/components/sections/LegalPage";
+import { legalDocuments, onlyIfViewable, viewableLegalPaths } from "../src/data/legal";
+import { contactNotice } from "../src/data/legal/contact-notice";
+import { privacyPolicy } from "../src/data/legal/privacy";
+import {
+  isPublished,
+  legalPlaceholders,
+  list,
+  review,
+  text,
+  unresolvedItems,
+  type LegalDetail,
+  type LegalDetails,
+  type LegalDocument,
+  type LegalPath,
+} from "../src/data/legal/shared";
+import { site } from "../src/data/site";
+import { isChatAllowed } from "../src/lib/chat-access";
+import { buildSitemapXml } from "../src/lib/generate-public-seo";
+import { legalHead } from "../src/lib/legal-head";
+
+const BANNER = "DRAFT – NOT APPROVED FOR PUBLICATION";
+const REVIEW_LABEL = "Internal review – not for publication";
+const allPaths: LegalPath[] = ["/privacy", "/terms", "/security"];
+
+const confirmedDetails: LegalDetails = {
+  legalName: "Example Company",
+  privacyEmail: "privacy@example.com",
+  securityEmail: "security@example.com",
+  address: "1 Example Street",
+  domain: new URL(site.url).host,
+  jurisdiction: "Example City",
+};
+
+/** A finished page. Each test breaks one thing to show that the check catches it. */
+const finished: LegalDocument = {
+  path: "/terms",
+  title: "Finished page",
+  intro: "Intro",
+  metaTitle: "Finished page",
+  metaDescription: "Description",
+  lastUpdated: "1 January 2030",
+  approved: true,
+  sections: [{ title: "Who we are", blocks: [text("Run by {legalName}.")] }],
+};
+
+async function render(element: ReactElement, legalPaths: LegalPath[]) {
+  const rootRoute = createRootRoute({ loader: () => ({ legalPaths, chatEnabled: false }) });
+  const indexRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/",
+    component: () => element,
+  });
+  const router = createRouter({
+    routeTree: rootRoute.addChildren([indexRoute]),
+    history: createMemoryHistory({ initialEntries: ["/"] }),
+  });
+  await router.load();
+  return renderToStaticMarkup(createElement(RouterProvider, { router } as never));
+}
+
+function linksIn(html: string) {
+  return [...html.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
+}
+
+describe("publication check", () => {
+  test("keeps every current page and the form notice as an unapproved draft", () => {
+    expect(legalDocuments.map((document) => document.path)).toEqual(allPaths);
+    for (const content of [...legalDocuments, contactNotice]) {
+      expect(content.approved).toBe(false);
+      expect(unresolvedItems(content).length).toBeGreaterThan(0);
+      expect(isPublished(content)).toBe(false);
+      // Changing the flag alone must not publish an unfinished page.
+      expect(isPublished({ ...content, approved: true })).toBe(false);
+    }
+  });
+
+  test("publishes a page only when it is complete and approved", () => {
+    expect(unresolvedItems(finished, confirmedDetails)).toEqual([]);
+    expect(isPublished(finished, confirmedDetails)).toBe(true);
+    expect(isPublished({ ...finished, approved: false }, confirmedDetails)).toBe(false);
+  });
+
+  test("requires a publication date", () => {
+    const undated = { ...finished, lastUpdated: " " };
+    expect(unresolvedItems(undated, confirmedDetails)).toEqual(["lastUpdated"]);
+    expect(isPublished(undated, confirmedDetails)).toBe(false);
+  });
+
+  test("detects unfilled company details in text and lists", () => {
+    const details = { ...confirmedDetails, legalName: "", address: "" };
+    const page = {
+      ...finished,
+      sections: [{ title: "A", blocks: [text("By {legalName}."), list("At {address}.")] }],
+    };
+    expect(unresolvedItems(page, details)).toEqual(["legalName", "address"]);
+    expect(isPublished(page, details)).toBe(false);
+  });
+
+  test("detects review notes", () => {
+    const page = { ...finished, sections: [{ title: "Liability", blocks: [review("Check.")] }] };
+    expect(unresolvedItems(page, confirmedDetails)).toEqual(['review note in "Liability"']);
+    expect(isPublished(page, confirmedDetails)).toBe(false);
+  });
+
+  test("requires the confirmed domain to match the one used in canonical links", () => {
+    expect(isPublished(finished, { ...confirmedDetails, domain: "" })).toBe(false);
+    expect(isPublished(finished, { ...confirmedDetails, domain: "other.example" })).toBe(false);
+  });
+});
+
+describe("production access", () => {
+  test("holds back drafts outside local development", () => {
+    for (const document of legalDocuments) {
+      expect(onlyIfViewable(document, false)).toBeNull();
+      expect(onlyIfViewable(document, true)).toBe(document);
+    }
+    expect(onlyIfViewable(contactNotice, false)).toBeNull();
+    expect(onlyIfViewable(finished, false, confirmedDetails)).toBe(finished);
+  });
+
+  test("loads all three routes through the server check, not from the page bundle", () => {
+    for (const path of allPaths) {
+      const route = readFileSync(`src/routes${path}.tsx`, "utf8");
+      expect(route).toContain(`loader: () => loadLegalDocument("${path}")`);
+      expect(route).not.toContain("@/data/legal");
+    }
+  });
+
+  test("lists only published pages in the sitemap", () => {
+    const current = buildSitemapXml();
+    const committed = readFileSync("public/sitemap.xml", "utf8");
+    for (const path of allPaths) {
+      expect(current).not.toContain(`${site.url}${path}</loc>`);
+      expect(committed).not.toContain(`${site.url}${path}</loc>`);
+    }
+    const mixed = buildSitemapXml([finished, privacyPolicy], confirmedDetails);
+    expect(mixed).toContain(`${site.url}/terms</loc>`);
+    expect(mixed).not.toContain(`${site.url}/privacy</loc>`);
+  });
+
+  test("shows only published pages in the footer", async () => {
+    const inProduction = linksIn(await render(createElement(Footer), viewableLegalPaths(false)));
+    for (const path of allPaths) expect(inProduction).not.toContain(path);
+    expect(inProduction).not.toContain("#");
+    expect(inProduction).toContain("/contact");
+
+    const published = viewableLegalPaths(false, [finished, privacyPolicy], confirmedDetails);
+    const withTerms = linksIn(await render(createElement(Footer), published));
+    expect(withTerms).toContain("/terms");
+    expect(withTerms).not.toContain("/privacy");
+  });
+});
+
+describe("page rendering", () => {
+  test("marks drafts and their review notes clearly", async () => {
+    for (const document of legalDocuments) {
+      const html = await render(createElement(LegalPage, { document }), allPaths);
+      const notes = document.sections
+        .flatMap((section) => section.blocks)
+        .filter((block) => block.type === "review");
+      expect(notes.length).toBeGreaterThan(0);
+      expect(html).toContain(BANNER);
+      expect(html.split(REVIEW_LABEL).length - 1).toBe(notes.length);
+      expect(html.match(/<aside/g)?.length).toBe(notes.length);
+
+      const names = [...JSON.stringify(document.sections).matchAll(/\{(\w+)\}/g)].map(
+        ([, name]) => name as LegalDetail,
+      );
+      expect(names.length).toBeGreaterThan(0);
+      for (const name of names) {
+        const label = legalPlaceholders[name].replaceAll("'", "&#x27;");
+        expect(html).toMatch(new RegExp(`<mark[^>]*>\\[${label}\\]</mark>`));
+      }
+    }
+  });
+
+  test("never renders a review note as an ordinary paragraph", async () => {
+    const page = { ...finished, sections: [{ title: "A", blocks: [review("Secret note.")] }] };
+    const html = await render(createElement(LegalPage, { document: page }), allPaths);
+    const outsideNotes = html.replace(/<aside[\s\S]*?<\/aside>/g, "");
+    expect(html).toContain("Secret note.");
+    expect(outsideNotes).not.toContain("Secret note.");
+  });
+
+  test("asks search engines not to index drafts", () => {
+    for (const document of legalDocuments) {
+      expect(legalHead(document).meta).toContainEqual({ name: "robots", content: "noindex" });
+    }
+    expect(legalHead(undefined).meta).toContainEqual({ name: "robots", content: "noindex" });
+  });
+
+  test("points internal links at real routes, and drops links to unpublished pages", async () => {
+    const targets = [...legalDocuments, contactNotice].flatMap((content) =>
+      [...JSON.stringify(content.sections).matchAll(/\]\((\/[\w-]+)\)/g)].map(([, path]) => path),
+    );
+    expect(targets.length).toBeGreaterThan(0);
+    for (const path of targets) expect(existsSync(`src/routes${path}.tsx`)).toBe(true);
+
+    const page = createElement(LegalPage, { document: privacyPolicy });
+    expect(linksIn(await render(page, allPaths))).toContain("/security");
+    expect(linksIn(await render(page, ["/privacy"]))).not.toContain("/security");
+  });
+});
+
+describe("Contact form and chat notices", () => {
+  test("links the form to a section that exists in the Privacy Policy", async () => {
+    const form = linksIn(await render(createElement(ContactForm, {}), ["/privacy"]));
+    expect(form).toContain("/privacy#contact-form-data");
+    const policy = await render(createElement(LegalPage, { document: privacyPolicy }), allPaths);
+    expect(policy.match(/id="contact-form-data"/g)?.length).toBe(1);
+  });
+
+  test("does not link the form to a policy that visitors cannot open", async () => {
+    const html = await render(createElement(ContactForm, {}), viewableLegalPaths(false));
+    expect(html).toContain("When you submit this form, Triodec uses the information you provide");
+    expect(html).not.toContain("/privacy");
+  });
+
+  test("describes the budget exactly as the form sends it", async () => {
+    const html = await render(createElement(ContactForm, {}), []);
+    expect(html).toMatch(/aria-pressed="true"[^>]*>Not sure yet</);
+    const policy = JSON.stringify(privacyPolicy.sections);
+    expect(policy).toContain("The budget option you select, including 'Not sure yet'.");
+    expect(policy).not.toContain("budget range you select, if provided");
+    expect(JSON.stringify(contactNotice.sections)).toContain("including 'Not sure yet'");
+  });
+
+  test("keeps the chat off without approval and a published Privacy Policy", () => {
+    expect(isChatAllowed(undefined, true)).toBe(false);
+    expect(isChatAllowed("", true)).toBe(false);
+    expect(isChatAllowed("yes", true)).toBe(false);
+    expect(isChatAllowed("true", false)).toBe(false);
+    expect(isChatAllowed("true", true)).toBe(true);
+    // Production today: even an approved key cannot switch the chat on.
+    expect(isChatAllowed("true", viewableLegalPaths(false).includes("/privacy"))).toBe(false);
+  });
+
+  test("tells visitors how the chat handles messages", async () => {
+    const html = await render(createElement(ChatNotice), ["/privacy"]);
+    expect(html).toContain("Google&#x27;s Gemini service");
+    expect(html).toContain("not emailed to Triodec");
+    expect(html).toContain("passwords");
+    expect(linksIn(html)).toContain("/privacy");
+  });
+});

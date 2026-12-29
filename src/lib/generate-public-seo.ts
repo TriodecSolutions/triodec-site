@@ -2,6 +2,8 @@ import { aiServices } from "@/data/ai";
 import { caseStudies } from "@/data/case-studies";
 import { faqs } from "@/data/faqs";
 import { industries } from "@/data/industries";
+import { legalDocuments, viewableLegalPaths } from "@/data/legal";
+import { legalDetails } from "@/data/legal/shared";
 import { posts } from "@/data/posts";
 import { site } from "@/data/site";
 import { solutions } from "@/data/solutions";
@@ -128,8 +130,8 @@ export function buildLlmsTxt(): string {
 
 type SitemapEntry = { path: string; changefreq: string; priority: string };
 
-/** XML sitemap from the same live route list. No careers or retired URLs. */
-export function buildSitemapXml(): string {
+/** XML sitemap from the same live route list. No careers, retired URLs or unapproved legal pages. */
+export function buildSitemapXml(documents = legalDocuments, details = legalDetails): string {
   const entries: SitemapEntry[] = [
     { path: "/", changefreq: "weekly", priority: "1.0" },
     { path: "/ai", changefreq: "weekly", priority: "0.9" },
@@ -164,6 +166,11 @@ export function buildSitemapXml(): string {
       priority: "0.7",
     })),
     { path: "/contact", changefreq: "monthly", priority: "0.8" },
+    ...viewableLegalPaths(false, documents, details).map((path) => ({
+      path,
+      changefreq: "yearly",
+      priority: "0.3",
+    })),
   ];
 
   const urls = entries

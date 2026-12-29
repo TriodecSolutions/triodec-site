@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { submitContact } from "@/lib/submit-contact";
 import { Container } from "@/components/layout/Container";
@@ -25,7 +26,10 @@ import {
   CircleHelp,
   RefreshCw,
 } from "lucide-react";
+import { ContactDataNotice } from "@/components/sections/ContactDataNotice";
+import type { LegalContent } from "@/data/legal/shared";
 import { site } from "@/data/site";
+import { useSiteStatus } from "@/lib/use-site-status";
 
 const interests = [
   { id: "ai-agents", label: "AI Agents", icon: Bot },
@@ -51,7 +55,8 @@ const budgets = [
   { value: "Not sure yet", label: "Not sure yet" },
 ];
 
-export function ContactForm({ id }: { id?: string }) {
+export function ContactForm({ id, notice }: { id?: string; notice?: LegalContent | null }) {
+  const { legalPaths } = useSiteStatus();
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -413,8 +418,26 @@ export function ContactForm({ id }: { id?: string }) {
                             </p>
                           )}
                           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                            <p className="text-xs text-muted-foreground">
-                              We'll use the information you provide to respond to your enquiry.
+                            <p className="text-xs leading-relaxed text-muted-foreground">
+                              When you submit this form, Triodec uses the information you provide to
+                              respond to your enquiry and discuss your requirements.
+                              {legalPaths.includes("/privacy") ? (
+                                <>
+                                  {" "}
+                                  Read our{" "}
+                                  {/* Opens in a new tab so a half-written enquiry isn't lost. */}
+                                  <Link
+                                    to="/privacy"
+                                    hash="contact-form-data"
+                                    target="_blank"
+                                    className="text-primary underline underline-offset-4 hover:no-underline"
+                                  >
+                                    Privacy Policy
+                                    <span className="sr-only"> (opens in a new tab)</span>
+                                  </Link>
+                                  .
+                                </>
+                              ) : null}
                             </p>
                             <Button
                               type="submit"
@@ -426,6 +449,7 @@ export function ContactForm({ id }: { id?: string }) {
                               <ArrowRight className="ml-1 size-4 transition group-hover:translate-x-0.5" />
                             </Button>
                           </div>
+                          {notice ? <ContactDataNotice notice={notice} /> : null}
                         </div>
                       </motion.form>
                     )}
