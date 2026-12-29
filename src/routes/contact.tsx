@@ -5,15 +5,7 @@ import { FAQ } from "@/components/sections/FAQ";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { motion } from "framer-motion";
-import {
-  Clock,
-  MessageSquare,
-  FileCheck2,
-  Map as MapIcon,
-  Mail,
-  Phone,
-  ArrowRight,
-} from "lucide-react";
+import { Clock, MessageSquare, FileCheck2, Mail, ArrowRight } from "lucide-react";
 import { site } from "@/data/site";
 import { contactFaqs } from "@/data/faqs";
 import { absoluteUrl, canonicalLink, faqJsonLd } from "@/lib/seo";
@@ -70,10 +62,6 @@ const notQuite = [
   "Requests for additional people, with no defined piece of work.",
   "An AI project discussion with no problem, no possible user, and no question to explore. An early AI idea is still welcome. We can help you work out the question first.",
 ];
-
-const officeAddress = `${site.address}, India`;
-const officeMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeAddress)}`;
-const officeHours = "Monday to Friday, 9:00 to 18:00";
 
 function ContactPage() {
   return (
@@ -250,7 +238,8 @@ function ContactPage() {
                     Prefer to speak with us directly?
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    You can also reach us by email or phone, or visit our office in Ahmedabad.
+                    If you would rather write than use the form, email is a good place to start. A
+                    short note is enough.
                   </p>
                   <ul className="mt-4 space-y-4">
                     <li className="flex items-start gap-3">
@@ -269,36 +258,27 @@ function ContactPage() {
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="grid size-9 place-items-center rounded-lg bg-primary-soft text-primary">
-                        <Phone className="size-4" />
+                        <MessageSquare className="size-4" />
                       </span>
                       <div>
-                        <div className="text-sm font-semibold text-foreground">Phone</div>
-                        <a
-                          href={`tel:${site.phone.replace(/\s/g, "")}`}
-                          className="text-sm text-muted-foreground hover:text-primary"
-                        >
-                          {site.phone}
-                        </a>
-                        <div className="mt-1 text-xs text-muted-foreground">{officeHours}</div>
-                        <div className="text-xs text-muted-foreground">
-                          India Standard Time (IST, UTC+5:30)
+                        <div className="text-sm font-semibold text-foreground">Reply</div>
+                        <div className="text-sm text-muted-foreground">{site.responseTime}</div>
+                        <div className="mt-1 text-xs text-muted-foreground">
+                          The first reply comes by email, from someone who can understand the work.
                         </div>
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="grid size-9 place-items-center rounded-lg bg-primary-soft text-primary">
-                        <MapIcon className="size-4" />
+                        <FileCheck2 className="size-4" />
                       </span>
                       <div>
-                        <div className="text-sm font-semibold text-foreground">Office</div>
-                        <a
-                          href={officeMapsUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-muted-foreground hover:text-primary"
-                        >
-                          {officeAddress}
-                        </a>
+                        <div className="text-sm font-semibold text-foreground">What to send</div>
+                        <div className="text-sm text-muted-foreground">A short note is enough</div>
+                        <div className="mt-1 text-xs text-muted-foreground">
+                          Describe what you're trying to do, and what's in the way today. Leave out
+                          anything you don't know yet.
+                        </div>
                       </div>
                     </li>
                   </ul>

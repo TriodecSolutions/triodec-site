@@ -9,8 +9,6 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Check,
   Mail,
-  MapPin,
-  Phone,
   Sparkles,
   Bot,
   Cloud,
@@ -52,10 +50,6 @@ const budgets = [
   { value: "$250K+", label: "$250K+" },
   { value: "Not sure yet", label: "Not sure yet" },
 ];
-
-const officeAddress = `${site.address}, India`;
-const officeMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeAddress)}`;
-const officeHours = "Monday to Friday, 9:00 to 18:00";
 
 export function ContactForm({ id }: { id?: string }) {
   const [submitted, setSubmitted] = useState(false);
@@ -159,19 +153,26 @@ export function ContactForm({ id }: { id?: string }) {
               </div>
             </div>
 
-            <ul className="mt-10 space-y-5">
-              <li className="flex items-start gap-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary">
-                  <Mail className="size-4" />
+            <a
+              href={`mailto:${site.email}`}
+              className="group mt-10 flex items-center gap-4 rounded-3xl border border-border bg-card p-5 shadow-soft transition hover:border-primary/30 hover:shadow-[0_24px_48px_-28px_rgba(4,102,200,0.35)]"
+            >
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary transition-transform duration-500 group-hover:scale-105">
+                <Mail className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  Or write directly
                 </span>
-                <div>
-                  <div className="text-sm font-semibold text-foreground">Email</div>
-                  <a href={`mailto:${site.email}`} className="text-sm text-muted-foreground hover:text-primary">
-                    {site.email}
-                  </a>
-                </div>
-              </li>
-            </ul>
+                <span className="mt-1.5 block truncate font-display text-lg font-semibold tracking-tight text-foreground group-hover:text-primary">
+                  {site.email}
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                  A team member replies within one business day.
+                </span>
+              </span>
+              <ArrowRight className="size-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+            </a>
           </Reveal>
 
           {/* RIGHT. Creative form */}
