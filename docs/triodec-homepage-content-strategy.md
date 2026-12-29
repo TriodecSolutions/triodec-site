@@ -126,6 +126,8 @@ The Ahmedabad address, phone number, and hours stay in the footer and on the con
 
 Professional, direct, and approachable. Say the business situation first and the technical work second. Keep a technical term when a technical reader needs it, and let the sentence beside it explain the term.
 
+Conversations stay in ordinary spoken sentences. Do not use a colon (`:`) or a dash (`-`, `–`, or `—`) in a reply, a first note, or any line meant to be read as talk. Those marks make the sentence look drafted rather than said, so the reply will not look organic. Use a new sentence, a comma, or a full stop instead.
+
 ---
 
 # Part 3: Revised homepage architecture
@@ -327,6 +329,7 @@ These rules apply to the illustration now and to any future build.
 6. It does not mention client projects or claim Triodec has done similar work.
 7. The note fits on one screen, at about 150 words.
 8. It says plainly what happens to the text a visitor types.
+9. The note and any reply use ordinary spoken sentences. Do not use a colon (`:`) or a dash (`-`, `–`, or `—`). Those marks make the reply look drafted rather than said, so it will not look organic. Use a new sentence, a comma, or a full stop instead.
 
 ## The concept's role before anything is built
 
