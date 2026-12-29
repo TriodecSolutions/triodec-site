@@ -4,7 +4,7 @@ export const site = {
   founded: 2022,
   tagline: "Custom software, web and mobile apps, and practical AI.",
   description:
-    "Triodec started in 2022. We design and build custom software, web and mobile apps, and practical AI for new products and existing systems.",
+    "Triodec designs, builds and improves custom software, web and mobile apps, and practical AI, along with the cloud and integrations behind them.",
   email: "solutions@triodec.com",
   phone: "+91 87350 69548",
   address: "Chinar Bungalows, Prahlad Nagar, Ahmedabad, Gujarat 380015",
