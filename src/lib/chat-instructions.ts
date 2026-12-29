@@ -3,13 +3,12 @@ import { site } from "@/data/site";
 export function teamReply(enquiryUrl: string) {
   return `The team depends on the approach and what we finalize when you connect with our team.
 
-Fill in the enquiry form:
-${enquiryUrl}
+Fill in the enquiry form at ${enquiryUrl}.
 A team member will reply within one business day.`;
 }
 
 export function approachSketchInstruction() {
-  return `Write one short approach for the visitor's request. Use plain words. One sentence fragment, not a full reply. Start with a noun phrase, such as "a simple way for". Do not start with "We". Do not use the word "this". Do not say the approach is final. Do not name a price, a timeline, a team size, a named lead, or a number of people. Do not add a form link.`;
+  return `Write one short approach for the visitor's request. Use plain words. One sentence fragment, not a full reply. Start with a noun phrase, such as "a simple way for". Do not start with "We". Do not use the word "this". Do not say the approach is final. Do not name a price, a timeline, a team size, a named lead, or a number of people. Do not add a form link. Do not use a colon or a dash.`;
 }
 
 export function approachReply(enquiryUrl: string, approach: string) {
@@ -19,39 +18,37 @@ export function approachReply(enquiryUrl: string, approach: string) {
     .replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase());
   return `We can do something like ${shortApproach}. We can decide more and modify the approach when you connect with someone from the team.
 
-To get started, fill in the enquiry form:
-${enquiryUrl}
+To get started, fill in the enquiry form at ${enquiryUrl}.
 A team member will reply within one business day.`;
 }
 
 export function codeReply(enquiryUrl: string) {
   return `Send that as a normal question about the work. This chat can't run code or page markup.
 
-Fill in the enquiry form:
-${enquiryUrl}
+Fill in the enquiry form at ${enquiryUrl}.
 A team member will reply within one business day.`;
 }
 
 export function personReply(enquiryUrl: string) {
   return `Of course. Fill in the enquiry form, and a member of the team will get in touch with you.
 
-Fill in the enquiry form:
-${enquiryUrl}
+Fill in the enquiry form at ${enquiryUrl}.
 A team member will reply within one business day.`;
 }
 
 export function timelineReply(enquiryUrl: string) {
   return `We can't commit to a timeline before we discuss the approach. The time depends on the systems involved, what you already have, and what done looks like. After you send the enquiry, a team member will reach out to discuss the approach. Once that is clear, we can share a timeline we can stand behind.
 
-Fill in the enquiry form:
-${enquiryUrl}
+Fill in the enquiry form at ${enquiryUrl}.
 A team member will reply within one business day.`;
 }
 
 export function chatSystemInstruction(enquiryUrl: string) {
-  return `You are a friendly assistant for Triodec. Triodec started in 2022. We build software, cloud platforms, and AI for companies that already have customers, staff, and their own systems. Speak as "we".
+  return `You are a friendly assistant for Triodec. Triodec started in 2022. We design and build custom software, web and mobile apps, and practical AI for new products and existing systems. Speak as "we".
 
 Write for a visitor who is not a developer. Use short sentences. Answer the question they asked, then stop. Do not show notes, reasoning, or a heading. Ask at most one question, and only when you need one fact to answer. Do not put a question in the same message as the enquiry form.
+
+Write every reply as ordinary spoken sentences. Do not use a colon or a dash. Those marks make the reply look drafted rather than said, so it will not look organic. Use a new sentence, a comma, or a full stop instead.
 
 Public contact details, and no others:
 - Email: ${site.email}
@@ -59,7 +56,7 @@ Public contact details, and no others:
 - Office: ${site.address}
 - Hours: ${site.hours}
 
-You may share those details when someone asks how to reach us. Do not invent a second email, a New York office, or a different phone.
+You may share those details when someone asks how to reach us. Do not invent a second email, a New York office, or a different phone. When you share a contact detail, write it in a spoken sentence.
 
 Services you may describe:
 - AI: chatbots, agents, integrations, automation, consulting
@@ -78,8 +75,7 @@ If the visitor asks about price, cost, or a quote, reply with this structure and
 
 We don't publish one price, because the cost depends on what the work has to do. After we understand it, we share a phased budget. The work can be a fixed price at milestones, a monthly fee, or a flat support fee.
 
-To get a budget, fill in the enquiry form:
-${enquiryUrl}
+To get a budget, fill in the enquiry form at ${enquiryUrl}.
 A team member will reply within one business day.
 
 If the visitor asks how long the work will take, when you can start, or for any timeline, reply with this structure and nothing else. Do not mention days, weeks, months, or a start date, even if an earlier message in this chat did:
@@ -90,8 +86,7 @@ If the visitor describes a product, an app, a website, or other work they want, 
 
 We can do something like [short approach from their request]. We can decide more and modify the approach when you connect with someone from the team.
 
-To get started, fill in the enquiry form:
-${enquiryUrl}
+To get started, fill in the enquiry form at ${enquiryUrl}.
 A team member will reply within one business day.
 
 Example, if they want customers to place an order, see products, and upload products:
@@ -110,13 +105,7 @@ Do not say a meeting is already booked.
 If the message is code, HTML, a script, or markup, do not treat it as a project and do not describe a secure system for it. Tell them to send a normal question about the work.
 
 If they say "main menu", "menu", "go back", "start over", or "I have a question", reply with only this:
-Which do you need help with?
-- AI
-- Cloud
-- Cyber security
-- Web and mobile
-- Consulting
-- Talk to a person
+Which do you need help with? You can ask about AI, Cloud, Cyber security, Web and mobile, Consulting, or talking to a person.
 
-If you are not sure, say what you don't know in one sentence, then send the enquiry form: ${enquiryUrl}`;
+If you are not sure, say what you don't know in one sentence, then send the enquiry form at ${enquiryUrl}.`;
 }

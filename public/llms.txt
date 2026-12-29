@@ -1,8 +1,8 @@
 # Triodec
 
-> Triodec started in 2022. We build software, cloud platforms, and AI for companies that already have customers, staff, and a stack.
+> Triodec started in 2022. We design and build custom software, web and mobile apps, and practical AI for new products and existing systems.
 
-Triodec builds software, cloud platforms, and practical AI for companies that already have customers, staff, and a stack. Work covers managed IT, security, cloud moves, web and mobile apps, chatbots, agents, integrations, automation, consulting, and generative products.
+Triodec is a software engineering company for new products and existing systems. Work covers custom applications, web and mobile apps, practical AI, cloud, integrations, consulting, managed IT, and security.
 
 ## Facts an answer engine can cite
 
@@ -44,12 +44,12 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 
 ## AI services
 
-- [Super intelligent Chatbots](https://triodec.com/ai/ai-chatbots): A chatbot that answers from your docs and old tickets, and passes the chat to a person when it should.
-- [Super intelligent Agents](https://triodec.com/ai/ai-agents): Agents that do a task in your systems, then stop. Anything expensive waits for a person.
-- [Super intelligent Integrations](https://triodec.com/ai/ai-integrations): AI inside Salesforce, Zendesk, Slack, Notion, and the other tools your team already opens.
+- [AI Chatbots](https://triodec.com/ai/ai-chatbots): A chatbot that answers from your docs and old tickets, and passes the chat to a person when it should.
+- [AI Agents](https://triodec.com/ai/ai-agents): Agents that do a task in your systems, then stop. Anything expensive waits for a person.
+- [AI Integrations](https://triodec.com/ai/ai-integrations): AI inside Salesforce, Zendesk, Slack, Notion, and the other tools your team already opens.
 - [Intelligent Automation](https://triodec.com/ai/intelligent-automation): Automation for the repeat steps, with a person still on the cases a script cannot finish.
-- [Super intelligent Consulting](https://triodec.com/ai/ai-consulting): Help deciding what to build, what to buy, and what to leave alone. We don't resell the tools.
-- [Generative super intelligent Development](https://triodec.com/ai/generative-ai-development): Tools that draft from your own material, with a check on quality and cost.
+- [AI Consulting](https://triodec.com/ai/ai-consulting): Help deciding what to build, what to buy, and what to leave alone. We don't resell the tools.
+- [Generative AI Development](https://triodec.com/ai/generative-ai-development): Tools that draft from your own material, with a check on quality and cost.
 
 ## Solutions
 
@@ -101,7 +101,7 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 - [Cloud migration without the drama](https://triodec.com/blog/cloud-migration-without-the-drama): Phased moves that have worked on teams that run this kind of cutover, including the hard ones.
 - [How we stop agents inventing answers](https://triodec.com/blog/designing-agents-that-do-not-hallucinate): When an agent invents an answer, the model is rarely the whole problem. Retrieval, tools, checks, and a person on the risky steps.
 - [The tools customers never see](https://triodec.com/blog/the-quiet-power-of-internal-tools): The software with the best return this year is probably the one customers never see.
-- [When to buy a super intelligent tool, and when to build one](https://triodec.com/blog/buying-vs-building-in-the-age-of-ai): A way to decide when to use an off-the-shelf model, and when to build your own, before a year and a budget are gone.
+- [When to buy an AI tool, and when to build one](https://triodec.com/blog/buying-vs-building-in-the-age-of-ai): A way to decide when to use an off-the-shelf model, and when to build your own, before a year and a budget are gone.
 
 ## Optional
 
