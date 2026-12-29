@@ -70,6 +70,23 @@ function CaseStudySectionBlock({
             </p>
           ))}
         </Reveal>
+        {section.problems?.length ? (
+          <Reveal className="mt-10">
+            <h3 className="font-display text-xl font-semibold">
+              {section.problemsTitle ?? "Problems to solve"}
+            </h3>
+            <ul className="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-2">
+              {section.problems.map((problem) => (
+                <li key={problem.title} className="border-l-2 border-primary/30 pl-5">
+                  <h4 className="font-display text-base font-semibold">{problem.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {problem.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ) : null}
         {section.steps?.length ? (
           <Stagger className="mt-10 grid gap-4 md:grid-cols-2">
             {section.steps.map((step, index) => (

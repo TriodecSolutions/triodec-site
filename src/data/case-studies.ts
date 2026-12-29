@@ -14,6 +14,9 @@ export type CaseStudySection = {
   paragraphs?: string[];
   features?: CaseStudyFeature[];
   steps?: CaseStudyStep[];
+  /** Short problem points for the challenge section. Each one names the work that answers it. */
+  problemsTitle?: string;
+  problems?: CaseStudyFeature[];
 };
 
 export type CaseStudy = {
@@ -124,8 +127,32 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "The challenge of coordinating field and office work",
         paragraphs: [
-          "When a job, a schedule, a parts list and an invoice sit in different places, small gaps become daily problems. The office may assign a crew without seeing that a part is missing. The person on site may finish the work without the estimate and the invoice staying on the same account. Someone then has to reconstruct the job from calls, texts and spreadsheets.",
-          "Office staff need a view of tasks, priorities and progress. Field teams need to know who is working, what they are on and when it is due. Customers need an estimate they can read, and the business needs the invoice and payment to stay with that customer. The work mattered because those needs belong to one job, even when different people handle each part of it.",
+          "On a contracting job, the office and the site each know part of the story. The office has the customer, the dates and the price. The crew knows what has been done and what is still missing. When the job, the schedule, the parts list and the invoice sit in different places, each side has to check with the other before it can act.",
+          "The gaps may look small, but they become daily problems. A crew can be assigned before anyone sees that a part is missing. Work can be finished on site without the estimate and the invoice staying on the same account. Someone then has to reconstruct the job from calls, texts and spreadsheets, and the customer waits while that happens.",
+          "The product had its own constraint. Contractors do not all run their work the same way, and the portal already holds jobs, stock and invoices. It had to support more of that work without disturbing the job record everyone depends on.",
+        ],
+        problemsTitle: "What the portal had to solve",
+        problems: [
+          {
+            title: "The office and the site see different versions of a job",
+            description:
+              "Progress, deadlines and crew details are hard to trust when each side keeps its own list. The portal gives both the same job record, on a desktop, a tablet or a phone.",
+          },
+          {
+            title: "A missing part is noticed too late",
+            description:
+              "If stock is tracked away from the job, the shortage may only show up when the crew needs the part. In the portal, inventory and orders sit beside the work.",
+          },
+          {
+            title: "Billing loses touch with the work",
+            description:
+              "An estimate, an invoice and a payment can easily end up in separate threads. The portal keeps all three on the customer's account.",
+          },
+          {
+            title: "New modules can put existing records at risk",
+            description:
+              "A portal that holds live jobs has to grow carefully. We updated the architecture and the database so modules are easier to add without breaking the job record.",
+          },
         ],
       },
       {
@@ -259,8 +286,32 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Managing different types of events",
         paragraphs: [
-          "A studio rarely sells only one kind of booking. A one-off workshop, a weekly class, a camp and a private event do not behave the same way, but they still draw on the same seats, the same calendar and the same customer records. If those bookings are taken in different places, the desk and the website can disagree about who has a seat.",
-          "Waitlists make that harder. A sold-out class still needs a fair way to offer a seat when one opens. Payment, coupons and gift cards add another step. Reminders and check-in come after the booking, and they only work if they are attached to the same listing. The problem was not a missing button. It was keeping the whole booking journey on one calendar.",
+          "A studio rarely sells only one kind of booking. A one-off workshop, a weekly class, a camp and a private event do not behave the same way, but they still draw on the same seats, the same calendar and the same customer records.",
+          "When bookings are taken in different places, the desk and the website can disagree about who has a seat. A guest who books by phone may not appear in the online count, so the same place can be promised twice. The host then has to sort it out, and a guest may be the first to find out.",
+          "The booking is not the end of it either. Waitlists, payments, coupons, gift cards, reminders and check-in all depend on the same listing. The need was to keep that whole journey on one calendar, for hosts running the session as well as guests trying to book it.",
+        ],
+        problemsTitle: "Where a booking can go wrong",
+        problems: [
+          {
+            title: "The same seat can be sold twice",
+            description:
+              "Separate lists for online, phone and front desk bookings do not share a seat count. Occasion puts all three on one calendar.",
+          },
+          {
+            title: "A cancelled seat goes unused",
+            description:
+              "When a sold-out class has a cancellation, someone has to remember who was waiting. The waitlist tells the next person when a seat opens.",
+          },
+          {
+            title: "Payments have to be matched to bookings",
+            description:
+              "If the money is taken elsewhere, the host has to work out which booking it belongs to. Square or Stripe payments, coupons and gift cards stay with the order.",
+          },
+          {
+            title: "Each format needs its own arrangement",
+            description:
+              "A series, a camp and a drop-in follow different rules. Hosts can set them up on the same platform, without a separate booking tool for each.",
+          },
         ],
       },
       {
@@ -424,8 +475,32 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Why invoice follow-ups need a consistent process",
         paragraphs: [
-          "Following up on unpaid invoices takes time because the work is repetitive and easy to postpone. Someone has to remember the email, the text and the call, then remember again the next week. When the office is busy, the follow-up slips, and the books get updated later.",
-          "The team still needs to decide which invoices to chase. Not every open invoice should be treated the same way, and not every customer reply can be handled as a routine reminder. A dispute, a missed promise to pay, or an account that needs a real conversation still needs a person. The product had to take on the routine follow-up without taking those decisions away from the team.",
+          "Following up on unpaid invoices is repetitive and easy to postpone. Someone has to remember the email, the text and the call, then remember again the next week. When the office is busy, the follow-up slips, and the books get updated later. The work is finished, but the business is still waiting for the money.",
+          "Sending more reminders is not the full answer. Not every open invoice should be treated the same way. A dispute, a missed promise to pay, or an account that needs a real conversation still needs a person. The product had to take on the routine follow-up without taking those decisions away from the team.",
+          "There was also a technical problem behind the product. Application logic sat in a Node.js repository alongside a Rails application, and two payment services lived in their own repositories. Follow-up, payment and QuickBooks sync depend on one another, and they were harder to keep together while those pieces sat apart.",
+        ],
+        problemsTitle: "What needed to change",
+        problems: [
+          {
+            title: "Follow-up depends on someone remembering",
+            description:
+              "A busy week is enough for a reminder to be missed. Email, text and voicemail reminders go out on the schedule the business sets.",
+          },
+          {
+            title: "Some accounts need more care than a reminder",
+            description:
+              "The team chooses which invoices to follow up on. Disputes and missed promises are flagged, and an AI-drafted reply waits for approval before it is sent.",
+          },
+          {
+            title: "Paying and updating the books are separate tasks",
+            description:
+              "A reminder without a way to pay leads to another conversation. The message carries a card or ACH link, and the payment syncs back to QuickBooks.",
+          },
+          {
+            title: "One product was spread across several codebases",
+            description:
+              "We moved the Node.js logic and both payment services into a single Rails application, and redesigned the database for invoice lists, payment history and sync reliability.",
+          },
         ],
       },
       {
@@ -589,8 +664,27 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Managing conference registrations and event details",
         paragraphs: [
-          "Conference registration is more than collecting attendee names. An organiser has to publish the event, set out the sessions, introduce the speakers, price the options and take payment. Attendees then choose from those options. If the programme and the signup live in different places, the details drift apart.",
-          "The booking flow had to be defined from the start. Organisers needed a way to set up the event. Attendees needed a way to register without losing the session, speaker and add-on details along the way. The platform also had to support more than one organisation, without mixing one organiser's event data with another's.",
+          "Conference registration is more than collecting attendee names. An organiser has to publish the event, set out the sessions, introduce the speakers, price the options and take payment. Attendees then have to make sense of those choices and book the right ones.",
+          "If the programme and the signup live in different places, the details drift apart. A session moves or a price changes, and the update has to be made twice. Miss one, and an attendee may book from details that are no longer correct.",
+          "Face to Face was designed and built as a new product, so the booking flow had to be defined from the start. It also had to support more than one organisation, without mixing one organiser's event data with another's.",
+        ],
+        problemsTitle: "What the platform had to handle",
+        problems: [
+          {
+            title: "The programme and the signup fall out of step",
+            description:
+              "Organisers plan sessions, speakers and add-ons in one admin panel. Attendees see the published details on the same path they use to register.",
+          },
+          {
+            title: "Optional extras become a second booking",
+            description:
+              "An extra such as a gala is easy to miss when it is handled after registration. Add-ons can be chosen on the same registration and paid for at checkout.",
+          },
+          {
+            title: "Several organisers share one system",
+            description:
+              "Each organisation needs its own events and attendee records. We built the architecture around a separate admin panel for each one.",
+          },
         ],
       },
       {
@@ -741,8 +835,32 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Managing regional product and pricing rules",
         paragraphs: [
-          "An electronics store in one country cannot simply reuse every rule from another country. Language, tax, shipping, prices, returns and the trade-in can all change. At the same time, the business still needs the product catalogue and the orders to match the ERP.",
-          "A visitor should land on the store for their region. The product and order records should not drift away from the rest of the business. The work was to give each region its own store without building a separate commerce system for every country.",
+          "An electronics store in one country cannot simply reuse every rule from another. Language, tax, shipping, prices, returns and the trade-in can all change at the border.",
+          "Two simple approaches both cause trouble. A separate commerce system for every country means the same products and the same fixes have to be managed several times. A single store for everyone means some shoppers see a language, a price or a delivery rule that does not apply to them.",
+          "The ERP added a firm requirement. However different the storefronts became, the catalogue and the orders still had to match the ERP. A regional store could follow local rules, but its product and order records could not drift away from the rest of the business.",
+        ],
+        problemsTitle: "What had to work in every region",
+        problems: [
+          {
+            title: "Shoppers can land on the wrong store",
+            description:
+              "Prices and delivery rules are only useful if they apply to the visitor. A proxy in front of the stores sends each person to the one for their region.",
+          },
+          {
+            title: "The rules change from country to country",
+            description:
+              "Language, prices, tax, shipping, returns and the trade-in are set for each store, so one region's rules do not have to suit another.",
+          },
+          {
+            title: "Regional catalogues can drift apart",
+            description:
+              "A product list kept only on a storefront soon needs its own upkeep. The catalogue and the orders stay in sync with the ERP.",
+          },
+          {
+            title: "Each new region could mean a new system",
+            description:
+              "On the shared Rails platform, a new region is another store with its own admin and storefront.",
+          },
         ],
       },
       {
@@ -829,7 +947,7 @@ export const caseStudies: CaseStudy[] = [
     title: "AAIS",
     headline: "Helping people report suspicious emails from their inbox.",
     excerpt:
-      "Cyber Security awareness software with a Gmail add-in, an Outlook add-in, and the APIs that take a report from the inbox.",
+      "A suspicious email is easy to delete and harder to report. AAIS is cyber security awareness software that lets people report it from Gmail or Outlook.",
     description:
       "AAIS helps people report suspicious emails without leaving their inbox. Triodec worked on the Django application, including the APIs and add-ins for Gmail and Outlook, along with documentation for the teams using and maintaining them.",
     client: "Security teams",
@@ -884,8 +1002,27 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Making email reporting easier for users",
         paragraphs: [
-          "A suspicious email is easy to delete, forward to a colleague, or leave sitting in the inbox. None of those actions gives the security team a clean report. The report has to start in the mailbox the person already has open, because that is where the message is.",
-          "Once the person reports it, the application has to receive the report through an API. The people who run the system also need documentation for the add-ins and the APIs, otherwise the reporting path is hard to support after the original build.",
+          "A suspicious email leaves the decision with the person who received it. They may not be sure it is a threat, and they have other work to do. Deleting it, forwarding it to a colleague or leaving it in the inbox can all feel easier than finding out how to report it.",
+          "None of those actions gives the security team a clean report. A deleted message tells them nothing, and a forwarded one may never reach the right person. If the same email has gone to others, the team may not know that anyone has noticed it.",
+          "The report therefore had to start in the mailbox the person already has open. Gmail and Outlook are separate mailboxes, so each needed its own add-in. The people who run the system also needed to be able to support that path after the original build.",
+        ],
+        problemsTitle: "What stands in the way of a report",
+        problems: [
+          {
+            title: "Reporting takes people away from the message",
+            description:
+              "Every extra step gives someone a reason to leave it for later. The Gmail and Outlook add-ins put the report beside the email they are reading.",
+          },
+          {
+            title: "The report never reaches the security team",
+            description:
+              "A forwarded email still has to be picked up and recorded by someone. The APIs take the report from either add-in into the Django application.",
+          },
+          {
+            title: "Only the original developers know how it works",
+            description:
+              "Mailbox integrations need looking after. We documented the APIs and both add-ins for the teams who use and maintain them.",
+          },
         ],
       },
       {
@@ -1025,8 +1162,27 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Why access requests need a clear approval process",
         paragraphs: [
-          "A new account has to be checked before it exists in SAP. If the request, the approval and the update are separate steps, it is easy for the directory, the email decision and the SAP record to fall out of line.",
+          "Giving a person access involves more than creating an account. The person has to be identified, someone has to agree to the request, and the user record has to be updated in SAP. A new account has to be checked before it exists there.",
+          "If the request, the approval and the update are separate steps, it is easy for the directory, the email decision and the SAP record to fall out of line. Details may be typed again from one system into another. An approval may be given without the update following it. The more serious risk is a change in SAP with no clear decision behind it.",
           "The team needed one path. The request should start from the directory, a person should approve or reject it, and only an approved request should update the user record.",
+        ],
+        problemsTitle: "What the request had to get right",
+        problems: [
+          {
+            title: "User details are entered more than once",
+            description:
+              "Retyping leaves room for a mismatch between systems. The application reads the person from Azure AD through Microsoft Graph.",
+          },
+          {
+            title: "The decision is separated from the request",
+            description:
+              "An approval is hard to act on if it is not tied to what was asked. The approver gets an email for that request and can approve or reject it.",
+          },
+          {
+            title: "SAP could change before anyone has agreed",
+            description:
+              "The order matters as much as the connection. The update goes to SAP only after approval, and a rejection stops the request there.",
+          },
         ],
       },
       {
@@ -1149,8 +1305,27 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Making the company's offering easier to understand",
         paragraphs: [
-          "A buyer visiting the site needs to know who the company is, what it supplies and how to ask a question. If the pages and the words are not settled together, the visitor has to hunt for a contact path or leave without a clear picture of the business.",
-          "Industrial chemicals are not a simple retail catalogue. The site had to introduce the company and the products in language a visitor can follow, and still give them a way to request a quote from the page they are on.",
+          "A buyer looking at an industrial chemicals supplier usually has practical questions. Who is this company? Does it supply what I need? How do I ask for a price? If the website does not answer them, the buyer may leave before the company knows they were there.",
+          "Industrial chemicals are not a simple retail catalogue. One visitor may start with an industry, another with a product or a service. The site had to introduce the company and what it supplies in language a visitor can follow, without assuming that everyone will look in the same way.",
+          "The layout and the wording also had to be settled together. When they are not, a visitor can reach the right page and still have to hunt for a contact path.",
+        ],
+        problemsTitle: "What a buyer needs from the site",
+        problems: [
+          {
+            title: "It is hard to tell what the company does",
+            description:
+              "A product list alone does not explain a supplier and manufacturer. We wrote the content that introduces the company, its work and its products.",
+          },
+          {
+            title: "Buyers do not all search in the same way",
+            description:
+              "The site has separate routes for industries, products and services, so a visitor can start from what they already know.",
+          },
+          {
+            title: "An interested buyer cannot find how to ask",
+            description:
+              "The quote request sits with the company and product information, so an enquiry does not need a separate search for contact details.",
+          },
         ],
       },
       {
@@ -1265,8 +1440,32 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Making inspection services easier to understand",
         paragraphs: [
-          "Inspection work can be hard to explain to a visitor who does not already know the terms. A buyer looking for an inspection needs a page that describes the work in plain language. That page also has to be set up so it can be found.",
-          "The site needed a layout, service pages and content that stay close to the inspection work itself. A generic company brochure would not have been enough if a buyer still could not tell what the agency actually does.",
+          "Inspection work can be hard to explain to someone who does not already know the terms. A buyer or an importer may know they want goods checked, but not which service to ask for or what the agency will actually do.",
+          "A generic company brochure does not settle that. If the services are covered in a few broad lines, the buyer still has to call and ask for the basics, or move on to another agency. The site needed to stay close to the inspection work itself.",
+          "There was a second need. Even a clear page is of little use to a buyer who cannot find it, so search had to be considered along with the layout and the words.",
+        ],
+        problemsTitle: "What the website had to make clear",
+        problems: [
+          {
+            title: "Trade terms get in the way",
+            description:
+              "We wrote the service content in plain language, for buyers and importers who may be new to inspection.",
+          },
+          {
+            title: "The services are lost in general company information",
+            description:
+              "A single paragraph cannot explain the work. The services have their own pages, and the layout puts them first.",
+          },
+          {
+            title: "Buyers may not find the page at all",
+            description:
+              "Search setup was part of the build, along with the layout and the content.",
+          },
+          {
+            title: "The next step is not obvious",
+            description:
+              "Once the service makes sense, the visitor needs somewhere to go. The About and Contact pages follow on from the services.",
+          },
         ],
       },
       {
@@ -1387,8 +1586,32 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Keeping existing store features working across upgrades",
         paragraphs: [
-          "A store on a newer Solidus still needs the features and extensions it already runs. A catalogue may need a brand on the product. A category URL may change, and the old address still needs to lead somewhere useful. An extension that worked on an earlier Solidus may not run cleanly after the framework moves forward.",
-          "Those are practical store problems. A missing brand makes the catalogue harder to organise. A broken category link sends a shopper to a dead page. An extension that has not been brought onto the current Solidus can block an upgrade.",
+          "Solidus keeps moving forward, and the stores built on it need to move with it. A store on a newer version still needs the features and extensions it already runs, and an extension that worked on an earlier Solidus may not run cleanly after the framework changes.",
+          "Everyday catalogue work raises its own questions. A shop may need to show the brand of a product. A category may be renamed, while search engines, bookmarks and old emails still point to the earlier address. A broken category link sends a shopper to a dead page.",
+          "These are shared framework needs, not the story of one client's store. The changes had to work for different shops, and they had to fit into a project that the wider Solidus community maintains.",
+        ],
+        problemsTitle: "Gaps the contributions address",
+        problems: [
+          {
+            title: "Brand is hard to use across a catalogue",
+            description:
+              "Without a common way to read it, each store has to work out its own. Our core contribution lets a product read its brand from the Brands taxonomy, through a configurable selector.",
+          },
+          {
+            title: "Old category links stop working",
+            description:
+              "A taxon now keeps its permalink history, and the starter storefront redirects an old address to the current one.",
+          },
+          {
+            title: "A subscription can be offered on the wrong product",
+            description:
+              "We updated the subscriptions extension for Solidus 4.4, with a check that the product allows it.",
+          },
+          {
+            title: "An older extension can block an upgrade",
+            description:
+              "We updated related products, the redirector, static pages, zip zones, multi-domain and virtual gift cards for Solidus 4.",
+          },
         ],
       },
       {
@@ -1454,7 +1677,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Gmail add-on",
     headline: "Save contact details and notes without leaving your inbox.",
     excerpt:
-      "A Gmail add-on and Chrome extension for internal use. From a message, they save the contact and a note.",
+      "Contact details are easily left behind in an email. This internal Gmail add-on and Chrome extension save the contact and a note from the message itself.",
     description:
       "Triodec built a Gmail add-on and Chrome extension for internal use. Both let employees save contact information and a note directly from a message, keeping the details together without switching to a separate tool.",
     client: "In-house teams",
@@ -1509,8 +1732,26 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Capturing useful information from email",
         paragraphs: [
-          "A contact and a note taken from a message tend to land in a separate list. The person writing them is already in the mailbox, so switching to another tool is an extra step. Details then get copied by hand, or they stay in the email and are hard to find later.",
-          "The team needed a way to save those details from the message itself. The work stayed internal. It was not built as a product for outside customers.",
+          "Useful contact details often arrive in the middle of an email conversation. The name, the phone number and the reason to stay in touch are all in the message, but the place to record them is somewhere else.",
+          "Switching to another tool is a small step, which is exactly why it is easy to skip. Details then get copied by hand, or they stay in the email and are hard to find later. A name saved without a note is not much better, because the reason for saving it is soon forgotten.",
+          "Nothing had to be broken for this to be worth fixing. The team needed a way to save those details from the message itself. The work stayed internal and was not built as a product for outside customers.",
+        ],
+        problemsTitle: "Small steps the tools remove",
+        problems: [
+          {
+            title: "Saving a contact means leaving the message",
+            description:
+              "The Gmail add-on opens on the email, so the name, email address and phone number can be saved from there.",
+          },
+          {
+            title: "The reason for saving someone gets lost",
+            description: "A note is stored with the contact, so the context stays with the person.",
+          },
+          {
+            title: "People also work from the browser",
+            description:
+              "The Chrome extension saves the same contact and note, so the task does not depend on the add-on alone.",
+          },
         ],
       },
       {
@@ -1577,7 +1818,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Magento",
     headline: "Share contact details without sharing your original email or phone number.",
     excerpt:
-      "A Magento application that creates an alternative email and phone number, and keeps them connected to the original account.",
+      "Sharing an email or phone number gives away the real contact details. This Magento application creates alternatives that stay connected to the original account.",
     description:
       "Triodec built a Magento application that creates alternative email addresses and phone numbers for an account. These details stay connected to the original account, allowing a person to share the alternative contact information instead of their original details.",
     client: "Account holders",
@@ -1631,8 +1872,27 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Keeping primary contact details separate",
         paragraphs: [
-          "Sharing a personal email or phone number hands over the real contact details. Some people still need to give someone a way to reach them. An alternative address or number only helps if it stays connected to the original account. Otherwise the shared details become a second, disconnected contact.",
-          "The application needed to create those stand-in details and keep them in sync with the original account, so the shared contact still belongs to the right person.",
+          "Sharing a personal email or phone number hands over the real contact details. Once someone has them, they cannot be taken back. Yet people still need to give others a way to reach them.",
+          "A second address or number seems like a simple answer, but it only helps if it stays connected to the original account. Otherwise the shared details become a second, disconnected contact, and it is no longer clear who they belong to.",
+          "The application therefore had two jobs. It needed to create the stand-in details, and it had to keep them in sync with the original account inside Magento, where the store team manages them.",
+        ],
+        problemsTitle: "What the alternative details had to do",
+        problems: [
+          {
+            title: "Being reachable means giving away the original details",
+            description:
+              "The application creates a stand-in email and phone number to share, while the originals stay on the account.",
+          },
+          {
+            title: "An alternative contact can lose its owner",
+            description:
+              "Each stand-in stays in sync with the original account, so it still belongs to the right person.",
+          },
+          {
+            title: "The store team cannot see what is connected",
+            description:
+              "The Contact aliases area shows shared and original details side by side, with a synced status and a search across accounts.",
+          },
         ],
       },
       {
@@ -1755,8 +2015,32 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Coordinating work across different roles",
         paragraphs: [
-          "Software work and the surrounding business tasks often sit on separate lists. The CTO, frontend, backend, QA, marketing and data each keep track of their own work. A code change still has to be written, reviewed and merged before it can deploy. If a review fails, the task has to go back to the role that wrote it.",
-          "The reason for separating the agents by role is to give each part of that process a defined owner. The board can then show where a task sits, without treating every task as the same kind of work.",
+          "Software work and the business tasks around it often sit on separate lists. The CTO, frontend, backend, QA, marketing and data each keep track of their own work, so it takes effort to see what is moving and what is waiting.",
+          "The handover is usually the harder part. A code change still has to be written, reviewed and merged before it can deploy. If nobody clearly owns the next step, a change can look finished while it is still waiting for review. If the review fails, the task has to go back to the role that wrote it, with a reason.",
+          "Using AI agents adds a question of control. An agent can prepare a change, but someone still has to be responsible for what is released. This is ongoing work, and the current workflow is our present answer to that question.",
+        ],
+        problemsTitle: "What the workflow is being built to solve",
+        problems: [
+          {
+            title: "Work is spread across separate lists",
+            description:
+              "Tasks for every role sit on one board with the same statuses, and each task shows the role that owns it.",
+          },
+          {
+            title: "Code tasks can interfere with each other",
+            description:
+              "Frontend and backend agents work in separate checkouts, and each code task has its own pull request.",
+          },
+          {
+            title: "Finished can mean different things",
+            description:
+              "The QA agent reviews against acceptance criteria and returns the task with what failed.",
+          },
+          {
+            title: "An agent should not release its own work",
+            description:
+              "The CTO agent can approve a change, but a person does the merge before it can deploy.",
+          },
         ],
       },
       {
@@ -1880,8 +2164,26 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "The challenge",
         title: "Why relevant prospect research takes time",
         paragraphs: [
-          "Finding a relevant prospect takes more than collecting a list of names. A headline, a recent post and a profile match can each point a different way. Someone still has to decide whether the account looks like a real prospect, how strongly the available signals support that, and what to offer.",
-          "That research is slow when each account has to be read by hand. The tool is being built to bring those signals together and to write down a suggested solution, so the team can review a clearer starting point.",
+          "Finding a relevant prospect takes more than collecting a list of names. A headline, a recent post and a profile match can each point a different way. Someone still has to decide whether the account looks like a real prospect, and what would be worth offering.",
+          "That research is slow when each account has to be read by hand. It is also hard to compare. Without a record of why an account looked promising, the next person has to read the same profile and make the same judgement again.",
+          "The tool is still being developed for our own team. Its purpose is to give them a clearer starting point, not to make the decision for them.",
+        ],
+        problemsTitle: "What the tool is being built to help with",
+        problems: [
+          {
+            title: "The signals do not always agree",
+            description:
+              "The profile match, the posts and the headline are scored separately, then together, so the team can see which ones line up.",
+          },
+          {
+            title: "The reasoning is easily lost",
+            description: "The confidence and the reason for the match are kept with the account.",
+          },
+          {
+            title: "Research still leaves the question of what to offer",
+            description:
+              "The tool prepares a suggested solution beside the research, and a person decides whether to use it.",
+          },
         ],
       },
       {
