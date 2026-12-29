@@ -75,8 +75,14 @@ export function Footer() {
             <p className="mt-7 max-w-md text-sm leading-relaxed text-ink-deep/65">
               {site.description}
             </p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-6 inline-flex text-sm font-medium text-ink-deep transition-colors duration-300 hover:text-primary"
+            >
+              {site.email}
+            </a>
 
-            <div className="mt-10 flex flex-wrap gap-2.5">
+            <div className="mt-8 flex flex-wrap gap-2.5">
               <SocialLink href={site.social.linkedin} label="Follow on LinkedIn">
                 <Linkedin className="size-4 transition-transform duration-300 group-hover/li:scale-110" />
                 LinkedIn
@@ -116,9 +122,6 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-9 text-xs leading-relaxed text-ink-deep/55">
-                <a href={`mailto:${site.email}`} className="block transition-colors duration-300 hover:text-primary">{site.email}</a>
-              </div>
             </div>
           </div>
         </div>
