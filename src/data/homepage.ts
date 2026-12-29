@@ -54,7 +54,7 @@ export const homepageFaqs = [
   },
   {
     q: "How can I start?",
-    a: "Send a short note: what you want to achieve, what is in the way, and any timing you already have in mind. We reply within one business day.",
+    a: "Send a short note covering what you want to achieve, what is in the way, and any timing you already have in mind. We reply within one business day.",
   },
 ] as const;
 
@@ -62,7 +62,7 @@ export const homepageServices = [
   {
     id: "custom-software",
     title: "Custom software and web applications",
-    desc: "We design and build business applications, customer portals, internal tools, and web products. The useful question is what the software has to do in daily work: take a booking, track a job, manage an order, or give a team one place to see the record.",
+    desc: "We design and build business applications, customer portals, internal tools, and web products. The useful question is what the software has to do in daily work, such as take a booking, track a job, manage an order, or give a team one place to see the record.",
     fit: "This is a fit if you need a system shaped around your process, or a web application that a generic tool cannot cover.",
     hrefLabel: "Web development",
     to: "/solutions/$slug" as const,
@@ -83,7 +83,7 @@ export const homepageServices = [
   {
     id: "ai",
     title: "AI, agents, and automation",
-    desc: "We add AI where it can take on a defined piece of work: answering from your own documents, drafting a reply, following up on an invoice, or moving a task through tools your team already uses. A person stays on the steps that need judgement.",
+    desc: "We add AI where it can take on a defined piece of work. That can mean answering from your own documents, drafting a reply, following up on an invoice, or moving a task through tools your team already uses. A person stays on the steps that need judgement.",
     fit: "This is a fit if repetitive work is taking time, or if you want AI inside a product or process rather than a separate experiment.",
     hrefLabel: "AI services",
     to: "/ai" as const,
@@ -104,7 +104,7 @@ export const homepageServices = [
   {
     id: "integrations",
     title: "Integrations and existing systems",
-    desc: "We connect applications that currently sit apart: accounting, CRM, identity, payments, email, and internal databases. We also improve software that is already live, including feature work, fixes, and a cleaner structure.",
+    desc: "We connect applications that currently sit apart, including accounting, CRM, identity, payments, email, and internal databases. We also improve software that is already live, including feature work, fixes, and a cleaner structure.",
     fit: "This is a fit if staff retype the same information, or if a current product needs to keep developing.",
     hrefLabel: "Solutions",
     to: "/solutions" as const,
@@ -188,7 +188,7 @@ export const homepageAiTopics = [
   },
   {
     title: "Responsible use and human review",
-    text: "We plan for review, logging, and a way to pause the automation. A public example is AR Workflow: AI follows up on invoices a business chooses, and when a customer replies, the team approves the draft before it is sent.",
+    text: "We plan for review, logging, and a way to pause the automation. A public example is AR Workflow. AI follows up on invoices a business chooses, and when a customer replies, the team approves the draft before it is sent.",
     caseStudySlug: "ar-workflow",
   },
 ] as const;
@@ -280,10 +280,12 @@ export const homepageNamedIndustries = [
 ] as const;
 
 export const homepageIndustryIllustrations = [
-  "A clinic that wants appointments, reminders, and invoices on one record.",
-  "A logistics team that needs sites, schedules, and order status in one place.",
-  "A consulting firm that needs a client portal for files and updates.",
-  "A manufacturer that wants jobs, parts, and purchase orders out of separate spreadsheets.",
+  "Facilities teams can keep maintenance requests, visits, parts, and tenant updates on one building record.",
+  "Hotels can keep room status, arrivals, guest notes, and housekeeping in one place for the front desk and operations.",
+  "Schools and training providers can manage enrollment, attendance, fees, and class schedules in one administrative system.",
+  "Distribution teams can follow each order from request to dispatch, with stock and shipment status attached.",
+  "Staffing firms can keep roles, candidates, client updates, and placement status in one workflow.",
+  "Rental businesses can track each unit, the current hire, the return date, and the service due.",
 ] as const;
 
 export const homepageProjects = [
@@ -335,44 +337,44 @@ export const homepageProjects = [
 export const homepageProcess = [
   {
     n: "01",
-    title: "Understand",
-    desc: "We learn how the work happens today, what is in the way, and what done would look like. A short call is usually enough to start.",
+    title: "Listen first",
+    desc: "The work starts with how things happen today. We ask what is stuck, what has already been tried, and what a good result would look like.",
   },
   {
     n: "02",
-    title: "Plan",
-    desc: "We write a practical next step: options, tradeoffs, and what we would do first. If you continue, the scope and the team are confirmed before build work begins.",
+    title: "Write the path",
+    desc: "You get a short note with options, tradeoffs, and what we would do first. If you continue, we confirm the scope and the people before anyone starts building.",
   },
   {
     n: "03",
-    title: "Design",
-    desc: "We shape the screens, the main flows, and the structure of the product, so the people who will use it can react before everything is built.",
+    title: "Shape the product",
+    desc: "We draw the screens and the main journeys early, so the people who will live with the software can react while change is still easy.",
   },
   {
     n: "04",
-    title: "Develop",
-    desc: "We build in stages you can review. Questions stay with the people doing the work.",
+    title: "Build in the open",
+    desc: "The product takes shape in stages you can review. Questions stay with the people doing the work, and you see progress as it happens.",
   },
   {
     n: "05",
-    title: "Test",
-    desc: "We check the main paths, the awkward cases, and the points where data or payment has to stay correct.",
+    title: "Try the hard cases",
+    desc: "We test the main paths and the awkward ones, especially where data, payment, or a customer message has to stay correct.",
   },
   {
     n: "06",
-    title: "Launch",
-    desc: "We release in a planned way, with a path back if something needs to be reversed.",
+    title: "Release with care",
+    desc: "Launch is planned. We put the release out carefully, and we keep a path to reverse it if something needs to come back.",
   },
   {
     n: "07",
-    title: "Improve and support",
-    desc: "After launch, the product can move in-house, stay with us for further work, or use a mix of both.",
+    title: "Stay after it is live",
+    desc: "After launch the product can move to your team, stay with us, or use a mix of both. The useful work often starts once people are actually using it.",
   },
 ] as const;
 
 export const homepageTrustFacts = [
-  "Triodec started in 2022.",
-  "Public case studies describe products in use, open-source contributions, and two projects marked ongoing.",
-  "Clients have published reviews on Clutch covering websites, custom software, integrations, and ongoing product work.",
-  "We reply to an enquiry within one business day.",
+  "We help the client first. The useful result is software that fits the work, not a longer list of features.",
+  "We take on the hard problem, including a live system, an unclear requirement, or work that still lives in spreadsheets and email.",
+  "We learn something new every day, from the product, from the team, and from the work itself, and we put that back into what we build next.",
+  "We keep improving. After a release we stay close to the product, fix what needs fixing, and get better at how we work.",
 ] as const;

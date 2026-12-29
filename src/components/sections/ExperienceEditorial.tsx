@@ -20,7 +20,7 @@ export function ExperienceEditorial() {
               <span className="text-gradient-brand">to the work.</span>
             </h2>
             <p className="lede mt-8">
-              Clients usually want the same few things: a clear conversation, software that matches
+              Clients usually want the same few things. A clear conversation, software that matches
               the real process, and a team that does not disappear after the first release. These
               are the working habits we can point to.
             </p>

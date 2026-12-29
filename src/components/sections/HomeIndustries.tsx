@@ -19,7 +19,7 @@ export function HomeIndustries() {
           </Reveal>
           <Reveal className="lg:col-span-4 lg:col-start-9">
             <p className="lede">
-              The same kind of software shows up in different sectors: a record of the work, a
+              The same kind of software shows up in different sectors. A record of the work, a
               booking, a payment, a connected system, or a site that explains the business.
             </p>
           </Reveal>
@@ -92,10 +92,10 @@ export function HomeIndustries() {
 
         <Reveal className="mt-16">
           <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink-deep">
-            Examples of how the work can apply
+            Where this kind of software can help
           </h3>
           <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-deep/65">
-            These are illustrations, not completed client projects.
+            Other industries where software can support daily operations.
           </p>
         </Reveal>
 
@@ -111,8 +111,7 @@ export function HomeIndustries() {
         </ul>
 
         <p className="mt-6 max-w-[64ch] text-sm leading-relaxed text-ink-deep/55">
-          These sector examples show how the software can apply. They are not a list of completed
-          projects.
+          If one of these is close to your work, a short note is enough.
         </p>
 
         <Reveal className="mt-10">

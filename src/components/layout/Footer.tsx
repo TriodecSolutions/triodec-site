@@ -117,9 +117,7 @@ export function Footer() {
                 ))}
               </ul>
               <div className="mt-9 text-xs leading-relaxed text-ink-deep/55">
-                <div>{site.address}</div>
-                <a href={`mailto:${site.email}`} className="mt-2 block transition-colors duration-300 hover:text-primary">{site.email}</a>
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors duration-300 hover:text-primary">{site.phone}</a>
+                <a href={`mailto:${site.email}`} className="block transition-colors duration-300 hover:text-primary">{site.email}</a>
               </div>
             </div>
           </div>

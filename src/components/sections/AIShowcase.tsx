@@ -21,7 +21,7 @@ export function AIShowcase() {
           </Reveal>
           <Reveal className="lg:col-span-4 lg:col-start-9">
             <p className="lede">
-              AI is useful when it sits inside a real process: a support question, an unpaid
+              AI is useful when it sits inside a real process. That might be a support question, an unpaid
               invoice, a document, or a task that moves across several tools. We build that kind of
               use, as part of the wider engineering work.
             </p>

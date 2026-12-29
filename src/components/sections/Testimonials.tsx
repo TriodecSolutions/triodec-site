@@ -22,22 +22,22 @@ export function Testimonials() {
           <Reveal className="lg:col-span-7">
             <div className="editorial-eyebrow">About the company</div>
             <h2 className="display-section mt-5 max-w-[18ch] text-ink-deep">
-              A software company started in 2022, with public project work{" "}
-              <span className="text-gradient-brand">and client reviews.</span>
+              A team that stays with the work{" "}
+              <span className="text-gradient-brand">and keeps getting better.</span>
             </h2>
           </Reveal>
           <Reveal className="lg:col-span-4 lg:col-start-9">
             <p className="lede">
-              Triodec designs and builds software for product teams and operating businesses. The
-              public record is the useful introduction: named projects, Clutch reviews, and a clear
-              way to start.
+              We care about the people we build for. The work is helping a client through a real
+              problem, taking on the challenge in front of us, and learning from each project so
+              the next one is clearer.
             </p>
           </Reveal>
         </div>
 
         <div className="mt-12">
           <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink-deep">
-            Company facts
+            What we believe
           </h3>
           <ul className="mt-6 grid gap-3 md:grid-cols-2">
             {homepageTrustFacts.map((fact) => (
@@ -54,7 +54,7 @@ export function Testimonials() {
         <div className="mt-16">
           <Reveal className="text-center">
             <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink-deep">
-              What clients have said
+              Notes from the people we have worked with
             </h3>
             <a href={clutchUrl} className="mt-4 inline-block text-sm text-primary hover:underline">
               Read the reviews on Clutch

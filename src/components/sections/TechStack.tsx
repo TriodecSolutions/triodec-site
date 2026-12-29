@@ -29,8 +29,8 @@ const categories: Category[] = [
     label: "Mobile",
     icon: Layout,
     blurb:
-      "Native and shared-code approaches, including React Native, chosen according to the product, the devices, and the features required.",
-    items: ["React Native", "Flutter"],
+      "iOS and Android apps, native or in shared code. We choose Swift, Kotlin, React Native, or Flutter according to the product, the devices, and the features required.",
+    items: ["iOS", "Android", "Swift", "Kotlin", "React Native", "Flutter"],
   },
   {
     id: "backend",
@@ -89,15 +89,16 @@ const categories: Category[] = [
     label: "AI",
     icon: Sparkles,
     blurb:
-      "Model providers we can name include OpenAI and Anthropic. Retrieval, evaluation, and connection to business data are part of the build when the use requires them.",
+      "AI development is not one pattern. RAG lets a model answer from your own documents, tickets, or product data. A small, stable set of files can sometimes sit in a long context window instead. GraphRAG helps when the questions depend on how records connect. Agentic RAG lets the model search again when the first result is thin. We also integrate language models into products people already use, build agents that carry a defined task with approval on risky steps, and use evaluations and guardrails so the work can be checked.",
     items: [
-      "OpenAI",
-      "Anthropic",
-      "LangChain",
-      "LlamaIndex",
-      "Pinecone",
-      "Weaviate",
-      "Hugging Face",
+      "RAG",
+      "GraphRAG",
+      "Agentic RAG",
+      "Long context",
+      "AI agents",
+      "LLM integration",
+      "Fine-tuning",
+      "Evaluations",
     ],
   },
   {

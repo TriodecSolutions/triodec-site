@@ -39,7 +39,7 @@ export function ProblemsGrid() {
                   {problem.text}
                 </p>
                 {"related" in problem ? (
-                  <p className="mt-4 text-sm text-ink-deep/55">Related work: {problem.related}</p>
+                  <p className="mt-4 text-sm text-ink-deep/55">Related work. {problem.related}</p>
                 ) : null}
               </article>
             </Reveal>
