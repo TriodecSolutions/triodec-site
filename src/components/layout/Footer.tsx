@@ -9,6 +9,11 @@ import logoUrl from "@/assets/brand/logo-navy.png";
 import { AtmosphereLayer } from "@/components/system-visuals/AtmosphereLayer";
 import { motion } from "framer-motion";
 
+/** The footer uses "AI" as the public term. Service pages keep their own titles. */
+function aiLabel(title: string) {
+  return title.replace(/super intelligent/i, "AI");
+}
+
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[color:var(--border)] bg-[#FCFDFF] text-ink-deep">

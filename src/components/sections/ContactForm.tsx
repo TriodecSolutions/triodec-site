@@ -9,8 +9,6 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Check,
   Mail,
-  MapPin,
-  Phone,
   Sparkles,
   Bot,
   Cloud,
@@ -18,6 +16,14 @@ import {
   Cpu,
   Workflow,
   ArrowRight,
+  Code2,
+  Globe,
+  Smartphone,
+  Server,
+  MessagesSquare,
+  Link2,
+  CircleHelp,
+  RefreshCw,
 } from "lucide-react";
 import { site } from "@/data/site";
 
@@ -27,15 +33,30 @@ const interests = [
   { id: "cloud", label: "Cloud", icon: Cloud },
   { id: "security", label: "Cyber Security", icon: Shield },
   { id: "engineering", label: "Engineering", icon: Cpu },
+  { id: "custom-software", label: "Custom software development", icon: Code2 },
+  { id: "web", label: "Web development", icon: Globe },
+  { id: "mobile", label: "Mobile app development", icon: Smartphone },
+  { id: "existing-systems", label: "Existing system improvements", icon: RefreshCw },
+  { id: "integrations", label: "Integrations", icon: Link2 },
+  { id: "consulting", label: "Technology consulting", icon: MessagesSquare },
+  { id: "managed-it", label: "Managed IT services", icon: Server },
+  { id: "other", label: "Not sure yet", icon: CircleHelp },
 ];
 
-const budgets = ["< $25K", "$25K to $75K", "$75K to $250K", "$250K+"];
+const budgets = [
+  { value: "< $25K", label: "< $25K" },
+  { value: "$25K to $75K", label: "$25K to $75K" },
+  { value: "$75K to $250K", label: "$75K to $250K" },
+  { value: "$250K+", label: "$250K+" },
+  { value: "Not sure yet", label: "Not sure yet" },
+];
+
 export function ContactForm({ id }: { id?: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [picked, setPicked] = useState<string[]>(["ai-agents"]);
-  const [budget, setBudget] = useState<string>("$25K to $75K");
+  const [picked, setPicked] = useState<string[]>([]);
+  const [budget, setBudget] = useState<string>("Not sure yet");
 
   function toggle(idv: string) {
     setPicked((p) => (p.includes(idv) ? p.filter((x) => x !== idv) : [...p, idv]));
@@ -54,6 +75,7 @@ export function ContactForm({ id }: { id?: string }) {
           lastName: String(form.get("lastName") ?? ""),
           email: String(form.get("email") ?? ""),
           company: String(form.get("company") ?? ""),
+          companyWebsite: String(form.get("companyWebsite") ?? ""),
           message: String(form.get("message") ?? ""),
           interests: picked,
           budget,
@@ -73,7 +95,7 @@ export function ContactForm({ id }: { id?: string }) {
   }
 
   return (
-    <section id={id} className="relative overflow-hidden py-24 md:py-32">
+    <section id={id} className="relative scroll-mt-28 overflow-hidden py-24 md:py-32">
       {/* ambient blobs */}
       <div aria-hidden className="absolute -left-32 top-10 -z-10 size-[420px] rounded-full bg-primary/10 blur-3xl" />
       <div aria-hidden className="absolute -right-32 bottom-10 -z-10 size-[420px] rounded-full bg-primary-light/20 blur-3xl" />
@@ -88,18 +110,23 @@ export function ContactForm({ id }: { id?: string }) {
               We reply within 1 business day
             </div>
             <h2 className="mt-5 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground md:text-5xl">
-              Tell us what you're <span className="text-gradient-brand">trying to ship.</span>
+              Tell us what you're <span className="text-gradient-brand">working on.</span>
             </h2>
             <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
-              No discovery decks. No 20-page RFPs. An engineer reads the message. A team member will reply within one business day.
+              You don't need to prepare a formal proposal or a lengthy brief. A little context is
+              enough to begin. Tell us what you want to build, what needs to improve, or where
+              you're running into difficulty.
             </p>
 
-            {/* example of a message and the email reply */}
+            {/* illustrative example of a message and a reply */}
             <div className="mt-10 rounded-3xl border border-border bg-card p-5 shadow-soft">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
                 <Mail className="size-3.5" />
                 An example
               </div>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                These are illustrative examples, not customer conversations.
+              </p>
               <div className="mt-4 space-y-3">
                 <ChatBubble side="them" name="Your message">
                   The platform that runs orders and billing can't take a change without an outage. I need one workflow off it, with the rest of the business still running.
@@ -108,44 +135,44 @@ export function ContactForm({ id }: { id?: string }) {
                   Thanks. This is enough to start. We'll write back with a couple of questions, and two times for a short call if that would help.
                 </ChatBubble>
                 <div className="font-mono text-[11px] text-muted-foreground">
-                  We reply by email within one business day.
+                  The reply comes by email.
                 </div>
+              </div>
+              <div className="mt-5 space-y-3 border-t border-border pt-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  Another example, if the idea is still taking shape
+                </p>
+                <ChatBubble side="them" name="Your message">
+                  I have an idea for a booking app. Right now we take requests by phone and
+                  spreadsheet. I'm not sure what to build first.
+                </ChatBubble>
+                <ChatBubble side="us" name={site.name}>
+                  Thanks. A rough description is enough. We'll ask a few questions and help you work
+                  out a sensible first step.
+                </ChatBubble>
               </div>
             </div>
 
-            <ul className="mt-10 space-y-5">
-              <li className="flex items-start gap-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary">
-                  <Mail className="size-4" />
+            <a
+              href={`mailto:${site.email}`}
+              className="group mt-10 flex items-center gap-4 rounded-3xl border border-border bg-card p-5 shadow-soft transition hover:border-primary/30 hover:shadow-[0_24px_48px_-28px_rgba(4,102,200,0.35)]"
+            >
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary transition-transform duration-500 group-hover:scale-105">
+                <Mail className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  Or write directly
                 </span>
-                <div>
-                  <div className="text-sm font-semibold text-foreground">Email</div>
-                  <a href={`mailto:${site.email}`} className="text-sm text-muted-foreground hover:text-primary">
-                    {site.email}
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary">
-                  <Phone className="size-4" />
+                <span className="mt-1.5 block truncate font-display text-lg font-semibold tracking-tight text-foreground group-hover:text-primary">
+                  {site.email}
                 </span>
-                <div>
-                  <div className="text-sm font-semibold text-foreground">Phone</div>
-                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-sm text-muted-foreground hover:text-primary">
-                    {site.phone}
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary">
-                  <MapPin className="size-4" />
+                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                  A team member replies within one business day.
                 </span>
-                <div>
-                  <div className="text-sm font-semibold text-foreground">Office</div>
-                  <div className="text-sm text-muted-foreground">{site.address}</div>
-                </div>
-              </li>
-            </ul>
+              </span>
+              <ArrowRight className="size-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+            </a>
           </Reveal>
 
           {/* RIGHT. Creative form */}
@@ -176,11 +203,16 @@ export function ContactForm({ id }: { id?: string }) {
                         </motion.div>
                         <h3 className="mt-6 font-display text-2xl font-semibold text-foreground">Message received.</h3>
                         <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-                          One of our engineers is reading it now. You'll hear back within one business day,
-                          usually a lot sooner.
+                          Thanks for getting in touch. A team member will reply by email within one
+                          business day.
                         </p>
                         <button
-                          onClick={() => setSubmitted(false)}
+                          onClick={() => {
+                            setPicked([]);
+                            setBudget("Not sure yet");
+                            setError(null);
+                            setSubmitted(false);
+                          }}
                           className="mt-6 text-sm font-medium text-primary hover:underline"
                         >
                           Send another →
@@ -194,17 +226,26 @@ export function ContactForm({ id }: { id?: string }) {
                         animate={{ opacity: 1 }}
                         className="space-y-7"
                       >
-                        <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+                        <div
+                          className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+                          aria-hidden="true"
+                        >
                           <label>
-                            Website
-                            <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+                            Leave this field empty
+                            <input
+                              name="website"
+                              type="text"
+                              tabIndex={-1}
+                              autoComplete="off"
+                              aria-hidden="true"
+                            />
                           </label>
                         </div>
                         {/* step 1. Interest chips */}
                         <FieldGroup
                           step="01"
-                          label="What do you want to build?"
-                          help="Pick one or many. We'll route to the right team."
+                          label="What would you like help with?"
+                          help="Choose at least one area that's close to what you need, including improvements to software you already use. If the work isn't fully defined yet, choose 'Not sure yet'."
                         >
                           <div className="flex flex-wrap gap-2">
                             {interests.map(({ id: i, label, icon: Icon }) => {
@@ -214,6 +255,7 @@ export function ContactForm({ id }: { id?: string }) {
                                   type="button"
                                   key={i}
                                   onClick={() => toggle(i)}
+                                  aria-pressed={on}
                                   className={`group inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm transition ${
                                     on
                                       ? "border-primary bg-primary text-primary-foreground shadow-soft"
@@ -231,32 +273,114 @@ export function ContactForm({ id }: { id?: string }) {
                         {/* step 2. About you */}
                         <FieldGroup step="02" label="About you">
                           <div className="grid gap-3 sm:grid-cols-2">
-                            <Input required name="firstName" placeholder="First name" className="rounded-xl" />
-                            <Input required name="lastName" placeholder="Last name" className="rounded-xl" />
+                            <div>
+                              <label
+                                htmlFor="firstName"
+                                className="mb-1.5 block text-xs font-medium text-foreground"
+                              >
+                                First name
+                              </label>
+                              <Input
+                                required
+                                id="firstName"
+                                name="firstName"
+                                autoComplete="given-name"
+                                className="rounded-xl"
+                              />
+                            </div>
+                            <div>
+                              <label
+                                htmlFor="lastName"
+                                className="mb-1.5 block text-xs font-medium text-foreground"
+                              >
+                                Last name
+                              </label>
+                              <Input
+                                required
+                                id="lastName"
+                                name="lastName"
+                                autoComplete="family-name"
+                                className="rounded-xl"
+                              />
+                            </div>
                           </div>
                           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                            <Input required type="email" name="email" placeholder="Work email" className="rounded-xl" />
-                            <Input name="company" placeholder="Company" className="rounded-xl" />
+                            <div>
+                              <label
+                                htmlFor="email"
+                                className="mb-1.5 block text-xs font-medium text-foreground"
+                              >
+                                Email address
+                              </label>
+                              <Input
+                                required
+                                id="email"
+                                type="email"
+                                name="email"
+                                autoComplete="email"
+                                className="rounded-xl"
+                              />
+                            </div>
+                            <div>
+                              <label
+                                htmlFor="company"
+                                className="mb-1.5 block text-xs font-medium text-foreground"
+                              >
+                                Company{" "}
+                                <span className="font-normal text-muted-foreground">
+                                  (optional)
+                                </span>
+                              </label>
+                              <Input
+                                id="company"
+                                name="company"
+                                autoComplete="organization"
+                                className="rounded-xl"
+                              />
+                            </div>
+                          </div>
+                          <div className="mt-3">
+                            <label
+                              htmlFor="companyWebsite"
+                              className="mb-1.5 block text-xs font-medium text-foreground"
+                            >
+                              Website{" "}
+                              <span className="font-normal text-muted-foreground">(optional)</span>
+                            </label>
+                            <Input
+                              id="companyWebsite"
+                              name="companyWebsite"
+                              type="text"
+                              inputMode="url"
+                              autoComplete="url"
+                              placeholder="https://"
+                              className="rounded-xl"
+                            />
                           </div>
                         </FieldGroup>
 
                         {/* step 3. Budget */}
-                        <FieldGroup step="03" label="Estimated budget">
-                          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        <FieldGroup
+                          step="03"
+                          label="Estimated budget"
+                          help="Optional. If you have a range in mind, even an order of magnitude helps. If you don't know yet, leave Not sure yet selected."
+                        >
+                          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                             {budgets.map((b) => {
-                              const on = budget === b;
+                              const on = budget === b.value;
                               return (
                                 <button
                                   type="button"
-                                  key={b}
-                                  onClick={() => setBudget(b)}
+                                  key={b.value}
+                                  onClick={() => setBudget(b.value)}
+                                  aria-pressed={on}
                                   className={`rounded-xl border px-3 py-2.5 text-sm font-medium transition ${
                                     on
                                       ? "border-primary bg-primary-soft text-primary"
                                       : "border-border text-foreground hover:border-primary/40"
                                   }`}
                                 >
-                                  {b}
+                                  {b.label}
                                 </button>
                               );
                             })}
@@ -264,13 +388,21 @@ export function ContactForm({ id }: { id?: string }) {
                         </FieldGroup>
 
                         {/* step 4. Message */}
-                        <FieldGroup step="04" label="A few details">
+                        <FieldGroup
+                          step="04"
+                          label="A few details"
+                          help="Tell us what you're trying to achieve, what's happening today, or what isn't working as expected. You don't need to know the technical solution yet."
+                        >
+                          <label htmlFor="message" className="sr-only">
+                            A few details
+                          </label>
                           <Textarea
                             required
+                            id="message"
                             name="message"
-                            rows={5}
+                            rows={6}
                             placeholder="What are you trying to get done?"
-                            className="rounded-xl"
+                            className="min-h-[140px] rounded-xl"
                           />
                         </FieldGroup>
 
@@ -280,9 +412,9 @@ export function ContactForm({ id }: { id?: string }) {
                               {error}
                             </p>
                           )}
-                          <div className="flex items-center justify-between gap-4">
+                          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                             <p className="text-xs text-muted-foreground">
-                              By submitting you agree to our privacy policy.
+                              We'll use the information you provide to respond to your enquiry.
                             </p>
                             <Button
                               type="submit"
@@ -290,7 +422,7 @@ export function ContactForm({ id }: { id?: string }) {
                               disabled={pending || picked.length === 0}
                               className="group rounded-full bg-primary px-6 text-primary-foreground shadow-glow hover:bg-primary/90"
                             >
-                              {pending ? "Sending…" : "Send message"}
+                              {pending ? "Sending…" : "Send enquiry"}
                               <ArrowRight className="ml-1 size-4 transition group-hover:translate-x-0.5" />
                             </Button>
                           </div>
@@ -321,12 +453,14 @@ function FieldGroup({
 }) {
   return (
     <div>
-      <div className="mb-3 flex items-baseline gap-3">
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
-          {step}
-        </span>
-        <span className="text-sm font-semibold text-foreground">{label}</span>
-        {help && <span className="text-xs text-muted-foreground">· {help}</span>}
+      <div className="mb-3">
+        <div className="flex items-baseline gap-3">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+            {step}
+          </span>
+          <span className="text-sm font-semibold text-foreground">{label}</span>
+        </div>
+        {help && <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{help}</p>}
       </div>
       {children}
     </div>
