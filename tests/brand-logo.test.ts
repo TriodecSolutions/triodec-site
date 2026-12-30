@@ -13,4 +13,10 @@ describe("organization logo", () => {
     expect(logo.width).toBe(1080);
     expect(logo.height).toBe(266);
   });
+
+  test("does not publish the street address", () => {
+    const json = JSON.stringify(organizationJsonLd());
+    expect(json).not.toMatch(/Chinar|Prahlad Nagar|380015|streetAddress|postalCode/);
+    expect(json).toContain("Ahmedabad");
+  });
 });

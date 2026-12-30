@@ -35,11 +35,12 @@ Copy `.env.example` to `.env`. **Never commit `.env`.**
 
 | Variable | Required for | Notes |
 | --- | --- | --- |
-| `RESEND_API_KEY` | Contact form + chat email | Server-only |
+| `RESEND_API_KEY` | Contact form | Server-only |
 | `CONTACT_TO_EMAIL` | Contact form inbox | Server-only |
 | `CONTACT_FROM_EMAIL` | Outgoing mail From address | Prefer a verified domain in production |
 | `GEMINI_API_KEY` | Site AI chat | Server-only |
 | `GEMINI_MODEL` | Chat model | Defaults to `gemini-3.5-flash-lite` |
+| `GEMINI_CHAT_APPROVED` | Turning the chat on | Server-only. Chat stays off unless `true`. See `docs/legal-page-approval-checklist.md` first |
 | `VITE_GA_MEASUREMENT_ID` | Google Analytics | Public; leave blank to omit |
 | `VITE_GOOGLE_SITE_VERIFICATION` | Search Console | Public; leave blank to omit |
 | `VITE_TAWK_PROPERTY_ID` | Tawk.to widget | Public; leave blank to omit |
@@ -55,5 +56,6 @@ Copy `.env.example` to `.env`. **Never commit `.env`.**
 
 ## Notes
 
-- Contact form and chat need Resend (and Gemini for chat) configured in the host environment for production.
+- The contact form needs Resend configured in the host environment for production. The chat needs Gemini, `GEMINI_CHAT_APPROVED=true` and a published Privacy Policy.
+- Legal pages (`/privacy`, `/terms`, `/security`) use the company details in `src/data/legal/shared.ts`. Unapproved drafts stay in local development only.
 - Do not invent prices, timelines, client names, or contact details in content or chat replies beyond what the site already states.

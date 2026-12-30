@@ -8,9 +8,11 @@ import { motion } from "framer-motion";
 import { Clock, MessageSquare, FileCheck2, Mail, ArrowRight } from "lucide-react";
 import { site } from "@/data/site";
 import { contactFaqs } from "@/data/faqs";
+import { readContactNotice } from "@/lib/legal-access";
 import { absoluteUrl, canonicalLink, faqJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
+  loader: () => readContactNotice(),
   head: () => ({
     meta: [
       { title: "Contact Triodec | Tell us what you're trying to build, improve, or figure out" },
@@ -77,7 +79,7 @@ function ContactPage() {
         lead="It could be a new product idea, an existing system that needs attention, or a process that takes too much time. Tell us what you're working on and what you know so far. You don't need a finished brief to start."
       />
 
-      <ContactForm id="contact-form" />
+      <ContactForm id="contact-form" notice={Route.useLoaderData()} />
 
       {/* What happens next — connected timeline */}
       <section className="relative overflow-hidden bg-surface py-24 md:py-32">

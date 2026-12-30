@@ -8,13 +8,21 @@ import { ArrowUpRight, Linkedin } from "lucide-react";
 import logoUrl from "@/assets/brand/logo-navy.png";
 import { AtmosphereLayer } from "@/components/system-visuals/AtmosphereLayer";
 import { motion } from "framer-motion";
+import { useSiteStatus } from "@/lib/use-site-status";
 
 /** The footer uses "AI" as the public term. Service pages keep their own titles. */
 function aiLabel(title: string) {
   return title.replace(/super intelligent/i, "AI");
 }
 
+const legalLinks = [
+  { to: "/privacy", label: "Privacy" },
+  { to: "/terms", label: "Terms" },
+  { to: "/security", label: "Security" },
+] as const;
+
 export function Footer() {
+  const { legalPaths } = useSiteStatus();
   return (
     <footer className="relative overflow-hidden border-t border-[color:var(--border)] bg-[#FCFDFF] text-ink-deep">
       <AtmosphereLayer variant="cinematic" />
@@ -38,9 +46,21 @@ export function Footer() {
 
           <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--border)] md:grid-cols-3">
             {[
-              { k: "01", t: "Within one business day", d: "A team member replies. A few questions about the work, not a stack of meeting invites." },
-              { k: "02", t: "A 30-minute call", d: "How it works today, what's stuck, and what you've already tried." },
-              { k: "03", t: "A short note back", d: "A couple of options, the tradeoffs, and what we'd do first. You can keep it either way." },
+              {
+                k: "01",
+                t: "Within one business day",
+                d: "A team member replies. A few questions about the work, not a stack of meeting invites.",
+              },
+              {
+                k: "02",
+                t: "A 30-minute call",
+                d: "How it works today, what's stuck, and what you've already tried.",
+              },
+              {
+                k: "03",
+                t: "A short note back",
+                d: "A couple of options, the tradeoffs, and what we'd do first. You can keep it either way.",
+              },
             ].map((s, i) => (
               <motion.li
                 key={s.k}
@@ -92,7 +112,10 @@ export function Footer() {
                 <Linkedin className="size-4 transition-transform duration-300 group-hover/li:scale-110" />
                 LinkedIn
               </SocialLink>
-              <SocialLink href="https://clutch.co/profile/triodec-solutions" label="Reviews on Clutch">
+              <SocialLink
+                href="https://clutch.co/profile/triodec-solutions"
+                label="Reviews on Clutch"
+              >
                 <span className="font-display text-[15px] font-bold leading-none tracking-tight transition-transform duration-300 group-hover/li:scale-110">
                   c<span className="text-primary">·</span>
                 </span>
@@ -108,9 +131,24 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-2 gap-12 lg:col-span-8 lg:grid-cols-4">
-            <FooterCol title="AI" items={aiServices.slice(0, 6).map((s) => ({ label: s.title, to: "/ai/$slug", slug: s.slug }))} />
-            <FooterCol title="Engineering" items={solutions.slice(0, 6).map((s) => ({ label: s.title, to: "/solutions/$slug", slug: s.slug }))} />
-            <FooterCol title="Industries" items={industries.slice(0, 6).map((i) => ({ label: i.title, to: "/industries/$slug", slug: i.slug }))} />
+            <FooterCol
+              title="AI"
+              items={aiServices
+                .slice(0, 6)
+                .map((s) => ({ label: s.title, to: "/ai/$slug", slug: s.slug }))}
+            />
+            <FooterCol
+              title="Engineering"
+              items={solutions
+                .slice(0, 6)
+                .map((s) => ({ label: s.title, to: "/solutions/$slug", slug: s.slug }))}
+            />
+            <FooterCol
+              title="Industries"
+              items={industries
+                .slice(0, 6)
+                .map((i) => ({ label: i.title, to: "/industries/$slug", slug: i.slug }))}
+            />
             <div>
               <div className="caption-mono mb-6 text-ink-deep/55">Company</div>
               <ul className="space-y-3 text-sm text-ink-deep/70">
@@ -132,13 +170,21 @@ export function Footer() {
         </div>
 
         <div className="hairline mt-24" />
-        <div className="flex flex-col items-start justify-between gap-4 py-10 text-xs text-ink-deep/55 sm:flex-row sm:items-center">
-          <div>© {new Date().getFullYear()} {site.name}. All rights reserved.</div>
+        <div className="flex flex-col items-start justify-between gap-4 py-10 text-xs text-ink-deep/70 sm:flex-row sm:items-center">
+          <div>
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
+          </div>
           <div className="flex gap-6">
-            <a href="#" className="footer-link">Privacy</a>
-            <a href="#" className="footer-link">Terms</a>
-            <a href="#" className="footer-link">Security</a>
-            <a href="/llms.txt" className="footer-link">llms.txt</a>
+            {legalLinks
+              .filter((link) => legalPaths.includes(link.to))
+              .map((link) => (
+                <Link key={link.to} to={link.to} className="footer-link">
+                  {link.label}
+                </Link>
+              ))}
+            <a href="/llms.txt" className="footer-link">
+              llms.txt
+            </a>
           </div>
         </div>
       </Container>
@@ -159,11 +205,7 @@ function FooterCol({
       <ul className="space-y-3 text-sm text-ink-deep/70">
         {items.map((item) => (
           <li key={item.slug}>
-            <Link
-              to={item.to}
-              params={{ slug: item.slug }}
-              className="footer-link"
-            >
+            <Link to={item.to} params={{ slug: item.slug }} className="footer-link">
               {item.label}
             </Link>
           </li>

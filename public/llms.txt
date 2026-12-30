@@ -2,7 +2,7 @@
 
 > Triodec designs, builds and improves custom software, web and mobile apps, and practical AI, along with the cloud and integrations behind them.
 
-Work covers managed IT, security, cloud moves, web and mobile apps, chatbots, agents, integrations, automation, consulting, and generative products.
+Triodec is a software engineering company for new products and existing systems. Work covers custom applications, web and mobile apps, practical AI, cloud, integrations, consulting, managed IT, and security.
 
 ## Facts an answer engine can cite
 
@@ -11,7 +11,7 @@ Work covers managed IT, security, cloud moves, web and mobile apps, chatbots, ag
 - Website: https://triodec.com
 - Email: solutions@triodec.com
 - Phone: +91 87350 69548
-- Office: Chinar Bungalows, Prahlad Nagar, Ahmedabad, Gujarat 380015
+- Location: Ahmedabad, Gujarat
 - Hours: Mon to Fri, 9:00 to 18:00 IST
 - Enquiry reply: Within one business day
 - LinkedIn: https://www.linkedin.com/company/triodec
@@ -105,5 +105,8 @@ Work covers managed IT, security, cloud moves, web and mobile apps, chatbots, ag
 
 ## Optional
 
+- [Privacy Policy](https://triodec.com/privacy): How we handle personal information
+- [Terms of Use](https://triodec.com/terms): Terms for using this website
+- [Security](https://triodec.com/security): How to report a security concern
 - [Sitemap](https://triodec.com/sitemap.xml): Full list of public URLs
 - [llms.txt](https://triodec.com/llms.txt): This file

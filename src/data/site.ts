@@ -7,12 +7,10 @@ export const site = {
     "Triodec designs, builds and improves custom software, web and mobile apps, and practical AI, along with the cloud and integrations behind them.",
   email: "solutions@triodec.com",
   phone: "+91 87350 69548",
-  address: "Chinar Bungalows, Prahlad Nagar, Ahmedabad, Gujarat 380015",
+  address: "Ahmedabad, Gujarat",
   postalAddress: {
-    streetAddress: "Chinar Bungalows, Prahlad Nagar",
     addressLocality: "Ahmedabad",
     addressRegion: "Gujarat",
-    postalCode: "380015",
     addressCountry: "IN",
   },
   hours: "Mon to Fri, 9:00 to 18:00 IST",

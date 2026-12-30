@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { submitContact } from "@/lib/submit-contact";
 import { Container } from "@/components/layout/Container";
@@ -25,7 +26,10 @@ import {
   CircleHelp,
   RefreshCw,
 } from "lucide-react";
+import { ContactDataNotice } from "@/components/sections/ContactDataNotice";
+import type { LegalContent } from "@/data/legal/shared";
 import { site } from "@/data/site";
+import { useSiteStatus } from "@/lib/use-site-status";
 
 const interests = [
   { id: "ai-agents", label: "AI Agents", icon: Bot },
@@ -51,7 +55,8 @@ const budgets = [
   { value: "Not sure yet", label: "Not sure yet" },
 ];
 
-export function ContactForm({ id }: { id?: string }) {
+export function ContactForm({ id, notice }: { id?: string; notice?: LegalContent | null }) {
+  const { legalPaths } = useSiteStatus();
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -97,9 +102,18 @@ export function ContactForm({ id }: { id?: string }) {
   return (
     <section id={id} className="relative scroll-mt-28 overflow-hidden py-24 md:py-32">
       {/* ambient blobs */}
-      <div aria-hidden className="absolute -left-32 top-10 -z-10 size-[420px] rounded-full bg-primary/10 blur-3xl" />
-      <div aria-hidden className="absolute -right-32 bottom-10 -z-10 size-[420px] rounded-full bg-primary-light/20 blur-3xl" />
-      <div aria-hidden className="absolute inset-0 -z-10 grid-pattern-blue opacity-20 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+      <div
+        aria-hidden
+        className="absolute -left-32 top-10 -z-10 size-[420px] rounded-full bg-primary/10 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="absolute -right-32 bottom-10 -z-10 size-[420px] rounded-full bg-primary-light/20 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 grid-pattern-blue opacity-20 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+      />
 
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -129,10 +143,12 @@ export function ContactForm({ id }: { id?: string }) {
               </p>
               <div className="mt-4 space-y-3">
                 <ChatBubble side="them" name="Your message">
-                  The platform that runs orders and billing can't take a change without an outage. I need one workflow off it, with the rest of the business still running.
+                  The platform that runs orders and billing can't take a change without an outage. I
+                  need one workflow off it, with the rest of the business still running.
                 </ChatBubble>
                 <ChatBubble side="us" name={site.name}>
-                  Thanks. This is enough to start. We'll write back with a couple of questions, and two times for a short call if that would help.
+                  Thanks. This is enough to start. We'll write back with a couple of questions, and
+                  two times for a short call if that would help.
                 </ChatBubble>
                 <div className="font-mono text-[11px] text-muted-foreground">
                   The reply comes by email.
@@ -178,7 +194,10 @@ export function ContactForm({ id }: { id?: string }) {
           {/* RIGHT. Creative form */}
           <Reveal delay={0.1} className="lg:col-span-7">
             <div className="relative">
-              <div aria-hidden className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-brand opacity-20 blur-2xl" />
+              <div
+                aria-hidden
+                className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-brand opacity-20 blur-2xl"
+              />
               <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card/95 shadow-elevate backdrop-blur">
                 {/* top accent bar */}
                 <div className="h-1.5 w-full bg-gradient-brand" />
@@ -201,7 +220,9 @@ export function ContactForm({ id }: { id?: string }) {
                         >
                           <Check className="size-7" />
                         </motion.div>
-                        <h3 className="mt-6 font-display text-2xl font-semibold text-foreground">Message received.</h3>
+                        <h3 className="mt-6 font-display text-2xl font-semibold text-foreground">
+                          Message received.
+                        </h3>
                         <p className="mt-2 max-w-sm text-sm text-muted-foreground">
                           Thanks for getting in touch. A team member will reply by email within one
                           business day.
@@ -412,9 +433,28 @@ export function ContactForm({ id }: { id?: string }) {
                               {error}
                             </p>
                           )}
+                          {notice ? <ContactDataNotice notice={notice} /> : null}
                           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                            <p className="text-xs text-muted-foreground">
-                              We'll use the information you provide to respond to your enquiry.
+                            <p className="text-xs leading-relaxed text-muted-foreground">
+                              When you submit this form, Triodec uses the information you provide to
+                              respond to your enquiry and discuss your requirements.
+                              {legalPaths.includes("/privacy") ? (
+                                <>
+                                  {" "}
+                                  Read our{" "}
+                                  {/* Opens in a new tab so a half-written enquiry isn't lost. */}
+                                  <Link
+                                    to="/privacy"
+                                    hash="contact-form-data"
+                                    target="_blank"
+                                    className="text-primary underline underline-offset-4 hover:no-underline"
+                                  >
+                                    Privacy Policy
+                                    <span className="sr-only"> (opens in a new tab)</span>
+                                  </Link>
+                                  .
+                                </>
+                              ) : null}
                             </p>
                             <Button
                               type="submit"
@@ -480,7 +520,9 @@ function ChatBubble({
   return (
     <div className={`flex ${us ? "justify-start" : "justify-end"}`}>
       <div className="max-w-[85%]">
-        <div className={`mb-1 text-[10px] font-semibold uppercase tracking-wider ${us ? "text-primary" : "text-muted-foreground"}`}>
+        <div
+          className={`mb-1 text-[10px] font-semibold uppercase tracking-wider ${us ? "text-primary" : "text-muted-foreground"}`}
+        >
           {name}
         </div>
         <div
