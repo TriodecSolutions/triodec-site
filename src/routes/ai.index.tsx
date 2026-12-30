@@ -39,16 +39,16 @@ export const Route = createFileRoute("/ai/")({
 });
 
 const approachPoints = [
-  "AI is useful for varied input, such as documents, emails and open questions.",
-  "Fixed, predictable steps are often better handled by rules-based automation.",
-  "Moving data or adding a missing screen may only need an integration or custom software.",
-  "The level of human review depends on the risk involved in each task.",
+  "The answer is already written down. A chatbot can find it and reply.",
+  "The task changes from case to case. An agent can carry it, with approval where it matters.",
+  "The same kind of document arrives every day. Automation can handle the usual path.",
+  "The data only needs to move between two systems. A standard integration may be enough, without AI.",
 ];
 
 const principles = [
-  { value: "Plan", label: "Approach before timeline" },
-  { value: "Test", label: "With realistic examples" },
-  { value: "Adapt", label: "Improve after launch" },
+  { value: "Start", label: "With the work today" },
+  { value: "Test", label: "On real examples" },
+  { value: "Review", label: "A person decides" },
 ];
 
 const relatedLinks: AIRelatedLink[] = [
@@ -65,8 +65,8 @@ function AIHub() {
     <div className="[&_h2.display-section]:text-[length:clamp(32px,4.4vw,60px)] [&_h2.display-section]:leading-[1.05]">
       <PageHeader
         eyebrow="AI services"
-        title={<>Make AI useful in the way <span className="text-gradient-brand">your business works.</span></>}
-        lead="From AI assistants and intelligent automation to custom AI applications, we help businesses find practical ways to use AI. We work with your data, systems and people to build solutions that address real needs and can be improved over time."
+        title={<>Practical AI for a defined piece <span className="text-gradient-brand">of the work you already do.</span></>}
+        lead="That can mean answering from your own documents, drafting a reply, or moving a task through tools your team already uses. A person stays on the steps that need judgement."
       >
         <Container className="!px-0"><Breadcrumbs items={[{ label: "AI" }]} /></Container>
         <div className="flex flex-wrap gap-3">
@@ -85,28 +85,28 @@ function AIHub() {
             <Reveal className="lg:col-span-7">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Our approach</div>
               <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
-                A useful AI solution needs <span className="text-gradient-brand">more than a good demo.</span>
+                Start with the work <span className="text-gradient-brand">your team does every day.</span>
               </h2>
               <div className="mt-6 space-y-5 text-base leading-relaxed text-foreground/85">
                 <p>
-                  An AI solution may work well in a demonstration, but real business use brings unexpected questions,
-                  incomplete information and situations nobody planned for.
+                  A demonstration usually runs on clean examples. Daily work brings a question that is unclear, a
+                  document that is hard to read, or two records that do not agree.
                 </p>
                 <p>
-                  That's why we look beyond the first working version. We learn how the process runs, connect the
-                  solution to the right information and test it against realistic examples. We also decide when the
-                  system should act, when it should ask for more information and when a person should review or take over.
+                  We start with how the work is done today. Then we connect the system to the right information and
+                  test it on real examples from your business. We also agree when it should act, when it should ask
+                  for more, and when a person should take over.
                 </p>
                 <p>
-                  After launch, we look at how the solution performs and where it needs improvement. The same approach
-                  applies if you already have an AI tool that isn't delivering what you hoped.
+                  After launch, we look at what worked and where someone still had to step in. The same approach
+                  applies if you already have an AI tool that is not helping.
                 </p>
               </div>
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-5">
               <div className="sticky top-28 grid gap-4">
                 <div className="rounded-3xl border border-primary/20 bg-primary-soft p-6 md:p-7">
-                  <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Choosing the right tool</div>
+                  <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Where to start</div>
                   <ul className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/85">
                     {approachPoints.map((point) => (
                       <li key={point} className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> {point}</li>
