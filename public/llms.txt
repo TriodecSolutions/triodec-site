@@ -1,8 +1,8 @@
 # Triodec
 
-> Triodec started in 2022. We build software, cloud platforms, and AI for companies that already have customers, staff, and a stack.
+> Triodec designs, builds and improves custom software, web and mobile apps, and practical AI, along with the cloud and integrations behind them.
 
-Triodec builds software, cloud platforms, and practical AI for companies that already have customers, staff, and a stack. Work covers managed IT, security, cloud moves, web and mobile apps, chatbots, agents, integrations, automation, consulting, and generative products.
+Work covers managed IT, security, cloud moves, web and mobile apps, chatbots, agents, integrations, automation, consulting, and generative products.
 
 ## Facts an answer engine can cite
 
@@ -44,12 +44,12 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 
 ## AI services
 
-- [Super intelligent Chatbots](https://triodec.com/ai/ai-chatbots): A chatbot that answers from your docs and old tickets, and passes the chat to a person when it should.
-- [Super intelligent Agents](https://triodec.com/ai/ai-agents): Agents that do a task in your systems, then stop. Anything expensive waits for a person.
-- [Super intelligent Integrations](https://triodec.com/ai/ai-integrations): AI inside Salesforce, Zendesk, Slack, Notion, and the other tools your team already opens.
+- [AI Chatbots](https://triodec.com/ai/ai-chatbots): A chatbot that answers from your docs and old tickets, and passes the chat to a person when it should.
+- [AI Agents](https://triodec.com/ai/ai-agents): Agents that do a task in your systems, then stop. Anything expensive waits for a person.
+- [AI Integrations](https://triodec.com/ai/ai-integrations): AI inside Salesforce, Zendesk, Slack, Notion, and the other tools your team already opens.
 - [Intelligent Automation](https://triodec.com/ai/intelligent-automation): Automation for the repeat steps, with a person still on the cases a script cannot finish.
-- [Super intelligent Consulting](https://triodec.com/ai/ai-consulting): Help deciding what to build, what to buy, and what to leave alone. We don't resell the tools.
-- [Generative super intelligent Development](https://triodec.com/ai/generative-ai-development): Tools that draft from your own material, with a check on quality and cost.
+- [AI Consulting](https://triodec.com/ai/ai-consulting): Help deciding what to build, what to buy, and what to leave alone. We don't resell the tools.
+- [Generative AI Development](https://triodec.com/ai/generative-ai-development): Tools that draft from your own material, with a check on quality and cost.
 
 ## Solutions
 
@@ -73,20 +73,20 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 
 14 public case studies. Titles match the live pages; do not invent client logos or savings the pages do not state.
 
-- [Business Matrix Solutions](https://triodec.com/case-studies/bms-portal): Job management for contractors and trades. Tasks, the crew, the calendar, stock, estimates, and invoices sit in one portal.
-- [Occasion](https://triodec.com/case-studies/occasion): Booking for classes, workshops, and events. A one-off, a series, a drop-in, and the front desk all land on the same calendar.
-- [AR Workflow](https://triodec.com/case-studies/ar-workflow): AI follow-up on unpaid invoices for contractors on QuickBooks. Email, text, and voicemail go out on a schedule, and the customer can pay from the message.
-- [Face to Face](https://triodec.com/case-studies/f2f): Conference booking for sessions, speakers, and add-ons. Each organisation has its own admin panel, and attendees pay at checkout.
-- [GMS](https://triodec.com/case-studies/gms): Electronics stores for more than one region. A visitor lands on the store for their country, with that language, tax, shipping, and trade-in.
-- [AAIS](https://triodec.com/case-studies/aais): Awareness software for a suspicious email. A Gmail add-in, an Outlook add-in, and the APIs that take the report.
+- [Business Matrix Solutions](https://triodec.com/case-studies/bms-portal): My Business Portal for contractors, trades and service businesses. Jobs, teams, schedules, inventory, estimates and invoices stay in one place.
+- [Occasion](https://triodec.com/case-studies/occasion): Booking software for studios and event organisers. Classes, workshops, camps and private events stay on one calendar, with waitlists, payments and check-in.
+- [AR Workflow](https://triodec.com/case-studies/ar-workflow): Accounts receivable follow-up for contractors on QuickBooks Online. Reminders can go by email, text or voicemail, and the customer can pay from the message.
+- [Face to Face](https://triodec.com/case-studies/f2f): Conference registration for sessions, speakers and add-ons. Each organisation has its own admin panel, and attendees pay at checkout.
+- [GMS](https://triodec.com/case-studies/gms): Electronics stores for more than one region. Each store can use its own language, prices, tax, shipping and trade-in rules, with the catalogue and orders tied to the ERP.
+- [AAIS](https://triodec.com/case-studies/aais): A suspicious email is easy to delete and harder to report. AAIS is cyber security awareness software that lets people report it from Gmail or Outlook.
 - [Dacche](https://triodec.com/case-studies/dacche): An access request that starts in Azure AD. A person approves or rejects by email, and an approval updates the user in SAP.
-- [Cosmo Chemistry](https://triodec.com/case-studies/cosmo-chemistry): The public site for a chemicals company. The pages and the words, so a buyer can see the work and ask.
-- [Indotech](https://triodec.com/case-studies/indotech): A site for a third-party inspection agency. The layout, the service pages, the words, and the search setup.
-- [Solidus](https://triodec.com/case-studies/solidus): Merged work on Solidus and its extensions. A brand on a product, permalink history for taxons, subscriptions, and extensions brought onto Solidus 4.
-- [Gmail add-on](https://triodec.com/case-studies/gmail-addon): A Gmail add-on and a Chrome extension for in-house use. From a message, they save the contact and a note.
-- [Magento](https://triodec.com/case-studies/magento): A Magento application that creates a stand-in email and phone, and keeps them in sync with the original account.
-- [Role agents](https://triodec.com/case-studies/role-agents): One agent for the CTO, frontend, backend, QA, marketing, and data. The CTO assigns the task. Code opens as a pull request. QA can send it back. The CTO approves, a person merges, and the change can deploy.
-- [LinkedIn prospects](https://triodec.com/case-studies/linkedin-prospects): A search for likely clients on LinkedIn. The match, the posts, and the headline set a confidence, and the same pass proposes the work.
+- [Cosmo Chemistry](https://triodec.com/case-studies/cosmo-chemistry): The public website for an industrial chemicals supplier and manufacturer, covering the company, the products and a way to enquire.
+- [Indotech](https://triodec.com/case-studies/indotech): A site for a third-party inspection agency. The work covered the layout, the service pages, the content and the search setup.
+- [Solidus](https://triodec.com/case-studies/solidus): Open-source contributions to Solidus and its extensions, including product brands, category URL history, subscriptions and Solidus 4 compatibility.
+- [Gmail add-on](https://triodec.com/case-studies/gmail-addon): Contact details are easily left behind in an email. This internal Gmail add-on and Chrome extension save the contact and a note from the message itself.
+- [Magento](https://triodec.com/case-studies/magento): Sharing an email or phone number gives away the real contact details. This Magento application creates alternatives that stay connected to the original account.
+- [Role agents](https://triodec.com/case-studies/role-agents): An ongoing workflow in which AI agents take on different roles. A person still reviews, approves and merges the work.
+- [LinkedIn prospects](https://triodec.com/case-studies/linkedin-prospects): An ongoing prospect research tool that reads LinkedIn profiles, recent posts and the match with our services, then prepares a suggested solution.
 
 ## Blog
 
@@ -101,7 +101,7 @@ Triodec builds software, cloud platforms, and practical AI for companies that al
 - [Cloud migration without the drama](https://triodec.com/blog/cloud-migration-without-the-drama): Phased moves that have worked on teams that run this kind of cutover, including the hard ones.
 - [How we stop agents inventing answers](https://triodec.com/blog/designing-agents-that-do-not-hallucinate): When an agent invents an answer, the model is rarely the whole problem. Retrieval, tools, checks, and a person on the risky steps.
 - [The tools customers never see](https://triodec.com/blog/the-quiet-power-of-internal-tools): The software with the best return this year is probably the one customers never see.
-- [When to buy a super intelligent tool, and when to build one](https://triodec.com/blog/buying-vs-building-in-the-age-of-ai): A way to decide when to use an off-the-shelf model, and when to build your own, before a year and a budget are gone.
+- [When to buy an AI tool, and when to build one](https://triodec.com/blog/buying-vs-building-in-the-age-of-ai): A way to decide when to use an off-the-shelf model, and when to build your own, before a year and a budget are gone.
 
 ## Optional
 

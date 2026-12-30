@@ -53,7 +53,7 @@ const timeline = [
   { year: "2023", title: "Cloud and platform work", desc: "Work on AWS and Azure, for companies that already had a system in place." },
   { year: "2024", title: "Software for work that already runs", desc: "Portals, jobs, stock, bookings, and billing for teams that already run that work." },
   { year: "2025", title: "Products in production", desc: "Business Matrix Solutions, Occasion, AR Workflow, Face to Face, GMS, AAIS, Dacche, Cosmo Chemistry, and Indotech. Systems in use by the teams that run them. Contributions on Solidus and its extensions. A Gmail add-on and Chrome extension for in-house contacts and notes, and a Magento application for a stand-in email and phone." },
-  { year: "2026", title: "Super intelligent on top of the platforms", desc: "Chatbots, agents, and automation, on the systems a company already runs." },
+  { year: "2026", title: "AI on top of the platforms", desc: "Chatbots, agents, and automation, on the systems a company already runs." },
 ];
 
 const operatingNotes = [
