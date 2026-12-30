@@ -1,6 +1,6 @@
 # Cookie consent and session tracking
 
-**Status:** Plan. No site changes yet.  
+**Status:** Implemented and tested locally on 31 December 2026. Preview and production checks are still open.  
 **Audience:** The developer who will implement this, the reviewer, and anyone testing it on local, staging, or production.  
 **Plan date:** 29 December 2026.  
 **Handoff branch:** `cookie-consent-handoff`
@@ -123,7 +123,9 @@ Page views are triggered by the router. Count a resolved pathname change. Subscr
 New:
 
 - `src/lib/consent.ts`: consent cookie parsing and shared client state
+- `src/lib/consent-client.ts`: applies a consent choice, queues analytics requests, and loads or disables Google Analytics
 - `src/lib/analytics.ts`: server functions
+- `src/lib/analytics-store.server.ts`: database reads and writes for visitors, sessions, and events
 - `src/lib/analytics-rules.ts`: source, UTM, and device helpers
 - `src/lib/db.server.ts`: Neon client. The existing import rule already blocks `*.server.*` from the browser bundle
 - `src/components/consent/CookieConsent.tsx`
@@ -131,7 +133,7 @@ New:
 - `db/schema.sql`
 - `tests/analytics.test.ts`
 
-Edit: `src/routes/__root.tsx`, `src/components/chat/TawkWidget.tsx`, `src/components/layout/Footer.tsx`, `package.json`, `bun.lock`, `.env.example`, `README.md`.
+Edit: `src/routes/__root.tsx`, `src/components/ui/dialog.tsx`, `src/components/chat/TawkWidget.tsx`, `src/components/layout/Footer.tsx`, `package.json`, `bun.lock`, `.env.example`, `README.md`.
 
 Today Google Analytics is injected from the root route head when `VITE_GA_MEASUREMENT_ID` is set, and Tawk loads from `TawkWidget` when its ids are set. Both have to wait for analytics consent, or the banner is untrue. The built-in site chat does not depend on Tawk and stays available without analytics consent. If Tawk is meant to run, say so in the preferences dialog. A separate "Live chat" category is more accurate if Tawk will be used; decide that before implementation and record the decision in the pull request.
 
@@ -245,7 +247,7 @@ Also confirm that a hidden-tab activity ping updates `last_activity_at` and does
 
 ## Local testing
 
-1. Put a non-production `DATABASE_URL` in `.env`.
+1. Put a non-production `DATABASE_URL` in `.env`. For a local Postgres, also set `NEON_FETCH_ENDPOINT` to the local Neon HTTP proxy, for example `http://127.0.0.1:4444/sql`.
 2. Run `db/schema.sql` against that database.
 3. `npm run dev`, then work through the checklist on `http://localhost:8080`.
 4. `bun test` and `npm run lint`.
@@ -253,6 +255,7 @@ Also confirm that a hidden-tab activity ping updates `last_activity_at` and does
 
 Local notes:
 
+- After changing `DATABASE_URL` in `.env`, stop the dev server with Ctrl+C and start it again. The automatic restart keeps the old value.
 - Do not use the production database.
 - If contact mail or chat keys are unset, those features can fail. That is unrelated to consent. Do not block the consent test on them.
 - After a code change to cookie names or lifetimes, delete the site's cookies before the next pass.

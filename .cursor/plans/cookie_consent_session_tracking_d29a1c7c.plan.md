@@ -4,32 +4,42 @@ overview: Add an opt-in consent banner and preferences dialog, then record anony
 todos:
   - id: schema-db
     content: Add @neondatabase/serverless, db/schema.sql, src/lib/db.server.ts and the DATABASE_URL entry in .env.example
-    status: pending
+    status: completed
   - id: consent-state
     content: Build consent cookie parsing and shared client state in src/lib/consent.ts
-    status: pending
+    status: completed
   - id: server-functions
     content: Implement saveConsent, trackPageView and trackActivity with validation, consent recheck, rate limiting and session expiry
-    status: pending
+    status: completed
   - id: consent-ui
     content: Build the banner and preferences dialog, and add the footer Cookie Preferences button
-    status: pending
+    status: completed
   - id: tracker
     content: Add AnalyticsTracker with resolved-path tracking, serialized sends and in-memory attribution
-    status: pending
+    status: completed
   - id: gate-third-party
     content: Move Google Analytics out of the root head and gate it and Tawk behind consent, including withdrawal cleanup
-    status: pending
+    status: completed
   - id: tests-docs
     content: Add unit tests and update the README
-    status: pending
+    status: completed
   - id: verify
-    content: Run lint, tests and a Vercel-mode build, then the browser checks locally and on a Vercel preview
-    status: pending
+    content: Run lint, tests and a Vercel-mode build, then the browser checks locally. Vercel preview checks follow when the pull request is open
+    status: completed
 isProject: false
 ---
 
 # Cookie Consent and Session Tracking
+
+## Status: completed on 31 December 2026
+
+Implemented on the `cookie-consent-session-tracking` branch.
+
+- **Decisions:** the defaults below shipped unchanged. Google Analytics and Tawk load only after analytics consent, retention is 13 months with a manual cleanup query, and past anonymous records stay after withdrawal.
+- **Added files beyond the list:** `src/lib/consent-client.ts` applies a choice and queues requests, and `src/lib/analytics-store.server.ts` holds the queries. `src/components/ui/dialog.tsx` accepts an overlay class so the dialog sits above the chat button.
+- **Local database:** `NEON_FETCH_ENDPOINT` is an optional setting for a local Neon HTTP proxy.
+- **Verified:** unit tests, lint on the changed files, a Vercel-mode build, and browser checks against a local database. Recording against a Neon database was also confirmed locally.
+- **Still open:** full-repository `npm run lint`, checks on a Vercel preview and on production, and a privacy policy that describes this tracking.
 
 ## What the review found
 
