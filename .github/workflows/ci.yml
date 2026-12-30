@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      # Node is needed because `build`'s prebuild step shells out to npm/tsx.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Test
+        run: bun run test
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      # Non-blocking for now: the repo has ~870 pre-existing Prettier
+      # formatting errors. Remove `continue-on-error` once a dedicated
+      # formatting pass lands, so lint can gate like the steps above.
+      - name: Lint (non-blocking until formatting debt is cleared)
+        continue-on-error: true
+        run: bun run lint
+
+      # VERCEL=1 selects the Nitro Vercel preset in vite.config.ts, matching
+      # how Vercel builds this project.
+      - name: Build
+        env:
+          VERCEL: "1"
+        run: bun run build

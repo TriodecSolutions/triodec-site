@@ -32,6 +32,8 @@ const inputSchema = z.object({
 
 const HISTORY_LIMIT = 10;
 
+type GeminiPayload = { error?: { status?: string; message?: string } } | null;
+
 function asksForTimeline(text: string) {
   return /\b(how long|how much time|timeline|how soon|when can you (start|begin)|how many (days|weeks|months)|time (would|will|does|do) (your|the) team)\b/i.test(
     text,
@@ -149,7 +151,7 @@ async function askGemini(
   contents: Array<{ role: "user" | "model"; text: string }>,
 ) {
   let response: Response | null = null;
-  let payload: { error?: { status?: string } } | null = null;
+  let payload: GeminiPayload = null;
   for (let attempt = 0; attempt < 3; attempt++) {
     response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -170,7 +172,7 @@ async function askGemini(
         signal: AbortSignal.timeout(20_000),
       },
     );
-    payload = (await response.json().catch(() => null)) as typeof payload;
+    payload = (await response.json().catch(() => null)) as GeminiPayload;
     const busy =
       response.status === 503 ||
       response.status === 500 ||
@@ -216,6 +218,12 @@ export const sendChat = createServerFn({ method: "POST" })
       scheduleChatTranscript(sessionId, page, [...messages, { role: "model", text }]);
       return { ok: true, text };
     }
+    // Limit every reply path, including the canned shortcuts below. They call
+    // answered(), which schedules a transcript email, so leaving them
+    // unguarded allowed unlimited transcript mail with rotating sessionIds.
+    if (isChatRateLimited(clientAddress())) {
+      return { ok: false, error: "Too many messages. Please use the enquiry form.", code: "limit" };
+    }
     if (asksForTimeline(latestText)) {
       return answered(timelineReply(formUrl));
     }
@@ -236,10 +244,6 @@ export const sendChat = createServerFn({ method: "POST" })
       return { ok: false, error: "The chat is not available right now.", code: "unavailable" };
     }
 
-    if (isChatRateLimited(clientAddress())) {
-      return { ok: false, error: "Too many messages. Please use the enquiry form.", code: "limit" };
-    }
-
     const system = describesWork(latestText)
       ? approachSketchInstruction()
       : chatSystemInstruction(formUrl);
@@ -254,7 +258,7 @@ export const sendChat = createServerFn({ method: "POST" })
         }));
 
     let response: Response | null = null;
-    let payload: { error?: { status?: string; message?: string } } | null = null;
+    let payload: GeminiPayload = null;
     try {
       const result = await askGemini(apiKey, model, system, contents);
       response = result.response;

@@ -27,7 +27,11 @@ App runs at `http://localhost:8080` by default (see `vite.config.ts` if the port
 | `npm run build` | Production build |
 | `npm run preview` | Preview the production build |
 | `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript (`tsc --noEmit`) |
+| `bun test` | Test suite (requires [Bun](https://bun.sh); tests import `bun:test`) |
 | `npm run format` | Prettier |
+
+CI (`.github/workflows/ci.yml`) runs the test suite, typecheck, and a production build on every push and pull request. Lint also runs in CI but is non-blocking until the pre-existing formatting debt is cleared.
 
 ## Environment variables
 

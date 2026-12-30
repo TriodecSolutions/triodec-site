@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
 import { aiServices } from "../src/data/ai";
+import { caseStudies } from "../src/data/case-studies";
+import { industries } from "../src/data/industries";
 import { posts, type Post, type PostBlock } from "../src/data/posts";
 import { solutions } from "../src/data/solutions";
+import { buildSitemapXml } from "../src/lib/generate-public-seo";
 import { articleJsonLd } from "../src/lib/seo";
 
 const newArticles = [
@@ -188,11 +190,26 @@ describe("new blog articles", () => {
     }
   });
 
-  test("includes every article in the sitemap", () => {
-    const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  test("includes every article in the generated sitemap", () => {
+    // Assert on the builder output, not the committed public/sitemap.xml,
+    // so a broken generator fails here even if a stale file is committed.
+    const sitemap = buildSitemapXml();
     for (const post of posts) {
       expect(sitemap).toContain(`https://triodec.com/blog/${post.slug}`);
     }
+    for (const service of aiServices) {
+      expect(sitemap).toContain(`https://triodec.com/ai/${service.slug}`);
+    }
+    for (const solution of solutions) {
+      expect(sitemap).toContain(`https://triodec.com/solutions/${solution.slug}`);
+    }
+    for (const industry of industries) {
+      expect(sitemap).toContain(`https://triodec.com/industries/${industry.slug}`);
+    }
+    for (const study of caseStudies) {
+      expect(sitemap).toContain(`https://triodec.com/case-studies/${study.slug}`);
+    }
+    expect(sitemap).not.toContain("https://triodec.com/careers");
   });
 
   test("builds blog posting structured data without a personal byline or FAQ schema", () => {
