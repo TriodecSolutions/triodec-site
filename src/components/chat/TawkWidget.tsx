@@ -1,22 +1,16 @@
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { analyticsAllowed, subscribeConsent } from "@/lib/consent";
+import { tawkIds } from "@/lib/consent-client";
 
-const ID = /^[a-zA-Z0-9]{8,32}$/;
-
-function tawkEnabled() {
-  const flag = import.meta.env.VITE_TAWK_ENABLED?.trim().toLowerCase() ?? "";
-  return flag !== "false" && flag !== "0" && flag !== "off";
-}
-
-function tawkIds() {
-  if (!tawkEnabled()) return null;
-  const propertyId = import.meta.env.VITE_TAWK_PROPERTY_ID?.trim() ?? "";
-  const widgetId = import.meta.env.VITE_TAWK_WIDGET_ID?.trim() ?? "";
-  if (!ID.test(propertyId) || !ID.test(widgetId)) return null;
-  return { propertyId, widgetId };
+function useAnalyticsAllowed() {
+  return useSyncExternalStore(subscribeConsent, analyticsAllowed, () => false);
 }
 
 export function TawkWidget() {
+  const allowed = useAnalyticsAllowed();
+
   useEffect(() => {
+    if (!allowed) return;
     const ids = tawkIds();
     if (!ids || document.getElementById("tawk-widget")) return;
 
@@ -31,7 +25,7 @@ export function TawkWidget() {
     script.charset = "UTF-8";
     script.setAttribute("crossorigin", "*");
     document.body.appendChild(script);
-  }, []);
+  }, [allowed]);
 
   return null;
 }

@@ -7,6 +7,7 @@ import { industries } from "@/data/industries";
 import { ArrowUpRight, Linkedin } from "lucide-react";
 import logoUrl from "@/assets/brand/logo-navy.png";
 import { AtmosphereLayer } from "@/components/system-visuals/AtmosphereLayer";
+import { openCookiePreferences } from "@/lib/consent";
 import { motion } from "framer-motion";
 
 /** The footer uses "AI" as the public term. Service pages keep their own titles. */
@@ -134,8 +135,15 @@ export function Footer() {
         <div className="hairline mt-24" />
         <div className="flex flex-col items-start justify-between gap-4 py-10 text-xs text-ink-deep/55 sm:flex-row sm:items-center">
           <div>© {new Date().getFullYear()} {site.name}. All rights reserved.</div>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
             <a href="#" className="footer-link">Privacy</a>
+            <button
+              type="button"
+              className="footer-link cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              onClick={openCookiePreferences}
+            >
+              Cookie Preferences
+            </button>
             <a href="#" className="footer-link">Terms</a>
             <a href="#" className="footer-link">Security</a>
             <a href="/llms.txt" className="footer-link">llms.txt</a>

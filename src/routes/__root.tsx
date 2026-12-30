@@ -11,12 +11,13 @@ import {
 import appCss from "../styles.css?url";
 import { SiteChat } from "@/components/chat/SiteChat";
 import { TawkWidget } from "@/components/chat/TawkWidget";
+import { AnalyticsTracker } from "@/components/consent/AnalyticsTracker";
+import { CookieConsent } from "@/components/consent/CookieConsent";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import {
   absoluteUrl,
-  googleMeasurementId,
   googleSiteVerification,
   organizationJsonLd,
   websiteJsonLd,
@@ -82,7 +83,6 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => {
-    const measurementId = googleMeasurementId();
     const siteVerification = googleSiteVerification();
     return {
     meta: [
@@ -128,17 +128,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         title: "Site guide for AI answer engines",
       },
     ],
-    scripts: measurementId
-      ? [
-          {
-            async: true,
-            src: `https://www.googletagmanager.com/gtag/js?id=${measurementId}`,
-          },
-          {
-            children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${measurementId}');`,
-          },
-        ]
-      : undefined,
     };
   },
   shellComponent: RootShell,
@@ -167,6 +156,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Navbar />
+      <CookieConsent />
       <main className="min-h-screen">
         <Outlet />
       </main>
@@ -174,6 +164,7 @@ function RootComponent() {
       <Toaster />
       <TawkWidget />
       <SiteChat />
+      <AnalyticsTracker />
     </QueryClientProvider>
   );
 }
