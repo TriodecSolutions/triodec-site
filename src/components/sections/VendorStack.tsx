@@ -10,9 +10,18 @@ export function VendorStack() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow="Tools"
-              title={<>Tools we <span className="text-gradient-brand">work with.</span></>}
-              lead="We choose the tool that fits the job."
+              eyebrow="Technology"
+              title={<>The technology depends <span className="text-gradient-brand">on the problem.</span></>}
+              lead={
+                <>
+                  <span className="block">
+                    We work with different AI models, frameworks, cloud platforms and development tools. The right choice depends on your requirements, existing systems, data, budget and how the solution will be used.
+                  </span>
+                  <span className="mt-4 block">
+                    We don't recommend a technology just because it's popular. We choose an approach that fits the work.
+                  </span>
+                </>
+              }
               align="left"
             />
             <Reveal className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3">

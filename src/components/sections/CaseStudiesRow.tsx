@@ -4,7 +4,21 @@ import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { caseStudies } from "@/data/case-studies";
 
-export function CaseStudiesRow({ limit = 4, slugs }: { limit?: number; slugs?: string[] }) {
+export function CaseStudiesRow({
+  limit = 4,
+  slugs,
+  eyebrow = "Recent work",
+  title = "A few projects",
+  titleAccent = "we can talk about.",
+  lead,
+}: {
+  limit?: number;
+  slugs?: string[];
+  eyebrow?: string;
+  title?: string;
+  titleAccent?: string;
+  lead?: string;
+}) {
   const items = slugs
     ? slugs.flatMap((slug) => caseStudies.filter((study) => study.slug === slug))
     : caseStudies.slice(0, limit);
@@ -16,12 +30,13 @@ export function CaseStudiesRow({ limit = 4, slugs }: { limit?: number; slugs?: s
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
-            <div className="editorial-eyebrow">Recent work</div>
+            <div className="editorial-eyebrow">{eyebrow}</div>
             <h2 className="display-section mt-5 text-ink-deep">
-              A few projects
-              <br />
-              <span className="text-gradient-brand">we can talk about.</span>
+              {title}
+              {lead ? " " : <br />}
+              <span className="text-gradient-brand">{titleAccent}</span>
             </h2>
+            {lead && <p className="lede mt-7">{lead}</p>}
           </Reveal>
           <Reveal className="lg:col-span-3 lg:col-start-10 lg:text-right">
             <Link
@@ -84,7 +99,7 @@ export function CaseStudiesRow({ limit = 4, slugs }: { limit?: number; slugs?: s
         </Reveal>
 
         {/* Compact secondary rows */}
-        <div className="mt-20 border-t border-[color:var(--border)]">
+        <div className={rest.length ? "mt-20 border-t border-[color:var(--border)]" : "hidden"}>
           {rest.map((cs, idx) => (
             <Reveal key={cs.slug} delay={idx * 0.05}>
               <Link
