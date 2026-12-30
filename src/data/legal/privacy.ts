@@ -12,6 +12,7 @@ export const privacyPolicy: LegalDocument = {
   approved: true,
   sections: [
     {
+      id: "who-we-are",
       title: "Who we are",
       blocks: [
         text(
@@ -21,12 +22,13 @@ export const privacyPolicy: LegalDocument = {
           "We are committed to protecting the privacy of people who visit this website and contact us. We do not sell, rent or trade your personal information.",
         ),
         text(
-          "This Privacy Policy explains how we collect, use, disclose and protect personal information when you visit our website, submit an enquiry or contact us about our services. By using this website, you acknowledge this Policy. We update this page from time to time, so please review it regularly.",
+          "This Privacy Policy explains how we collect, use, disclose and protect personal information when you visit our website, submit an enquiry or contact us about our services.",
         ),
         text("**Privacy contact:** {privacyEmail}"),
       ],
     },
     {
+      id: "information-we-collect",
       title: "Information we collect",
       blocks: [
         text("The information we collect depends on how you interact with us."),
@@ -65,6 +67,7 @@ export const privacyPolicy: LegalDocument = {
       ],
     },
     {
+      id: "how-we-use-your-information",
       title: "How we use your information",
       blocks: [
         text("We use information for purposes such as:"),
@@ -84,6 +87,7 @@ export const privacyPolicy: LegalDocument = {
       ],
     },
     {
+      id: "how-information-is-shared",
       title: "How information is shared",
       blocks: [
         text(
@@ -104,6 +108,7 @@ export const privacyPolicy: LegalDocument = {
       ],
     },
     {
+      id: "how-long-we-keep-information",
       title: "How long we keep information",
       blocks: [
         text(
@@ -115,6 +120,7 @@ export const privacyPolicy: LegalDocument = {
       ],
     },
     {
+      id: "cookies",
       title: "Cookies and similar technologies",
       blocks: [
         text(
@@ -132,6 +138,7 @@ export const privacyPolicy: LegalDocument = {
       ],
     },
     {
+      id: "processing-and-transfers",
       title: "Processing and transfers by service providers",
       blocks: [
         text(
@@ -140,22 +147,29 @@ export const privacyPolicy: LegalDocument = {
       ],
     },
     {
+      id: "your-requests-and-choices",
       title: "Your requests and choices",
       blocks: [
-        text(
-          "You may contact us to ask about the personal information you have provided to us, request that inaccurate information be corrected, or ask for information to be deleted where appropriate.",
+        text("You can ask us to:"),
+        list(
+          "Give you a copy of the personal information we hold about you.",
+          "Correct or update it.",
+          "Delete it.",
+          "Stop using it for a particular purpose.",
         ),
         text(
-          "You may also ask us to stop processing information where applicable law gives you that right, or withdraw consent where the relevant processing is based on consent.",
+          "Where we rely on your consent, you can withdraw it at any time. This does not affect anything we did before you withdrew it.",
         ),
         text(
-          "We may need to verify your identity before acting on a request. Some information may need to be retained where required by law or necessary for legitimate business records, security or dispute resolution.",
+          "Write to {privacyEmail}. We may ask for information to confirm your identity. If we cannot do what you ask, for example because the law requires us to keep a record, we will explain why.",
         ),
-        text("We will handle requests in accordance with the laws applicable to the request."),
-        text("**To make a privacy-related request:** {privacyEmail}"),
+        text(
+          '**Complaints:** If you are unhappy with how we have handled your information, write to {privacyEmail} with the subject "Privacy complaint". You may also have the right to complain to the data protection authority where you live.',
+        ),
       ],
     },
     {
+      id: "how-we-protect-information",
       title: "How we protect information",
       blocks: [
         text(
@@ -170,6 +184,7 @@ export const privacyPolicy: LegalDocument = {
       ],
     },
     {
+      id: "links-to-other-websites",
       title: "Links to other websites",
       blocks: [
         text(
@@ -178,10 +193,11 @@ export const privacyPolicy: LegalDocument = {
       ],
     },
     {
+      id: "childrens-information",
       title: "Children's information",
       blocks: [
         text(
-          "This website is intended for business and professional enquiries and is not directed towards children. Please do not submit a child's personal information through this website.",
+          "This website is for business and professional enquiries. It is not intended for anyone under 18. Please do not send us a child's personal information.",
         ),
         text(
           "If you believe a child has provided personal information to us, contact us so we can review the matter.",
@@ -189,17 +205,19 @@ export const privacyPolicy: LegalDocument = {
       ],
     },
     {
+      id: "changes-to-this-policy",
       title: "Changes to this Policy",
       blocks: [
         text(
           "We may update this Privacy Policy when our website, information practices or legal requirements change.",
         ),
         text(
-          "The latest version will be published on this page with its updated date. Continued use of the website after an update means you use the website subject to the updated Policy.",
+          "We will publish the latest version on this page and change the date at the top. If a change significantly affects how we use your information, we will make that clear on this page.",
         ),
       ],
     },
     {
+      id: "contact-us",
       title: "Contact us",
       blocks: [
         text(

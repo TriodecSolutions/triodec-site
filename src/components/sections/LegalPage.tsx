@@ -14,6 +14,28 @@ import { useSiteStatus } from "@/lib/use-site-status";
 
 const linkClass = "text-primary underline underline-offset-4 hover:no-underline";
 
+const months: Record<string, string> = {
+  January: "01",
+  February: "02",
+  March: "03",
+  April: "04",
+  May: "05",
+  June: "06",
+  July: "07",
+  August: "08",
+  September: "09",
+  October: "10",
+  November: "11",
+  December: "12",
+};
+
+function dateTimeValue(label: string) {
+  const match = /^(\d{1,2}) ([A-Za-z]+) (\d{4})$/.exec(label.trim());
+  const month = match ? months[match[2]] : undefined;
+  if (!match || !month) return undefined;
+  return `${match[3]}-${month}-${match[1].padStart(2, "0")}`;
+}
+
 function Placeholder({ children }: { children: string }) {
   return <mark className="rounded bg-amber-100 px-1.5 py-0.5 text-amber-950">[{children}]</mark>;
 }
@@ -142,8 +164,10 @@ export function LegalPage({ document }: { document: LegalDocument }) {
               {document.intro}
             </p>
             <p className="mt-4 text-sm text-muted-foreground">
-              Last updated:{" "}
-              {document.lastUpdated.trim() || (
+              Effective and last updated:{" "}
+              {document.lastUpdated.trim() ? (
+                <time dateTime={dateTimeValue(document.lastUpdated)}>{document.lastUpdated}</time>
+              ) : (
                 <Placeholder>Date approved for publication</Placeholder>
               )}
             </p>
@@ -153,11 +177,14 @@ export function LegalPage({ document }: { document: LegalDocument }) {
 
       <section className="pb-24">
         <Container>
-          <div className="max-w-3xl">
+          <div className="max-w-2xl">
             <div className="space-y-12">
               {document.sections.map((section, index) => (
                 <section key={section.title}>
-                  <h2 className="font-display text-2xl font-semibold tracking-tight">
+                  <h2
+                    id={section.id}
+                    className="scroll-mt-28 font-display text-2xl font-semibold tracking-tight"
+                  >
                     {index + 1}. {section.title}
                   </h2>
                   <div className="mt-4 space-y-4">

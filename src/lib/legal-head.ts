@@ -13,6 +13,8 @@ export function legalHead(document: LegalDocument | undefined) {
       { property: "og:title", content: document.metaTitle },
       { property: "og:description", content: document.metaDescription },
       { property: "og:url", content: absoluteUrl(document.path) },
+      { name: "twitter:title", content: document.metaTitle },
+      { name: "twitter:description", content: document.metaDescription },
       ...(isPublished(document) ? [] : [noindex]),
     ],
     links: [canonicalLink(document.path)],

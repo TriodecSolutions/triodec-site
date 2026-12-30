@@ -24,13 +24,17 @@ export const contactNotice: LegalContent = {
           "**Your message:** to understand your enquiry and answer it.",
           "**IP address:** to limit repeated submissions.",
         ),
+        heading("Who receives it"),
+        text(
+          "Our team, and the providers that host this website and deliver our email. They are listed in our [Privacy Policy](/privacy).",
+        ),
         heading("Your choices"),
         text(
-          "You can ask for a copy of your information, or ask us to correct or delete it, by writing to {privacyEmail}. Where we rely on your consent, you can withdraw it in the same way.",
+          "You can ask us to give you a copy of your information, correct or update it, delete it, or stop using it for a particular purpose, by writing to {privacyEmail}. Where we rely on your consent, you can withdraw it at any time.",
         ),
         heading("Complaints"),
         text(
-          "If you are unhappy with how we have handled your information, write to {privacyEmail}.",
+          'If you are unhappy with how we have handled your information, write to {privacyEmail} with the subject "Privacy complaint".',
         ),
       ],
     },

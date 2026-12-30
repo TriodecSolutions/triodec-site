@@ -12,6 +12,7 @@ export const termsOfUse: LegalDocument = {
   approved: true,
   sections: [
     {
+      id: "about-these-terms",
       title: "About these Terms",
       blocks: [
         text(
@@ -26,18 +27,20 @@ export const termsOfUse: LegalDocument = {
       ],
     },
     {
+      id: "about-the-website",
       title: "About the website",
       blocks: [
         text(
           "This website provides information about Triodec, its software engineering services, areas of work, projects and ways to contact the team.",
         ),
         text(
-          "The information is provided for general information. It is not a project proposal, quotation, technical assessment, warranty or commitment to deliver a particular service.",
+          "This information is general. It is not a project proposal, quotation, technical assessment, warranty or commitment to deliver a particular service.",
         ),
         text("Details of any proposed work will be confirmed separately."),
       ],
     },
     {
+      id: "contacting-triodec",
       title: "Contacting Triodec",
       blocks: [
         text(
@@ -58,6 +61,7 @@ export const termsOfUse: LegalDocument = {
       ],
     },
     {
+      id: "acceptable-use",
       title: "Acceptable use",
       blocks: [
         text("You agree to use this website lawfully and responsibly."),
@@ -68,7 +72,7 @@ export const termsOfUse: LegalDocument = {
           "Introduce malware, malicious code or harmful material.",
           "Use the website to send unlawful, misleading, abusive or fraudulent content.",
           "Attempt to misuse the Contact form or bypass its security measures.",
-          "Copy, scrape or collect website content through automated means in a way that violates applicable law or these Terms.",
+          "Use automated tools to copy large parts of the website, or in a way that affects how it works. Normal search engine indexing, and use described in our llms.txt file, are allowed.",
         ),
         text(
           "We may restrict access or take appropriate action where we reasonably believe the website is being misused.",
@@ -76,6 +80,7 @@ export const termsOfUse: LegalDocument = {
       ],
     },
     {
+      id: "intellectual-property",
       title: "Intellectual property",
       blocks: [
         text(
@@ -93,11 +98,12 @@ export const termsOfUse: LegalDocument = {
       ],
     },
     {
+      id: "information-you-submit",
       title: "Information you submit",
       blocks: [
         text("You retain your rights in the information and material you submit to us."),
         text(
-          "Information submitted through the website is handled in accordance with our [Privacy Policy](/privacy) and applicable law. These Terms do not replace that policy, and they do not ask for your consent to the processing of personal information.",
+          "Information submitted through the website is handled in accordance with our [Privacy Policy](/privacy) and applicable law.",
         ),
         text(
           "You confirm that you have the right to provide any material or information you submit. Do not provide another person's personal or confidential information unless you are authorised to do so.",
@@ -105,6 +111,7 @@ export const termsOfUse: LegalDocument = {
       ],
     },
     {
+      id: "third-party-websites",
       title: "Third-party websites and services",
       blocks: [
         text(
@@ -119,6 +126,7 @@ export const termsOfUse: LegalDocument = {
       ],
     },
     {
+      id: "website-availability",
       title: "Website availability and information",
       blocks: [
         text(
@@ -126,42 +134,34 @@ export const termsOfUse: LegalDocument = {
         ),
         text("We may change, update or remove website content and functionality when needed."),
         text(
-          'To the extent permitted by applicable law, the website is provided on an "as available" basis. Nothing in these Terms excludes a right or liability that cannot legally be excluded.',
+          'To the extent permitted by applicable law, the website is provided on an "as available" basis.',
         ),
       ],
     },
     {
+      id: "services-and-agreements",
       title: "Services and project agreements",
       blocks: [
         text(
-          "Any software development, consulting, cloud, AI, support or other professional services supplied by Triodec will be governed by the relevant proposal, statement of work, service agreement, licence or other written contract.",
-        ),
-        text(
-          "Non-disclosure agreements, software licences and support agreements are also separate from these Terms.",
-        ),
-        text(
-          "If a separate signed agreement conflicts with these website Terms, the separate agreement will govern the relevant services.",
-        ),
-        text(
-          "These Terms do not set project prices, delivery dates, service levels, warranties or support commitments.",
+          "Any services we provide are covered by a separate written agreement, such as a proposal, statement of work or service agreement. If that agreement conflicts with these Terms, the agreement applies to those services.",
         ),
       ],
     },
     {
+      id: "limitation-of-liability",
       title: "Limitation of liability",
       blocks: [
         text(
-          "To the extent permitted by applicable law, Triodec will not be responsible for losses arising solely from your use of, or inability to use, the public website or your reliance on general website information.",
+          "This website provides general information. As far as the law allows, Triodec is not liable for loss caused by using this website, being unable to use it, or relying on its general information.",
         ),
         text(
-          "Nothing in these Terms limits or excludes liability that cannot legally be limited or excluded.",
+          "Nothing in these Terms limits or excludes liability that the law does not allow us to limit or exclude.",
         ),
-        text(
-          "Any liability relating to services provided under a separate agreement will be governed by that agreement.",
-        ),
+        text("Services provided under a separate agreement are covered by that agreement."),
       ],
     },
     {
+      id: "changes-to-these-terms",
       title: "Changes to these Terms",
       blocks: [
         text(
@@ -173,6 +173,7 @@ export const termsOfUse: LegalDocument = {
       ],
     },
     {
+      id: "governing-law",
       title: "Governing law",
       blocks: [
         text("These Terms are governed by the laws of India."),
@@ -182,6 +183,7 @@ export const termsOfUse: LegalDocument = {
       ],
     },
     {
+      id: "contact-us",
       title: "Contact us",
       blocks: [
         text("For questions about these Terms, contact:"),

@@ -205,6 +205,12 @@ describe("page rendering", () => {
       expect(html).toContain("Triodec Solutions");
       expect(html).toContain(site.email);
       expect(html).toContain(document.lastUpdated);
+      expect(html).toContain("Effective and last updated:");
+      expect(html).toContain('dateTime="2026-12-30"');
+      for (const section of document.sections) {
+        expect(section.id).toBeTruthy();
+        expect(html).toContain(`id="${section.id}"`);
+      }
     }
   });
 
@@ -232,6 +238,14 @@ describe("page rendering", () => {
   test("does not ask search engines to skip published pages", () => {
     for (const document of legalDocuments) {
       expect(legalHead(document).meta).not.toContainEqual({ name: "robots", content: "noindex" });
+      expect(legalHead(document).meta).toContainEqual({
+        name: "twitter:title",
+        content: document.metaTitle,
+      });
+      expect(legalHead(document).meta).toContainEqual({
+        name: "twitter:description",
+        content: document.metaDescription,
+      });
     }
     expect(legalHead(undefined).meta).toContainEqual({ name: "robots", content: "noindex" });
     expect(legalHead({ ...finished, approved: false }).meta).toContainEqual({
@@ -261,6 +275,16 @@ describe("Contact form and chat notices", () => {
     expect(policy.match(/id="contact-form-data"/g)?.length).toBe(1);
   });
 
+  test("shows the form notice before the submit button, including who receives the data", async () => {
+    const html = await render(createElement(ContactForm, { notice: contactNotice }), ["/privacy"]);
+    const noticeAt = html.indexOf("How we use the information in this form");
+    const submitAt = html.indexOf("Send enquiry");
+    expect(noticeAt).toBeGreaterThan(-1);
+    expect(submitAt).toBeGreaterThan(noticeAt);
+    expect(html).toContain("Who receives it");
+    expect(html).toContain("providers that host this website and deliver our email");
+  });
+
   test("does not link the form to a policy that visitors cannot open", async () => {
     const html = await render(createElement(ContactForm, {}), []);
     expect(html).toContain("When you submit this form, Triodec uses the information you provide");
@@ -274,6 +298,32 @@ describe("Contact form and chat notices", () => {
     expect(policy).toContain("The budget option you select, including 'Not sure yet'.");
     expect(policy).not.toContain("budget range you select, if provided");
     expect(JSON.stringify(contactNotice.sections)).toContain("including 'Not sure yet'");
+  });
+
+  test("offers the same privacy rights in the policy and the form notice", () => {
+    const policy = JSON.stringify(privacyPolicy.sections);
+    const notice = JSON.stringify(contactNotice.sections);
+    for (const phrase of [
+      "Give you a copy of the personal information we hold about you.",
+      "Correct or update it.",
+      "Delete it.",
+      "Stop using it for a particular purpose.",
+      "Privacy complaint",
+    ]) {
+      expect(policy).toContain(phrase);
+    }
+    expect(notice).toContain("give you a copy of your information");
+    expect(notice).toContain("Privacy complaint");
+    expect(policy).not.toContain("By using this website, you acknowledge this Policy.");
+    expect(policy).not.toContain("Continued use of the website after an update");
+    expect(policy).toContain("anyone under 18");
+    expect(publicCopy).not.toMatch(/\[[A-Z][A-Z ]+\]/);
+  });
+
+  test("keeps the street address out of the public llms.txt file", () => {
+    const llms = readFileSync("public/llms.txt", "utf8");
+    expect(llms).not.toMatch(/Chinar|Prahlad Nagar|380015/);
+    expect(llms).toContain("Location: Ahmedabad, Gujarat");
   });
 
   test("describes the cookies and session storage the site actually uses", () => {

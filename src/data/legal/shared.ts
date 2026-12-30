@@ -35,7 +35,7 @@ export type LegalBlock =
   | { type: "list"; items: string[] }
   | { type: "review"; text: string };
 
-export type LegalSection = { title: string; blocks: LegalBlock[] };
+export type LegalSection = { title: string; id?: string; blocks: LegalBlock[] };
 
 /** The part of a page or notice that decides whether it can be published. */
 export type LegalContent = {

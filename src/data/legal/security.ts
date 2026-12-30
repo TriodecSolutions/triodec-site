@@ -12,6 +12,7 @@ export const securityPage: LegalDocument = {
   approved: true,
   sections: [
     {
+      id: "our-approach",
       title: "Our approach",
       blocks: [
         text("This page is published by **{legalName}**, which uses the name **Triodec**."),
@@ -28,6 +29,7 @@ export const securityPage: LegalDocument = {
       ],
     },
     {
+      id: "protecting-information",
       title: "Protecting information",
       blocks: [
         text(
@@ -39,6 +41,7 @@ export const securityPage: LegalDocument = {
       ],
     },
     {
+      id: "security-in-project-work",
       title: "Security in project work",
       blocks: [
         text("Security requirements vary from one project to another."),
@@ -54,6 +57,7 @@ export const securityPage: LegalDocument = {
       ],
     },
     {
+      id: "reporting-a-security-concern",
       title: "Reporting a security concern",
       blocks: [
         text(
@@ -74,6 +78,7 @@ export const securityPage: LegalDocument = {
       ],
     },
     {
+      id: "responsible-testing",
       title: "Responsible testing and disclosure",
       blocks: [
         text("When investigating or reporting a potential vulnerability, please:"),
@@ -86,7 +91,7 @@ export const securityPage: LegalDocument = {
           "Give Triodec a reasonable opportunity to review a reported issue before making technical details public.",
         ),
         text(
-          "Testing described on this page is not permission to access or test any system without authorisation.",
+          "We welcome reports of problems you notice, but this page does not authorise security testing. Please ask us for written permission before testing any Triodec system.",
         ),
         text(
           "We do not operate a public bug bounty or promise payment for vulnerability reports unless a separate programme is expressly announced.",
@@ -95,6 +100,7 @@ export const securityPage: LegalDocument = {
       ],
     },
     {
+      id: "security-incidents",
       title: "Security incidents",
       blocks: [
         text(
@@ -103,6 +109,7 @@ export const securityPage: LegalDocument = {
       ],
     },
     {
+      id: "security-and-privacy-enquiries",
       title: "Security and privacy enquiries",
       blocks: [
         text(
@@ -114,6 +121,7 @@ export const securityPage: LegalDocument = {
       ],
     },
     {
+      id: "updates",
       title: "Updates",
       blocks: [
         text(
