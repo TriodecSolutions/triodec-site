@@ -19,10 +19,9 @@ export const Route = createFileRoute("/ai/")({
   head: () => ({
     meta: [
       { title: "AI. Chatbots, agents, and automation | Triodec" },
-      { name: "description", content: "Chatbots, agents, integrations, and automation built on your data and the process your team follows. A person stays on the steps that can go wrong." },
+      { name: "description", content: "Chatbots, agents, integrations, and automation built on the data and the process you already have. A person stays on the steps that can go wrong." },
       { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
       { property: "og:title", content: "AI. Triodec" },
-      { name: "twitter:title", content: "AI. Triodec" },
       { property: "og:description", content: "Chatbots, agents, and automation built on your own data, with a person on the steps that can go wrong." },
       { property: "og:url", content: absoluteUrl("/ai") },
       { "script:ld+json": faqJsonLd(faqs) },

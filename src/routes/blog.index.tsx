@@ -9,7 +9,7 @@ import { absoluteUrl, canonicalLink } from "@/lib/seo";
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Blog. Notes on old systems, security, cloud, and super intelligent | Triodec" },
+      { title: "Blog. Notes on old systems, security, cloud, and AI | Triodec" },
       { name: "description", content: "Notes on old systems, security, cloud moves, and AI." },
       { property: "og:title", content: "Blog. Triodec" },
       { property: "og:description", content: "Notes on old systems, security, cloud moves, and the AI we have shipped." },
