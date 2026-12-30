@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FlowField } from "@/components/system-visuals/FlowField";
 import { ProblemSolveStack } from "@/components/system-visuals/ProblemSolveStack";
@@ -24,7 +24,7 @@ export function Hero() {
               className="editorial-eyebrow inline-flex items-center gap-2"
             >
               <span className="size-1.5 rounded-full bg-primary animate-pulse-soft" />
-              Triodec · engineering studio · since 2022
+              Triodec · Software engineering · Since 2022
             </motion.div>
 
             <motion.h1
@@ -33,11 +33,8 @@ export function Hero() {
               transition={{ duration: 1.1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="display-hero-sm mt-7 text-ink-deep"
             >
-              Software for the work{" "}
-              <span className="text-gradient-brand">
-                your team already does
-              </span>
-              .
+              Custom software for the product you need{" "}
+              <span className="text-gradient-brand">and the systems you already run</span>.
             </motion.h1>
 
             <motion.p
@@ -46,9 +43,10 @@ export function Hero() {
               transition={{ duration: 0.9, delay: 0.35 }}
               className="mt-7 max-w-[58ch] text-[17px] leading-[1.7] text-ink-deep/65 mx-auto lg:mx-0"
             >
-              Web platforms, internal tools, cloud, and AI that has to sit
-              inside a business you already run. Same people from the first
-              call through the launch.
+              Triodec designs and builds applications, websites, mobile apps, and practical AI. We
+              also work on cloud, integrations, and the engineering that keeps a system reliable.
+              You can start with an idea, a product already in use, or a process that still lives
+              across spreadsheets and email.
             </motion.p>
 
             <motion.div
@@ -61,14 +59,14 @@ export function Hero() {
                 to="/contact"
                 className="cta-pill group transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_22px_55px_-14px_rgba(4,102,200,0.50)]"
               >
-                <Calendar className="size-4" />
-                Book a 30-minute call
+                Start a conversation
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
               <Link
-                to="/solutions"
+                to="/case-studies"
                 className="group inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-ink-deep/85 underline-offset-[6px] transition-all duration-300 hover:text-primary hover:underline"
               >
-                What we build
+                See recent work
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </motion.div>
@@ -79,13 +77,13 @@ export function Hero() {
               transition={{ duration: 1.2, delay: 0.95 }}
               className="mt-14 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[10.5px] uppercase tracking-[0.28em] text-ink-deep/45 lg:justify-start"
             >
-              <span>Software</span>
+              <span>Custom software</span>
               <span className="size-0.5 rounded-full bg-ink-deep/30" />
-              <span>AI &amp; automation</span>
+              <span>Web and mobile apps</span>
               <span className="size-0.5 rounded-full bg-ink-deep/30" />
-              <span>Cloud platforms</span>
+              <span>AI and automation</span>
               <span className="size-0.5 rounded-full bg-ink-deep/30" />
-              <span>Design &amp; product</span>
+              <span>Cloud and integrations</span>
             </motion.div>
           </div>
 

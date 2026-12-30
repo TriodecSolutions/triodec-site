@@ -9,6 +9,11 @@ import logoUrl from "@/assets/brand/logo-navy.png";
 import { AtmosphereLayer } from "@/components/system-visuals/AtmosphereLayer";
 import { motion } from "framer-motion";
 
+/** The footer uses "AI" as the public term. Service pages keep their own titles. */
+function aiLabel(title: string) {
+  return title.replace(/super intelligent/i, "AI");
+}
+
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[color:var(--border)] bg-[#FCFDFF] text-ink-deep">
@@ -75,8 +80,14 @@ export function Footer() {
             <p className="mt-7 max-w-md text-sm leading-relaxed text-ink-deep/65">
               {site.description}
             </p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-6 inline-flex text-sm font-medium text-ink-deep transition-colors duration-300 hover:text-primary"
+            >
+              {site.email}
+            </a>
 
-            <div className="mt-10 flex flex-wrap gap-2.5">
+            <div className="mt-8 flex flex-wrap gap-2.5">
               <SocialLink href={site.social.linkedin} label="Follow on LinkedIn">
                 <Linkedin className="size-4 transition-transform duration-300 group-hover/li:scale-110" />
                 LinkedIn
@@ -97,7 +108,7 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-2 gap-12 lg:col-span-8 lg:grid-cols-4">
-            <FooterCol title="Super intelligent" items={aiServices.slice(0, 6).map((s) => ({ label: s.title, to: "/ai/$slug", slug: s.slug }))} />
+            <FooterCol title="AI" items={aiServices.slice(0, 6).map((s) => ({ label: s.title, to: "/ai/$slug", slug: s.slug }))} />
             <FooterCol title="Engineering" items={solutions.slice(0, 6).map((s) => ({ label: s.title, to: "/solutions/$slug", slug: s.slug }))} />
             <FooterCol title="Industries" items={industries.slice(0, 6).map((i) => ({ label: i.title, to: "/industries/$slug", slug: i.slug }))} />
             <div>
@@ -116,11 +127,6 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-9 text-xs leading-relaxed text-ink-deep/55">
-                <div>{site.address}</div>
-                <a href={`mailto:${site.email}`} className="mt-2 block transition-colors duration-300 hover:text-primary">{site.email}</a>
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors duration-300 hover:text-primary">{site.phone}</a>
-              </div>
             </div>
           </div>
         </div>

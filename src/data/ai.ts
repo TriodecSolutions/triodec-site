@@ -36,8 +36,8 @@ export type AIService = {
 export const aiServices: AIService[] = [
   {
     slug: "ai-chatbots",
-    title: "Super intelligent Chatbots",
-    titlePrefix: "Super intelligent",
+    title: "AI Chatbots",
+    titlePrefix: "AI",
     titleAccent: "Chatbots",
     short:
       "A chatbot that answers from your docs and old tickets, and passes the chat to a person when it should.",
@@ -97,8 +97,8 @@ export const aiServices: AIService[] = [
   },
   {
     slug: "ai-agents",
-    title: "Super intelligent Agents",
-    titlePrefix: "Super intelligent",
+    title: "AI Agents",
+    titlePrefix: "AI",
     titleAccent: "Agents",
     short:
       "Agents that do a task in your systems, then stop. Anything expensive waits for a person.",
@@ -158,8 +158,8 @@ export const aiServices: AIService[] = [
   },
   {
     slug: "ai-integrations",
-    title: "Super intelligent Integrations",
-    titlePrefix: "Super intelligent",
+    title: "AI Integrations",
+    titlePrefix: "AI",
     titleAccent: "Integrations",
     short:
       "AI inside Salesforce, Zendesk, Slack, Notion, and the other tools your team already opens.",
@@ -280,8 +280,8 @@ export const aiServices: AIService[] = [
   },
   {
     slug: "ai-consulting",
-    title: "Super intelligent Consulting",
-    titlePrefix: "Super intelligent",
+    title: "AI Consulting",
+    titlePrefix: "AI",
     titleAccent: "Consulting",
     short:
       "Help deciding what to build, what to buy, and what to leave alone. We don't resell the tools.",
@@ -341,8 +341,8 @@ export const aiServices: AIService[] = [
   },
   {
     slug: "generative-ai-development",
-    title: "Generative super intelligent Development",
-    titlePrefix: "Generative super intelligent",
+    title: "Generative AI Development",
+    titlePrefix: "Generative AI",
     titleAccent: "Development",
     short:
       "Tools that draft from your own material, with a check on quality and cost.",

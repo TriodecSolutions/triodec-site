@@ -8,8 +8,28 @@ import {
   createSlidingWindowLimiter,
 } from "@/lib/request-guard";
 
-const interestIds = ["ai-agents", "automation", "cloud", "security", "engineering"] as const;
-const budgetOptions = ["< $25K", "$25K to $75K", "$75K to $250K", "$250K+"] as const;
+const interestIds = [
+  "ai-agents",
+  "automation",
+  "cloud",
+  "security",
+  "engineering",
+  "custom-software",
+  "web",
+  "mobile",
+  "existing-systems",
+  "integrations",
+  "consulting",
+  "managed-it",
+  "other",
+] as const;
+const budgetOptions = [
+  "< $25K",
+  "$25K to $75K",
+  "$75K to $250K",
+  "$250K+",
+  "Not sure yet",
+] as const;
 
 const interestLabels: Record<(typeof interestIds)[number], string> = {
   "ai-agents": "AI Agents",
@@ -17,17 +37,26 @@ const interestLabels: Record<(typeof interestIds)[number], string> = {
   cloud: "Cloud",
   security: "Cyber Security",
   engineering: "Engineering",
+  "custom-software": "Custom software development",
+  web: "Web development",
+  mobile: "Mobile app development",
+  "existing-systems": "Existing system improvements",
+  integrations: "Integrations",
+  consulting: "Technology consulting",
+  "managed-it": "Managed IT services",
+  other: "Not sure yet",
 };
 
 const contactSchema = z.object({
   firstName: z.string().trim().min(1, "First name is required.").max(80),
   lastName: z.string().trim().min(1, "Last name is required.").max(80),
-  email: z.string().trim().email("Enter a valid work email.").max(160),
+  email: z.string().trim().email("Enter a valid email address.").max(160),
   company: z.string().trim().max(120).optional().default(""),
+  companyWebsite: z.string().trim().max(200).optional().default(""),
   message: z.string().trim().min(10, "Add a bit more detail (at least a sentence).").max(4000),
   interests: z
     .array(z.enum(interestIds))
-    .min(1, "Pick at least one topic.")
+    .min(1, "Choose at least one area, or select Not sure yet.")
     .max(interestIds.length),
   budget: z.enum(budgetOptions),
   website: z.string().max(200).optional().default(""),
@@ -120,6 +149,7 @@ export const submitContact = createServerFn({ method: "POST" })
       `Name: ${name}`,
       `Email: ${singleLine(input.email)}`,
       `Company: ${singleLine(input.company || "Not provided")}`,
+      `Website: ${singleLine(input.companyWebsite || "Not provided")}`,
       `Interests: ${interests}`,
       `Budget: ${singleLine(input.budget)}`,
       "",
