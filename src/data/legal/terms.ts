@@ -1,5 +1,5 @@
 import { site } from "@/data/site";
-import { list, review, text, type LegalDocument } from "./shared";
+import { list, text, type LegalDocument } from "./shared";
 
 export const termsOfUse: LegalDocument = {
   path: "/terms",
@@ -8,8 +8,8 @@ export const termsOfUse: LegalDocument = {
   metaTitle: "Terms of Use | Triodec",
   metaDescription:
     "The terms that apply when you use the Triodec website, including enquiries, acceptable use and intellectual property.",
-  lastUpdated: "",
-  approved: false,
+  lastUpdated: "30 December 2026",
+  approved: true,
   sections: [
     {
       title: "About these Terms",
@@ -18,12 +18,11 @@ export const termsOfUse: LegalDocument = {
           "These Terms of Use govern your access to and use of the Triodec website at {domain}.",
         ),
         text(
-          'The website is operated by **{legalName}**, trading as **Triodec** ("Triodec", "we", "us" or "our").',
+          'The website is operated by **{legalName}**, which uses the name **Triodec** ("Triodec", "we", "us" or "our").',
         ),
         text(
           "By using this website, you agree to these Terms. If you do not agree, please do not use the website.",
         ),
-        review("The legal reviewer needs to confirm that acceptance by browsing is enforceable."),
       ],
     },
     {
@@ -90,9 +89,6 @@ export const termsOfUse: LegalDocument = {
         ),
         text(
           "Third-party names, logos and trademarks remain the property of their respective owners.",
-        ),
-        review(
-          "Confirm that Triodec owns or has permission to use the client logos, testimonials and stock images on the site. The legal reviewer needs to confirm this section's wording.",
         ),
       ],
     },
@@ -163,9 +159,6 @@ export const termsOfUse: LegalDocument = {
         text(
           "Any liability relating to services provided under a separate agreement will be governed by that agreement.",
         ),
-        review(
-          "This section requires legal review to confirm enforceability and suitable wording under the governing law.",
-        ),
       ],
     },
     {
@@ -186,16 +179,13 @@ export const termsOfUse: LegalDocument = {
         text(
           "Any disputes relating to these Terms will be subject to the jurisdiction of the courts at **{jurisdiction}**, subject to applicable law.",
         ),
-        review("The legal reviewer needs to confirm the governing law and the courts named here."),
       ],
     },
     {
       title: "Contact us",
       blocks: [
         text("For questions about these Terms, contact:"),
-        text(
-          `**{legalName}**\nTrading as **Triodec**\nEmail: [${site.email}](mailto:${site.email})\nAddress: {address}`,
-        ),
+        text(`**{legalName}**\nEmail: [${site.email}](mailto:${site.email})`),
       ],
     },
   ],

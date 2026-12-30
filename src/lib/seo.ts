@@ -35,7 +35,9 @@ export function organizationJsonLd() {
     },
     address: {
       "@type": "PostalAddress",
-      ...site.postalAddress,
+      addressLocality: site.postalAddress.addressLocality,
+      addressRegion: site.postalAddress.addressRegion,
+      addressCountry: site.postalAddress.addressCountry,
     },
     sameAs: [site.social.linkedin],
   };
@@ -181,7 +183,9 @@ export function jobPostingJsonLd(input: {
             "@type": "Place",
             address: {
               "@type": "PostalAddress",
-              ...site.postalAddress,
+              addressLocality: site.postalAddress.addressLocality,
+              addressRegion: site.postalAddress.addressRegion,
+              addressCountry: site.postalAddress.addressCountry,
             },
           },
         }),

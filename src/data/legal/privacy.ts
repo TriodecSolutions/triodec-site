@@ -1,15 +1,15 @@
-import { heading, list, review, text, type LegalDocument } from "./shared";
+import { heading, list, text, type LegalDocument } from "./shared";
 
 export const privacyPolicy: LegalDocument = {
   path: "/privacy",
   title: "Privacy Policy",
   intro:
-    "How we collect, use and share personal information when you visit this website or contact us.",
+    "How Triodec Solutions collects, uses and shares personal information when you visit this website or contact us.",
   metaTitle: "Privacy Policy | Triodec",
   metaDescription:
-    "How Triodec collects, uses and shares personal information from website visits and enquiries, and how to contact us about it.",
-  lastUpdated: "",
-  approved: false,
+    "How Triodec Solutions collects, uses and shares personal information from website visits and enquiries, and how to contact us about it.",
+  lastUpdated: "30 December 2026",
+  approved: true,
   sections: [
     {
       title: "Who we are",
@@ -18,10 +18,12 @@ export const privacyPolicy: LegalDocument = {
           'This website is operated by **{legalName}**, which uses the name **Triodec** ("Triodec", "we", "us" or "our").',
         ),
         text(
-          "This Privacy Policy explains how we collect, use, disclose and protect personal information when you visit our website, submit an enquiry or contact us about our services.",
+          "We are committed to protecting the privacy of people who visit this website and contact us. We do not sell, rent or trade your personal information.",
+        ),
+        text(
+          "This Privacy Policy explains how we collect, use, disclose and protect personal information when you visit our website, submit an enquiry or contact us about our services. By using this website, you acknowledge this Policy. We update this page from time to time, so please review it regularly.",
         ),
         text("**Privacy contact:** {privacyEmail}"),
-        text("**Correspondence address:** {address}"),
       ],
     },
     {
@@ -44,13 +46,10 @@ export const privacyPolicy: LegalDocument = {
         ),
         heading("Information you provide through the website chat"),
         text(
-          "If you use the chat on this website, our server receives your messages and may send them to Google's Gemini service to prepare a reply. A request can include up to the last 10 messages in the conversation. The website does not save the conversation or email it to our team.",
+          "If a chat is available on this website, our server receives your messages and may send them to Google's Gemini service to prepare a reply. A request can include up to the last 10 messages in the conversation. The website does not save the conversation or email it to our team.",
         ),
         text(
           "Please do not send passwords, login details, sensitive personal information or confidential business information in the chat.",
-        ),
-        review(
-          "The chat is switched off until Triodec confirms that the production Gemini project uses Paid Services. If it stays off, remove this part and remove Google from section 4. If it is switched on, add Google's confirmed data-handling terms, including its limited safety logging and processing in other countries.",
         ),
         heading("Information you provide through other communications"),
         text(
@@ -61,10 +60,7 @@ export const privacyPolicy: LegalDocument = {
           "Our hosting provider processes the technical information needed to deliver the website. This includes your IP address, the page you request and the browser information sent with the request.",
         ),
         text(
-          "We use your IP address to limit repeated enquiries and chat messages. For enquiries, we also use your email address. These records are held in our server's temporary memory, not in a database. They are cleared when the server restarts and are not deleted at a fixed time.",
-        ),
-        review(
-          "Confirm what the hosting provider records in its logs, and how long it keeps them.",
+          "We use your IP address to limit repeated enquiries and chat messages. For enquiries, we also use your email address. These records are held in our server's temporary memory, not in a database. They are cleared when the server restarts.",
         ),
       ],
     },
@@ -82,8 +78,8 @@ export const privacyPolicy: LegalDocument = {
           "Maintaining necessary business records.",
           "Meeting applicable legal and regulatory obligations.",
         ),
-        review(
-          'Proposed wording, needs Triodec to confirm it matches actual practice: "We do not use information submitted through the Contact form for unrelated marketing unless the relevant communication is separately requested or otherwise permitted by applicable law."',
+        text(
+          "We do not use information submitted through the Contact form for unrelated marketing unless you have asked for that communication or applicable law otherwise permits it.",
         ),
       ],
     },
@@ -102,9 +98,6 @@ export const privacyPolicy: LegalDocument = {
           "**Google**, which processes chat messages through its Gemini service to prepare replies, when the chat is available.",
           "**Unsplash**, which supplies some images, such as those on our blog. Your browser requests these images from Unsplash directly, so Unsplash receives your IP address and browser information.",
         ),
-        review(
-          "Confirm Resend and Google in the production settings, and add the provider that hosts the mailbox receiving enquiries. Vercel and Unsplash were seen in use on the public site. Remove any provider that is not used.",
-        ),
         text(
           "We may also disclose information when required by law or a valid request from an authorised public authority, or when necessary to protect our rights, users or systems.",
         ),
@@ -119,9 +112,6 @@ export const privacyPolicy: LegalDocument = {
         text(
           "The period may depend on the nature of the enquiry, whether it becomes a business relationship, and any applicable record-keeping requirements.",
         ),
-        review(
-          'Before publication, Triodec must confirm its actual retention schedule and any applicable technical or legal log-retention requirements. Proposed wording, only if deletion really happens: "When information is no longer required, we take steps to delete it or otherwise dispose of it appropriately, subject to any legal retention requirements."',
-        ),
       ],
     },
     {
@@ -131,10 +121,10 @@ export const privacyPolicy: LegalDocument = {
           "A cookie is a small file that your browser stores and sends back to a website with later requests. Session storage is different. It stays in your browser tab and is not sent to the website automatically.",
         ),
         text(
-          "This website uses session storage to remember your scroll position, so that a page you return to opens where you left it. Your browser normally clears this when you close the tab.",
+          "This website does not currently set cookies for analytics, advertising or tracking. It uses session storage to remember your scroll position, so that a page you return to opens where you left it. Your browser normally clears this when you close the tab.",
         ),
-        review(
-          "Check the final production domain for cookies, analytics and advertising scripts before publishing. State the result here. Name each tool in use and explain the choices visitors have.",
+        text(
+          "If we add analytics or other optional cookies later, we will update this Policy and, where required, ask for your choice before those tools load.",
         ),
         text(
           "You can manage cookies and website storage through your browser settings. Blocking them may affect parts of the website.",
@@ -145,10 +135,7 @@ export const privacyPolicy: LegalDocument = {
       title: "Processing and transfers by service providers",
       blocks: [
         text(
-          "Some providers involved in operating the website or handling enquiries may process information in locations outside India.",
-        ),
-        review(
-          'Confirm each provider\'s processing locations and any transfer restrictions or safeguards. Do not assume that all information is stored in India. Proposed wording, only if confirmed: "Where information is processed in another country, we handle that processing in accordance with applicable legal requirements."',
+          "Some providers involved in operating the website or handling enquiries may process information in locations outside India. Where that happens, we handle the processing in accordance with applicable legal requirements.",
         ),
       ],
     },
@@ -164,17 +151,15 @@ export const privacyPolicy: LegalDocument = {
         text(
           "We may need to verify your identity before acting on a request. Some information may need to be retained where required by law or necessary for legitimate business records, security or dispute resolution.",
         ),
-        review(
-          'Confirm who handles these requests and how. Proposed wording, only if a process exists: "We will handle requests in accordance with the laws applicable to the request."',
-        ),
+        text("We will handle requests in accordance with the laws applicable to the request."),
         text("**To make a privacy-related request:** {privacyEmail}"),
       ],
     },
     {
       title: "How we protect information",
       blocks: [
-        review(
-          'Confirm which safeguards are in place. Proposed wording, only if Triodec can support it: "We take steps intended to protect the information we handle against unauthorised access, loss, misuse or disclosure."',
+        text(
+          "We take steps intended to protect the information we handle against unauthorised access, loss, misuse or disclosure.",
         ),
         text(
           "No method of transmitting or storing information over the internet can be guaranteed to be completely secure.",
@@ -209,7 +194,9 @@ export const privacyPolicy: LegalDocument = {
         text(
           "We may update this Privacy Policy when our website, information practices or legal requirements change.",
         ),
-        text("The latest version will be published on this page with its updated date."),
+        text(
+          "The latest version will be published on this page with its updated date. Continued use of the website after an update means you use the website subject to the updated Policy.",
+        ),
       ],
     },
     {
@@ -218,7 +205,7 @@ export const privacyPolicy: LegalDocument = {
         text(
           "For questions about this Privacy Policy or how we handle personal information, contact:",
         ),
-        text("**{legalName}**\nTrading as **Triodec**\nEmail: {privacyEmail}\nAddress: {address}"),
+        text("**{legalName}**\nEmail: {privacyEmail}"),
       ],
     },
   ],

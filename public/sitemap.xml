@@ -52,4 +52,7 @@
   <url><loc>https://triodec.com/blog/the-quiet-power-of-internal-tools</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/blog/buying-vs-building-in-the-age-of-ai</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://triodec.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://triodec.com/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://triodec.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://triodec.com/security</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

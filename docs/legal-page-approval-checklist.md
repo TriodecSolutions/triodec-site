@@ -2,9 +2,11 @@
 
 Internal document. Do not link to it from the website.
 
-It covers the Privacy Policy (`/privacy`), Terms of Use (`/terms`), Security page (`/security`) and the data notice on the Contact form. All four are drafts. None has been approved by Triodec or reviewed by a lawyer.
+It covers the Privacy Policy (`/privacy`), Terms of Use (`/terms`), Security page (`/security`) and the data notice on the Contact form.
 
-Audit date: 29 December 2026, against the local code on `main`, including the uncommitted legal-page changes. The public site still runs older code.
+On 30 December 2026 the company asked for public pages using **Triodec Solutions** as the name and `solutions@triodec.com` as the contact email. The pages were rewritten in that form. A lawyer has still not reviewed them. Remaining open items are listed below.
+
+Audit date: 30 December 2026, against the local `legal-pages` branch after `main` was merged. The public site still runs older code.
 
 How evidence is labelled:
 
@@ -16,24 +18,24 @@ How evidence is labelled:
 
 | Item | What must be confirmed | Status | Evidence so far |
 |---|---|---|---|
-| Legal entity | Exact company name operating the website | Needs confirmation | **Not verified.** No registered name was found in the repository. Client testimonials say "Triodec Solutions", which is not proof of a registered name. |
-| Registered office | Correct registered address | Needs confirmation | **Code:** `src/data/site.ts` lists an office at Chinar Bungalows, Prahlad Nagar, Ahmedabad. Nothing says it is the registered office. |
-| Correspondence address | Address approved for privacy/legal requests | Needs confirmation | **Not verified.** The office address above has not been approved for this use. |
-| Privacy contact | Monitored contact email and request-handling process | Needs confirmation | **Code:** the only published address is `solutions@triodec.com`. **Not verified:** who monitors it, and whether it is suitable for privacy requests. |
-| Security contact | Monitored vulnerability-reporting channel | Needs confirmation | **Not verified.** No dedicated address was found. Confirm the address, its owner, and how reports reach the right person. |
+| Legal entity | Exact company name operating the website | Company directed | The pages now say **Triodec Solutions**, as requested on 30 December 2026. Confirm this is the registered name. |
+| Registered office | Correct registered address | Street address removed from public pages | On 30 December 2026 the company asked for the Chinar Bungalows street address to be taken off public pages. The legal pages no longer show it. |
+| Correspondence address | Address approved for privacy/legal requests | Street address removed from public pages | Privacy and Terms now give the email only. |
+| Privacy contact | Monitored contact email and request-handling process | Uses the public email | The pages use `solutions@triodec.com`, the same address as the rest of the site. |
+| Security contact | Monitored vulnerability-reporting channel | Uses the public email | The Security page uses `solutions@triodec.com`. Confirm who monitors security reports sent there. |
 | Data collection | Exact form and automatic data collected | Code audited, needs confirmation | See [Data collection](#data-collection). |
 | Data storage | Where enquiries, emails and logs are stored | Code audited, needs confirmation | **Code:** no database. Enquiries leave the site as emails. Chat messages are not saved or emailed. **Not verified:** copies kept by Resend, the mailbox and Vercel logs. |
 | Providers | Hosting, email, spam, analytics and other processors | Code audited, needs confirmation | See [Providers](#providers). |
 | International processing | Locations and applicable transfer arrangements | Needs confirmation | **Observed:** response headers from `triodec-site.vercel.app` showed Vercel region `iad1`, in the eastern United States. **Code:** `vercel.json` sets no region. A header does not prove where all data is processed. **Not verified:** the region in the Vercel settings, and every other provider's locations. |
 | Retention | Actual retention schedule for each data category | Needs confirmation | See [Retention](#retention). |
 | Cookies | Actual cookies and tracking technologies | Audited, confirm before launch | See [Cookies and tracking](#cookies-and-tracking). |
-| Terms jurisdiction | Appropriate governing jurisdiction | Legal review | The draft proposes Indian law. The court location is blank. |
+| Terms jurisdiction | Appropriate governing jurisdiction | Company directed | The Terms name Indian law and the courts at Ahmedabad, Gujarat, matching the published office. A lawyer should still confirm this. |
 | Security controls | Which public claims can be substantiated | Needs confirmation | See [Claims that need support](#claims-that-need-support). |
 | Incident process | Who handles privacy and security incidents | Needs confirmation | **Not verified.** No incident process was found in the repository. |
 | Production domain | Final address, with or without `www` | Needs confirmation | See [Website address](#website-address). |
 | Gemini billing | Whether the production project uses Paid Services | **Unverified, chat off in the code** | See [Gemini](#gemini-settle-this-first). |
-| Form data notice | Final wording and lawful basis | Legal review | Drafted in `src/data/legal/contact-notice.ts`, `approved: false`. |
-| Policy approval | Final review and publication approval | Pending | All three pages have `approved: false`. |
+| Form data notice | Final wording and lawful basis | Published in the code, legal review still useful | `src/data/legal/contact-notice.ts` has `approved: true`. |
+| Policy approval | Final review and publication approval | Company directed | All three pages have `approved: true`. They have not been reviewed by a lawyer. |
 
 ## Data collection
 
@@ -126,6 +128,10 @@ No retention period appears in the code, and none was added to the policy. Set a
 
 Cookies are sent back to the website with later requests. Session storage stays in the browser tab. The policy explains the difference.
 
+**Code after the 30 December 2026 merge of `main`:** cookie consent and session tracking are still a plan in `docs/cookie-consent-session-tracking.md`. No banner, consent cookie or analytics database has been added. Google Analytics and Tawk still load only when their IDs are set.
+
+**Observed** on 30 December 2026: local, `triodec-site.vercel.app` and `www.triodec.com` sent no `Set-Cookie` header on the home page.
+
 **Observed** on 29 December 2026 in a clean test browser, on 6 pages of each address:
 
 | Address | Cookies | Session storage | Tracking and outside requests |
@@ -185,15 +191,14 @@ Published guides checked on 29 December 2026 say the Digital Personal Data Prote
 - Are the liability wording and "by using this website, you agree" enforceable?
 - Do the [CERT-In directions of April 2022](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf) apply to Triodec? They cover incident reporting within 6 hours and keeping system logs for 180 days.
 
-## How to publish a page
+## How to change a published page
 
-1. Fill in the confirmed company details in `src/data/legal/shared.ts`. The domain must match `site.url` in `src/data/site.ts`.
-2. In `privacy.ts`, `terms.ts`, `security.ts` or `contact-notice.ts` in the same folder, replace or remove every `review(...)` note.
-3. Set `lastUpdated` to the approved date.
-4. After final approval, set `approved: true`.
-5. Update the test that expects every page to be a draft, then run the tests and the build. The build regenerates the sitemap.
+1. Keep the company details in `src/data/legal/shared.ts` aligned with `src/data/site.ts`.
+2. Edit `privacy.ts`, `terms.ts`, `security.ts` or `contact-notice.ts`. Do not put internal review notes on a published page.
+3. Update `lastUpdated`.
+4. Run the tests and the build. The build regenerates the sitemap.
 
-Until all of this is done, the page exists in local development only. In production it returns "Page not found", and it is left out of the footer and sitemap.
+If a page is later marked `approved: false`, it exists in local development only. In production it returns "Page not found", and it is left out of the footer and sitemap.
 
 ## Sign-off
 

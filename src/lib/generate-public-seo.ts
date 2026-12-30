@@ -44,7 +44,7 @@ export function buildLlmsTxt(): string {
     `- Website: ${site.url}`,
     `- Email: ${site.email}`,
     `- Phone: ${site.phone}`,
-    `- Office: ${site.address}`,
+    `- Location: ${site.postalAddress.addressLocality}, ${site.postalAddress.addressRegion}`,
     `- Hours: ${site.hours}`,
     `- Enquiry reply: ${site.responseTime}`,
     `- LinkedIn: ${site.social.linkedin}`,
@@ -120,6 +120,14 @@ export function buildLlmsTxt(): string {
     "",
     "## Optional",
     "",
+    ...viewableLegalPaths(false).map((path) => {
+      const labels = {
+        "/privacy": ["Privacy Policy", "How we handle personal information"],
+        "/terms": ["Terms of Use", "Terms for using this website"],
+        "/security": ["Security", "How to report a security concern"],
+      } as const;
+      return link(labels[path][0], path, labels[path][1]);
+    }),
     link("Sitemap", "/sitemap.xml", "Full list of public URLs"),
     link("llms.txt", "/llms.txt", "This file"),
     "",
@@ -130,7 +138,7 @@ export function buildLlmsTxt(): string {
 
 type SitemapEntry = { path: string; changefreq: string; priority: string };
 
-/** XML sitemap from the same live route list. No careers, retired URLs or unapproved legal pages. */
+/** XML sitemap from the same live route list. No careers, retired URLs or unpublished legal pages. */
 export function buildSitemapXml(documents = legalDocuments, details = legalDetails): string {
   const entries: SitemapEntry[] = [
     { path: "/", changefreq: "weekly", priority: "1.0" },

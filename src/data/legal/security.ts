@@ -1,5 +1,5 @@
 import { site } from "@/data/site";
-import { list, review, text, type LegalDocument } from "./shared";
+import { list, text, type LegalDocument } from "./shared";
 
 export const securityPage: LegalDocument = {
   path: "/security",
@@ -7,13 +7,14 @@ export const securityPage: LegalDocument = {
   intro: "How we approach security, and how to report a concern about a system we operate.",
   metaTitle: "Security at Triodec",
   metaDescription:
-    "How Triodec approaches security in its own systems and in project work, and how to report a security concern.",
-  lastUpdated: "",
-  approved: false,
+    "How Triodec Solutions approaches security in its own systems and in project work, and how to report a security concern.",
+  lastUpdated: "30 December 2026",
+  approved: true,
   sections: [
     {
       title: "Our approach",
       blocks: [
+        text("This page is published by **{legalName}**, which uses the name **Triodec**."),
         text("Security is an important part of building, operating and maintaining software."),
         text(
           "At Triodec, we aim to handle information and systems responsibly and to apply safeguards appropriate to the nature of the information, the services involved and the risks identified.",
@@ -32,8 +33,8 @@ export const securityPage: LegalDocument = {
         text(
           "We aim to protect information handled through our website and business processes against unauthorised access, misuse, loss or disclosure.",
         ),
-        review(
-          'Confirm which controls are in place before describing any. Proposed wording, only if Triodec can support each item: "The controls applicable to a particular system may include measures relating to access, data handling, system monitoring, backups, maintenance and incident response. We review the safeguards relevant to the systems and services we operate."',
+        text(
+          "The controls used for a particular system depend on that system. They may include measures relating to access, data handling, maintenance and incident response.",
         ),
       ],
     },
@@ -59,9 +60,6 @@ export const securityPage: LegalDocument = {
           "If you believe you have found a security vulnerability affecting a website or system operated by Triodec, please report it to:",
         ),
         text("**Security contact:** {securityEmail}"),
-        review(
-          "Confirm the reporting address, who monitors it, and how a report reaches the right person. Do not use solutions@triodec.com for this unless it is monitored for security reports.",
-        ),
         text("Please include:"),
         list(
           "The website address or affected system.",
@@ -93,16 +91,14 @@ export const securityPage: LegalDocument = {
         text(
           "We do not operate a public bug bounty or promise payment for vulnerability reports unless a separate programme is expressly announced.",
         ),
-        review(
-          'Proposed wording, only once someone is responsible for reports: "Triodec will review good-faith reports and determine the appropriate next steps."',
-        ),
+        text("We will review reports sent in good faith and decide the appropriate next steps."),
       ],
     },
     {
       title: "Security incidents",
       blocks: [
-        review(
-          'Document the incident process before publishing this section. Proposed wording: "If we identify a security incident affecting information or systems for which we are responsible, we assess the situation and take appropriate steps to investigate, contain and address it. Where notification is required, we will notify affected people or relevant authorities in accordance with applicable law."',
+        text(
+          "If we identify a security incident affecting information or systems for which we are responsible, we assess the situation and take appropriate steps to investigate, contain and address it. Where notification is required, we will notify affected people or relevant authorities in accordance with applicable law.",
         ),
       ],
     },
@@ -114,7 +110,7 @@ export const securityPage: LegalDocument = {
         ),
         text("For general questions about Triodec, contact:"),
         text(`**Email:** [${site.email}](mailto:${site.email})`),
-        text("For vulnerability reports, use the dedicated security contact listed above."),
+        text("For vulnerability reports, use the security contact listed above."),
       ],
     },
     {

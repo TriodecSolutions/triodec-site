@@ -57,5 +57,5 @@ Copy `.env.example` to `.env`. **Never commit `.env`.**
 ## Notes
 
 - The contact form needs Resend configured in the host environment for production. The chat needs Gemini, `GEMINI_CHAT_APPROVED=true` and a published Privacy Policy.
-- Legal pages (`/privacy`, `/terms`, `/security`) are visible in local development only until they are approved.
+- Legal pages (`/privacy`, `/terms`, `/security`) use the company details in `src/data/legal/shared.ts`. Unapproved drafts stay in local development only.
 - Do not invent prices, timelines, client names, or contact details in content or chat replies beyond what the site already states.

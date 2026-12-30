@@ -17,12 +17,12 @@ export type LegalDetails = Record<LegalDetail, string>;
  * Open items are tracked in docs/legal-page-approval-checklist.md.
  */
 export const legalDetails: LegalDetails = {
-  legalName: "",
-  privacyEmail: "",
-  securityEmail: "",
+  legalName: "Triodec Solutions",
+  privacyEmail: site.email,
+  securityEmail: site.email,
   address: "",
-  domain: "",
-  jurisdiction: "",
+  domain: new URL(site.url).host,
+  jurisdiction: "Ahmedabad, Gujarat",
 };
 
 /**

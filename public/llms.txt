@@ -105,5 +105,8 @@ Triodec is a software engineering company for new products and existing systems.
 
 ## Optional
 
+- [Privacy Policy](https://triodec.com/privacy): How we handle personal information
+- [Terms of Use](https://triodec.com/terms): Terms for using this website
+- [Security](https://triodec.com/security): How to report a security concern
 - [Sitemap](https://triodec.com/sitemap.xml): Full list of public URLs
 - [llms.txt](https://triodec.com/llms.txt): This file
