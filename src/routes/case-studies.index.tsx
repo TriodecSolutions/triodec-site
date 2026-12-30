@@ -10,15 +10,17 @@ import { absoluteUrl, canonicalLink } from "@/lib/seo";
 export const Route = createFileRoute("/case-studies/")({
   head: () => ({
     meta: [
-      { title: "Case studies. Work we can talk about | Triodec" },
+      { title: "Case studies. A closer look at the work we've done | Triodec" },
       {
         name: "description",
-        content: "Products Triodec has shipped. Each page covers what the product does and how we improved it.",
+        content:
+          "Every project starts with a different need. Here are some examples of the applications, platforms, websites and technical contributions we've worked on.",
       },
-      { property: "og:title", content: "Case studies. Work we can talk about | Triodec" },
+      { property: "og:title", content: "Case studies. A closer look at the work we've done | Triodec" },
       {
         property: "og:description",
-        content: "Products Triodec has shipped. Each page covers what the product does and how we improved it.",
+        content:
+          "Every project starts with a different need. Here are some examples of the applications, platforms, websites and technical contributions we've worked on.",
       },
       { property: "og:url", content: absoluteUrl("/case-studies") },
     ],
@@ -27,8 +29,25 @@ export const Route = createFileRoute("/case-studies/")({
   component: CaseStudiesHub,
 });
 
+const productSlugs = ["bms-portal", "occasion", "ar-workflow", "f2f", "gms"];
+const platformSlugs = [
+  "aais",
+  "dacche",
+  "cosmo-chemistry",
+  "indotech",
+  "gmail-addon",
+  "magento",
+];
+const openSourceSlugs = ["solidus"];
+
 function isOngoing(study: CaseStudy) {
   return study.tags?.includes("Ongoing") ?? false;
+}
+
+function studiesBySlug(slugs: string[]) {
+  return slugs
+    .map((slug) => caseStudies.find((study) => study.slug === slug))
+    .filter((study): study is CaseStudy => Boolean(study));
 }
 
 function StudyCard({ study }: { study: CaseStudy }) {
@@ -77,49 +96,85 @@ function StudyCard({ study }: { study: CaseStudy }) {
           ))}
         </ul>
         <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary">
-          Read the project <ArrowUpRight className="size-4" />
+          View project <ArrowUpRight className="size-4" />
         </span>
       </div>
     </Link>
   );
 }
 
+function StudyGroup({
+  title,
+  studies,
+  className,
+}: {
+  title: string;
+  studies: CaseStudy[];
+  className?: string;
+}) {
+  return (
+    <div className={className ?? "mt-20"}>
+      <div className="mb-10 max-w-3xl">
+        <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{title}</h2>
+      </div>
+      <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {studies.map((study) => (
+          <StaggerItem key={study.slug}>
+            <StudyCard study={study} />
+          </StaggerItem>
+        ))}
+      </Stagger>
+    </div>
+  );
+}
+
 function CaseStudiesHub() {
-  const shippedStudies = caseStudies.filter((study) => !isOngoing(study));
+  const productStudies = studiesBySlug(productSlugs);
+  const platformStudies = studiesBySlug(platformSlugs);
+  const openSourceStudies = studiesBySlug(openSourceSlugs);
   const ongoingStudies = caseStudies.filter((study) => isOngoing(study));
 
   return (
     <>
       <PageHeader
-        eyebrow="Recent work"
+        eyebrow="Selected projects"
         title={
           <>
-            Work we can <span className="text-gradient-brand">talk about.</span>
+            A closer look at the work <span className="text-gradient-brand">we've done.</span>
           </>
         }
-        lead="Products already in use. Each page covers what the product does and how we improved it."
+        lead="Every project starts with a different need. Some involve building a product from the ground up, while others focus on improving an existing platform, connecting systems or solving a specific business problem. Here are some examples of the work we've been part of."
       />
       <section className="pb-24">
         <Container>
-          <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {shippedStudies.map((study) => (
-              <StaggerItem key={study.slug}>
-                <StudyCard study={study} />
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <p className="mb-4 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            Explore the applications, platforms, websites and technical contributions we've worked on.
+          </p>
+          <StudyGroup
+            className="mt-10"
+            title="Business applications and products"
+            studies={productStudies}
+          />
+          <StudyGroup
+            title="Websites, integrations and platform work"
+            studies={platformStudies}
+          />
+          <StudyGroup
+            title="Open-source contributions"
+            studies={openSourceStudies}
+          />
           {ongoingStudies.length ? (
             <div className="mt-24">
               <div className="mb-10 max-w-3xl">
                 <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary backdrop-blur-sm">
                   <span className="size-1.5 rounded-full bg-primary" />
-                  Ongoing
+                  Work in progress
                 </div>
                 <h2 className="font-display text-4xl font-semibold leading-[1.02] tracking-tight md:text-6xl">
-                  Current <span className="text-gradient-brand">work.</span>
+                  What we're working on <span className="text-gradient-brand">now.</span>
                 </h2>
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-                  These are still running. Each page describes the work as it stands, not a finished result.
+                  Some projects are still evolving. These pages explain what we're developing, the approach we're taking and where the work stands today.
                 </p>
               </div>
               <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -133,7 +188,12 @@ function CaseStudiesHub() {
           ) : null}
         </Container>
       </section>
-      <CTABanner />
+      <CTABanner
+        eyebrow="Have a project in mind?"
+        title="Have a project you'd like to discuss?"
+        lead="Tell us what you're trying to build, improve or connect. We'll take a look and help you work out the next step."
+        ctaLabel="Talk to our team"
+      />
     </>
   );
 }

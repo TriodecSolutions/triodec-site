@@ -73,20 +73,20 @@ Triodec is a software engineering company for new products and existing systems.
 
 14 public case studies. Titles match the live pages; do not invent client logos or savings the pages do not state.
 
-- [Business Matrix Solutions](https://triodec.com/case-studies/bms-portal): Job management for contractors and trades. Tasks, the crew, the calendar, stock, estimates, and invoices sit in one portal.
-- [Occasion](https://triodec.com/case-studies/occasion): Booking for classes, workshops, and events. A one-off, a series, a drop-in, and the front desk all land on the same calendar.
-- [AR Workflow](https://triodec.com/case-studies/ar-workflow): AI follow-up on unpaid invoices for contractors on QuickBooks. Email, text, and voicemail go out on a schedule, and the customer can pay from the message.
-- [Face to Face](https://triodec.com/case-studies/f2f): Conference booking for sessions, speakers, and add-ons. Each organization has its own admin panel, and attendees pay at checkout.
-- [GMS](https://triodec.com/case-studies/gms): Electronics stores for more than one region. A visitor lands on the store for their country, with that language, tax, shipping, and trade-in.
-- [AAIS](https://triodec.com/case-studies/aais): Awareness software for a suspicious email. A Gmail add-in, an Outlook add-in, and the APIs that take the report.
+- [Business Matrix Solutions](https://triodec.com/case-studies/bms-portal): My Business Portal for contractors, trades and service businesses. Jobs, teams, schedules, inventory, estimates and invoices stay in one place.
+- [Occasion](https://triodec.com/case-studies/occasion): Booking software for studios and event organisers. Classes, workshops, camps and private events stay on one calendar, with waitlists, payments and check-in.
+- [AR Workflow](https://triodec.com/case-studies/ar-workflow): Accounts receivable follow-up for contractors on QuickBooks Online. Reminders can go by email, text or voicemail, and the customer can pay from the message.
+- [Face to Face](https://triodec.com/case-studies/f2f): Conference registration for sessions, speakers and add-ons. Each organisation has its own admin panel, and attendees pay at checkout.
+- [GMS](https://triodec.com/case-studies/gms): Electronics stores for more than one region. Each store can use its own language, prices, tax, shipping and trade-in rules, with the catalogue and orders tied to the ERP.
+- [AAIS](https://triodec.com/case-studies/aais): A suspicious email is easy to delete and harder to report. AAIS is cyber security awareness software that lets people report it from Gmail or Outlook.
 - [Dacche](https://triodec.com/case-studies/dacche): An access request that starts in Azure AD. A person approves or rejects by email, and an approval updates the user in SAP.
-- [Cosmo Chemistry](https://triodec.com/case-studies/cosmo-chemistry): The public site for a chemicals company. The pages and the words, so a buyer can see the work and ask.
-- [Indotech](https://triodec.com/case-studies/indotech): A site for a third-party inspection agency. The layout, the service pages, the words, and the search setup.
-- [Solidus](https://triodec.com/case-studies/solidus): Merged work on Solidus and its extensions. A brand on a product, permalink history for taxons, subscriptions, and extensions brought onto Solidus 4.
-- [Gmail add-on](https://triodec.com/case-studies/gmail-addon): A Gmail add-on and a Chrome extension for in-house use. From a message, they save the contact and a note.
-- [Magento](https://triodec.com/case-studies/magento): A Magento application that creates a stand-in email and phone, and keeps them in sync with the original account.
-- [Role agents](https://triodec.com/case-studies/role-agents): One agent for the CTO, frontend, backend, QA, marketing, and data. The CTO assigns the task. Code opens as a pull request. QA can send it back. The CTO approves, a person merges, and the change can deploy.
-- [LinkedIn prospects](https://triodec.com/case-studies/linkedin-prospects): A search for likely clients on LinkedIn. The match, the posts, and the headline set a confidence, and the same pass proposes the work.
+- [Cosmo Chemistry](https://triodec.com/case-studies/cosmo-chemistry): The public website for an industrial chemicals supplier and manufacturer, covering the company, the products and a way to enquire.
+- [Indotech](https://triodec.com/case-studies/indotech): A site for a third-party inspection agency. The work covered the layout, the service pages, the content and the search setup.
+- [Solidus](https://triodec.com/case-studies/solidus): Open-source contributions to Solidus and its extensions, including product brands, category URL history, subscriptions and Solidus 4 compatibility.
+- [Gmail add-on](https://triodec.com/case-studies/gmail-addon): Contact details are easily left behind in an email. This internal Gmail add-on and Chrome extension save the contact and a note from the message itself.
+- [Magento](https://triodec.com/case-studies/magento): Sharing an email or phone number gives away the real contact details. This Magento application creates alternatives that stay connected to the original account.
+- [Role agents](https://triodec.com/case-studies/role-agents): An ongoing workflow in which AI agents take on different roles. A person still reviews, approves and merges the work.
+- [LinkedIn prospects](https://triodec.com/case-studies/linkedin-prospects): An ongoing prospect research tool that reads LinkedIn profiles, recent posts and the match with our services, then prepares a suggested solution.
 
 ## Blog
 
