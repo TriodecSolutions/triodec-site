@@ -85,7 +85,7 @@ export function buildLlmsTxt(): string {
   );
 
   for (const s of aiServices) {
-    lines.push(link(s.title, `/ai/${s.slug}`, s.short));
+    lines.push(link(s.title, `/ai/${s.slug}`, s.summary));
   }
 
   lines.push("", "## Solutions", "");
