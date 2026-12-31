@@ -116,7 +116,7 @@ export function Navbar() {
 
         <div className="hidden md:block">
           <Link to="/contact" className="cta-pill text-sm" style={{ padding: "0.6rem 1.15rem" }}>
-            Schedule consultation <ArrowRight className="size-3.5" />
+            Start a conversation <ArrowRight className="size-3.5" />
           </Link>
         </div>
 
@@ -138,7 +138,7 @@ export function Navbar() {
       >
         <div className="border-t border-border/70 bg-background/95 backdrop-blur-xl shadow-elevate">
           <Container className="py-8">
-            {hover === "ai" && <MegaPanel title="AI services" subtitle="Chatbots, agents, integrations, and automation." items={aiMega} />}
+            {hover === "ai" && <MegaPanel title="AI services" subtitle="Chatbots, agents, integrations, automation, consulting and custom AI applications." items={aiMega} />}
             {hover === "solutions" && <MegaPanel title="Solutions" subtitle="The IT backbone behind every AI deployment." items={solutionsMega} />}
             {hover === "industries" && <MegaPanel title="Industries" subtitle="Six sectors. Software for work that already runs." items={industriesMega} />}
           </Container>
@@ -163,7 +163,7 @@ export function Navbar() {
                 </Link>
               ))}
               <Button asChild className="mt-2 rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
-                <Link to="/contact">Schedule Consultation</Link>
+                <Link to="/contact">Start a conversation</Link>
               </Button>
             </Container>
           </div>

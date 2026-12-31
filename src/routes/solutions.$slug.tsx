@@ -67,7 +67,7 @@ function SolutionDetail() {
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg" className="rounded-full bg-primary text-primary-foreground shadow-glow hover:bg-primary/90">
             <Link to="/contact">
-              Book a 30-minute call <ArrowRight className="ml-1 size-4" />
+              Discuss your project <ArrowRight className="ml-1 size-4" />
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="rounded-full">

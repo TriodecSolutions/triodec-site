@@ -78,7 +78,7 @@ export function buildLlmsTxt(): string {
     link("Case studies", "/case-studies", `${caseStudies.length} projects with outcomes`),
     link("About", "/about", "Company story and principles"),
     link("Blog", "/blog", "Notes on AI, cloud, security, and legacy systems"),
-    link("Contact", "/contact", "Book a 30-minute call"),
+    link("Contact", "/contact", "Send an enquiry"),
     "",
     "## AI services",
     "",

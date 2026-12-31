@@ -1,11 +1,11 @@
 export const faqs = [
   {
     q: "How does a first project start?",
-    a: "It usually starts with a 30-minute call about how the work is done today, what's getting in the way, what you've already tried and what a good result would look like. Afterwards, we send a short note with a few options, their trade-offs and the step we'd take first. From there, many projects begin with a small pilot or are planned in phases.",
+    a: "It starts with a short note about an idea, a problem, or something you want to explore. You don't need a finished plan. We reply by email. If a conversation would help, we suggest a time for a short call. Afterwards, we can follow up with a few options, their trade-offs and a sensible first step. From there, many projects begin with a small first version or are planned in phases.",
   },
   {
     q: "How soon can you start?",
-    a: "A member of our team will reply within one business day. We agree a start date and timeline once the approach is clear, because timing depends on the scope, the condition of your data, the systems involved and any access or reviews needed on your side.",
+    a: "We reply by email after you get in touch. A start date and timeline are agreed once the approach is clear, because timing depends on the scope, the information involved, any systems that need connecting and any access or reviews needed on your side.",
   },
   {
     q: "Who does the work?",
@@ -17,11 +17,11 @@ export const faqs = [
   },
   {
     q: "Are you tied to one cloud or one model?",
-    a: "No. We work with AWS, Azure and Google Cloud, and with models from providers such as OpenAI and Anthropic. The choice depends on your requirements and existing systems. We design so that a model can be changed later if pricing or needs shift, although a switch still involves some testing and adjustment.",
+    a: "No. We work with AWS, Azure and Google Cloud, and with models from providers such as OpenAI and Anthropic. The choice depends on the requirements of the project, including any systems that already exist. We design so that a model can be changed later if pricing or needs shift, although a switch still involves some testing and adjustment.",
   },
   {
     q: "How do you protect our data?",
-    a: "Early in the project we agree what data the system needs, where it will be processed, who can access it and how long it's kept. We limit access to what's required and review the data terms of any AI provider with you. The specific controls depend on your systems and policies.",
+    a: "Early in the project we agree what data the system needs, where it will be processed, who can access it and how long it's kept. We limit access to what's required and review the data terms of any AI provider with you. The specific controls depend on the project and any policies that already apply.",
   },
   {
     q: "Can you help with compliance requirements?",
@@ -33,26 +33,26 @@ export const faqs = [
   },
   {
     q: "Do you work with our team and our other vendors?",
-    a: "Yes. We often work alongside in-house developers and other vendors. We document what we build so your team can maintain it, and ownership of the deliverables is set out in the signed agreement.",
+    a: "Yes. We can work alongside in-house developers and other vendors when those people are already involved. We document what we build so it can be maintained, and ownership of the deliverables is set out in the signed agreement.",
   },
   {
     q: "What happens after it goes live?",
-    a: "Your team can run it, we can support it, or we can share the responsibility. If you'd like ongoing support, we agree what it covers. That might include monitoring, model and software updates, regular quality checks and further improvements.",
+    a: "You can run it, we can support it, or we can share the responsibility. If you'd like ongoing support, we agree what it covers. That might include monitoring, model and software updates, regular quality checks and further improvements.",
   },
   {
     q: "What if we don't know what we need yet?",
-    a: "That's a perfectly good place to start. Describe the problem and we'll help you work out whether AI is suitable and, if so, which service fits. You don't have to choose one before contacting us, and you can keep our initial notes whether or not you go ahead.",
+    a: "That's fine. You don't need a technical specification or a complete plan to start a conversation. Tell us what you're thinking about, what you'd like to achieve or what problem you're trying to understand. We can help explore whether AI is a good fit, what other approaches might work and what a sensible first step could look like.",
   },
 ];
 
 export const contactFaqs = [
   {
     q: "How does a first project start?",
-    a: "Usually with a 30-minute call. We go through what you have now, what's in the way, what's already been tried, and what done looks like. You don't need a finished specification for that conversation. Within a few days you get a short note: two or three options, the tradeoffs, and what we'd do first. Most people then do a small pilot, or a build in phases.",
+    a: "It starts with an enquiry. Tell us about an idea, a problem or a project you're considering. You don't need a finished specification. We reply by email. If a conversation would help, we suggest a time for a short call. Afterwards, we can follow up with a few options, their trade-offs and what we'd do first.",
   },
   {
     q: "How soon can you start?",
-    a: "We can't commit to a start date or a rollout length before the approach is discussed. After you send the enquiry, a team member will reply within one business day. Once the approach is clear, we can share a timeline we can stand behind.",
+    a: "We can't commit to a start date or a rollout length before the approach is discussed. After you send the enquiry, a team member replies by email. Once the approach is clear, we can share a timeline we can stand behind.",
   },
   {
     q: "Who does the work?",
@@ -64,7 +64,7 @@ export const contactFaqs = [
   },
   {
     q: "Are you tied to one cloud or one model?",
-    a: "No. Cloud work we can name is AWS, Azure, and Google Cloud. Models we can name are OpenAI and Anthropic. The setup can be swapped if a vendor's price or roadmap stops fitting. We pick from your constraints, not from a partner deal.",
+    a: "No. Cloud work we can name is AWS, Azure, and Google Cloud. Models we can name are OpenAI and Anthropic. The setup can be swapped if a vendor's price or roadmap stops fitting. We pick from the constraints of the project, not from a partner deal.",
   },
   {
     q: "Can you handle compliance?",
@@ -80,10 +80,10 @@ export const contactFaqs = [
   },
   {
     q: "What happens after it goes live?",
-    a: "You can take it in-house, keep us on to run it, or something in between. If we built it, the run plan covers monitoring, on-call, model and dependency updates, checks that the answers haven't slipped, and a list of improvements each quarter.",
+    a: "You can take it in-house, keep us on to run it, or something in between. If we built it, the run plan covers monitoring, model and dependency updates, checks that the answers haven't slipped, and a list of later improvements.",
   },
   {
     q: "What if we don't know what we need yet?",
-    a: "That's a common start. You don't need customers, a technical team, or a complete plan. We begin with the problem, then a short note: a target setup and what we'd do first. If you continue, we build. If you don't, you keep the notes.",
+    a: "That's fine. You don't need customers, a technical team, a technical specification or a complete plan. Tell us what you're thinking about, what you'd like to achieve or what problem you're trying to understand. We can help explore whether AI is a good fit, what other approaches might work and what a sensible first step could look like.",
   },
 ];

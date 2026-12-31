@@ -26,10 +26,10 @@ export const Route = createFileRoute("/ai/$slug")({
     const path = service ? `/ai/${service.slug}` : "/ai";
     return {
       meta: [
-        { title: `${service?.title ?? "AI"} services | Triodec` },
+        { title: service?.seoTitle ?? "AI Development & Consulting Services | Triodec" },
         { name: "description", content: service?.summary ?? "" },
         { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
-        { property: "og:title", content: `${service?.title ?? ""} | Triodec` },
+        { property: "og:title", content: service?.seoTitle ?? "AI Development & Consulting Services | Triodec" },
         { property: "og:description", content: service?.summary ?? "" },
         { property: "og:url", content: absoluteUrl(path) },
         {
@@ -90,7 +90,7 @@ function AIDetail() {
         </Container>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg" className="rounded-full bg-primary text-primary-foreground shadow-glow hover:bg-primary/90">
-            <Link to="/contact">Book a 30-minute call <ArrowRight className="ml-1 size-4" /></Link>
+            <Link to="/contact">Discuss your idea <ArrowRight className="ml-1 size-4" /></Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="rounded-full">
             <Link to="/ai">All AI services</Link>
@@ -282,8 +282,8 @@ function AIDetail() {
         eyebrow={service.cta.eyebrow}
         title={service.cta.title}
         lead={service.cta.lead}
-        ctaLabel="Book a 30-minute call"
-        helper="We reply within one business day."
+        ctaLabel="Start a conversation"
+        helper="Send an enquiry. We'll reply by email. If a conversation would help, we'll suggest a time for a short call."
       />
     </div>
   );

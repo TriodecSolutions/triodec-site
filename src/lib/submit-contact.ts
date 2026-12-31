@@ -9,7 +9,13 @@ import {
 } from "@/lib/request-guard";
 
 const interestIds = [
+  "ai-chatbots",
   "ai-agents",
+  "ai-integrations",
+  "intelligent-automation",
+  "ai-consulting",
+  "generative-ai",
+  "ai-not-sure",
   "automation",
   "cloud",
   "security",
@@ -32,7 +38,13 @@ const budgetOptions = [
 ] as const;
 
 const interestLabels: Record<(typeof interestIds)[number], string> = {
+  "ai-chatbots": "AI Chatbots",
   "ai-agents": "AI Agents",
+  "ai-integrations": "AI Integrations",
+  "intelligent-automation": "Intelligent Automation",
+  "ai-consulting": "AI Consulting",
+  "generative-ai": "Generative AI Development",
+  "ai-not-sure": "AI / Not sure yet",
   automation: "Automation",
   cloud: "Cloud",
   security: "Cyber Security",

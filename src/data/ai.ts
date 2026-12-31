@@ -20,6 +20,8 @@ type AIItem = { title: string; description: string };
 export type AIService = {
   slug: string;
   title: string;
+  /** Document title for the service page. */
+  seoTitle: string;
   /** Plain leading words of the H1 (no gradient). May be empty. */
   titlePrefix: string;
   /** Trailing word(s) of the H1 rendered with the brand gradient. */
@@ -69,29 +71,30 @@ export const aiServices: AIService[] = [
   {
     slug: "ai-chatbots",
     title: "AI Chatbots",
+    seoTitle: "AI Chatbot Development | Triodec",
     titlePrefix: "Give customers and employees better answers with",
     titleAccent: "AI chatbots.",
     short:
-      "Chatbots that answer from your company information and pass harder questions to a person.",
+      "Chatbots that answer questions and pass a conversation to a person when needed.",
     summary:
-      "Give customers and employees a better way to find answers using your business documents, product information and support knowledge.",
-    long: "We build chatbots that answer questions using your business documents, product information and support history. Whether they sit on your website, inside an application or in a team workspace, they can handle common questions and bring in a person when a conversation needs attention.",
+      "Chatbots that answer questions using the information you provide, help people find what they need and pass a conversation to a person when necessary.",
+    long: "A chatbot can answer questions using the information you provide, help people find what they need, and pass a conversation to a person when necessary. That can be for a first website, a new product, or a support team that already handles the same questions.",
     icon: Bot,
     overviewHeading: {
       eyebrow: "Overview",
       prefix: "Answers grounded in",
-      accent: "your business information.",
+      accent: "the information you provide.",
     },
-    tldr: "A chatbot is most useful when it works with information your business already trusts. That might include product documentation, support articles, previous tickets, internal guides or company policies.",
+    tldr: "A chatbot is most useful when it works with information you can provide and trust. That might include product documentation, help articles, internal guides, or material gathered for a new product.",
     overview: [
-      "We connect the chatbot to the relevant information, test how it responds to realistic questions and define what it should do when it can't find a reliable answer. That could mean asking a follow-up question, saying it doesn't know or passing the conversation to your team.",
-      "The quality of the answers depends on the quality of that information. If a returns policy is out of date or two guides contradict each other, the chatbot is likely to repeat the problem. Part of the work is spotting those gaps before customers do.",
+      "We connect the chatbot to the relevant information, test how it responds to realistic questions and define what it should do when it can't find a reliable answer. That could mean asking a follow-up question, saying it doesn't know or passing the conversation to a person.",
+      "The quality of the answers depends on the quality of that information. If a returns policy is out of date or two guides contradict each other, the chatbot is likely to repeat the problem. Part of the work is spotting those gaps before people do.",
       "Some situations don't need a chatbot at all. If people ask the same handful of questions, a clearer help page or a better search box may be enough. A chatbot earns its place when there's a lot of information and people ask about it in their own words.",
     ],
     team: {
-      title: "Work directly with the team building your chatbot",
+      title: "Work with the people preparing your answers",
       description:
-        "The people who know your customers best should be able to talk to the people building the chatbot. We confirm the project team at kickoff, and the person you first speak with stays involved.",
+        "A chatbot is only as reliable as the documents and handover rules behind it. We work through those with the people who know the questions customers and staff actually ask.",
     },
     outcomes: [
       { value: "Facts", label: "From approved sources" },
@@ -123,7 +126,7 @@ export const aiServices: AIService[] = [
       {
         title: "Hand over to a person, with context",
         description:
-          "When a question needs attention, a member of your team receives the conversation so far and a short summary, so the customer doesn't have to start again.",
+          "When a question needs attention, a person receives the conversation so far and a short summary, so the customer doesn't have to start again.",
       },
       {
         title: "Stay within agreed topics",
@@ -144,7 +147,7 @@ export const aiServices: AIService[] = [
     process: steps([
       [
         "Understand the questions",
-        "We find out what customers or employees ask most often and where the answers live today.",
+        "We find out what people are likely to ask, and where the answers will come from.",
       ],
       [
         "Prepare the information",
@@ -152,7 +155,7 @@ export const aiServices: AIService[] = [
       ],
       [
         "Build and test",
-        "We develop the chatbot and check its answers against realistic examples from your team.",
+        "We develop the chatbot and check its answers against realistic examples.",
       ],
       [
         "Introduce it gradually",
@@ -167,14 +170,14 @@ export const aiServices: AIService[] = [
       eyebrow: "In practice",
       prefix: "Where chatbots",
       accent: "can help.",
-      lead: "Chatbots tend to work best where people ask similar questions often and the answers are already written down.",
+      lead: "Chatbots tend to work best where people ask similar questions often and the answers can be written down.",
     },
     useCases: [
       "Customer support teams answering the same questions about products, orders or services",
       "Employees looking for IT help or HR policies without raising a ticket",
       "Website visitors comparing products or services before they get in touch",
       "Dealers and partners who need product or process information in their own time zone",
-      "Users who want guidance inside an application they already use",
+      "Users who want guidance inside a website or application, including a product still being built",
       "New starters looking for how things are done in their first weeks",
     ],
     deliverablesHeading: {
@@ -209,28 +212,28 @@ export const aiServices: AIService[] = [
       eyebrow: "Technical approach",
       prefix: "How a chatbot finds",
       accent: "the right answer.",
-      lead: "For readers who want to know what happens behind the chat window. The exact setup depends on your content, your systems and where your data is allowed to go.",
+      lead: "For readers who want to know what happens behind the chat window. The exact setup depends on the information available, the systems involved and where the data is allowed to go.",
     },
     technical: [
       {
         title: "Retrieval-augmented generation (RAG)",
         description:
-          "Before answering, the system searches your content and gives the most relevant passages to the language model. This keeps answers tied to your material and means updated documents can be used without retraining a model.",
+          "RAG, or retrieval-augmented generation, means the chatbot looks up relevant passages in the information it has been given before it answers, then uses those passages to write the reply. Answers stay tied to that material, and updated documents can be used without retraining a model.",
       },
       {
         title: "Search and indexing",
         description:
-          "Content is split into sections and indexed so it can be searched by meaning as well as by keyword. We can use a vector store such as pgvector, Pinecone or Azure AI Search. A small, stable set of documents can sometimes go straight into the model's context.",
+          "Indexing means organising the documents so the chatbot can search by topic and meaning, not just exact keywords. Depending on the project, this may use a search service or a database designed for this kind of search. A vector store, such as pgvector, Pinecone or Azure AI Search, is one way to store that searchable index. A small, stable set of documents can sometimes go straight into the model's context.",
       },
       {
         title: "Access and guardrails",
         description:
-          "Internal chatbots can filter results by user role, so people only see what they're allowed to. Instructions and checks limit off-topic answers, and personal details can be removed from logs.",
+          "Guardrails are the rules and checks that keep answers on topic. Internal chatbots can also filter results by user role, so people only see what they're allowed to. Personal details can be removed from logs where the project requires it.",
       },
       {
         title: "Evaluation",
         description:
-          "A fixed set of questions with expected answers is run whenever content, prompts or models change. We look at whether the right source was found, whether the answer matches it and whether the handover happened when it should.",
+          "Evaluation means checking the chatbot against a fixed set of questions with expected answers. We rerun that set whenever content, prompts or models change, and we look at whether the right source was found, whether the answer matches it and whether the handover happened when it should.",
       },
     ],
     stackLabel: "Tools we may consider",
@@ -248,7 +251,7 @@ export const aiServices: AIService[] = [
       },
       {
         q: "What if our documentation is messy or out of date?",
-        a: "That's common, and it doesn't have to stop the project. We can start with the topics that are well documented and help you identify what needs cleaning up. If very little is written down, it may be better to capture that knowledge first.",
+        a: "That's common, and it doesn't have to stop the project. We can start with the topics that are well documented and help identify what needs cleaning up. If very little is written down, it may be better to capture that knowledge first, including for a new product that is still taking shape.",
       },
       {
         q: "Can we keep our data private?",
@@ -256,11 +259,11 @@ export const aiServices: AIService[] = [
       },
       {
         q: "How is this different from a chatbot we could buy?",
-        a: "A ready-made chatbot can be the right choice, especially if your help desk already offers one. A custom build makes more sense when answers are spread across several systems, access rules are specific to your business or the chatbot needs to fit closely into your product.",
+        a: "A ready-made chatbot can be the right choice, especially if a help desk already offers one. A custom build makes more sense when answers are spread across several systems, access rules are specific to the organisation or the chatbot needs to fit closely into a product.",
       },
       {
         q: "Where can the chatbot be available?",
-        a: "Common places are your website, an existing application, Slack and Microsoft Teams. Other messaging channels, such as WhatsApp, can be considered depending on the provider's requirements and your scope.",
+        a: "Common places are a website, an application, Slack and Microsoft Teams. Other messaging channels, such as WhatsApp, can be considered depending on the provider's requirements and the agreed scope.",
       },
       {
         q: "How long does a first version take, and what does it cost?",
@@ -275,24 +278,25 @@ export const aiServices: AIService[] = [
       eyebrow: "Related work",
       prefix: "AI-drafted replies,",
       accent: "reviewed by people.",
-      lead: "AR Workflow isn't a chatbot, but it follows a similar principle. When a customer replies to an invoice reminder, AI drafts an answer and the team approves it before it's sent.",
+      lead: "AR Workflow is related AI work in production, not a chatbot. When a customer replies to an invoice reminder, AI drafts an answer and the team approves it before it's sent. It shows a different application of AI from answering questions in a chat window.",
       slugs: ["ar-workflow"],
     },
     cta: {
       eyebrow: "Discuss your chatbot",
       title: "Give people a better way to find the answers they need.",
-      lead: "Tell us what people ask, where the answers live today and where you'd like the chatbot to be available.",
+      lead: "Tell us who the chatbot is for and what people need to find out. A rough idea is enough to start.",
     },
   },
   {
     slug: "ai-agents",
     title: "AI Agents",
-    titlePrefix: "AI agents that help get",
-    titleAccent: "business tasks done.",
-    short: "Agents that carry out agreed tasks in your systems, with approval for sensitive steps.",
+    seoTitle: "AI Agent Development | Triodec",
+    titlePrefix: "AI agents that carry out defined tasks",
+    titleAccent: "across your business systems.",
+    short: "AI agents that carry out defined tasks and ask for approval when needed.",
     summary:
-      "Let an AI agent carry out agreed tasks across your business systems, while your people approve the actions that matter.",
-    long: "Some business tasks involve more than answering a question. They require checking information, updating records, creating requests or moving work between systems. We build AI agents that can handle agreed steps, while keeping people involved when a decision or action needs approval.",
+      "AI agents that can carry out defined tasks, work with connected tools and ask for approval when a person needs to step in.",
+    long: "An AI agent can do more than answer a question. It can check information, update a record, create a request or move work between tools, then ask for approval when a person needs to decide. Agents can sit inside existing business systems, or be built into a new application or product.",
     icon: BrainCircuit,
     overviewHeading: {
       eyebrow: "Overview",
@@ -303,12 +307,12 @@ export const aiServices: AIService[] = [
     overview: [
       "For example, an agent might look up a customer record, prepare an update, create a support ticket or draft an email. Each action has clear permissions and boundaries, so the agent only does what it's allowed to do.",
       "How much freedom an agent gets depends on the risk. It can handle routine, low-risk steps on its own, such as tagging a ticket. For sensitive or high-impact actions, like changing a customer's billing details, a person reviews and approves the next step.",
-      "Agents suit work where the inputs vary and someone currently has to read, interpret and decide what to do next. If every step follows the same fixed rules, ordinary automation is usually simpler and cheaper to run.",
+      "Agents suit work where the inputs vary and someone has to read, interpret and decide what to do next. If every step follows the same fixed rules, ordinary automation is usually simpler and cheaper to run. The same approach can be designed into a new product, with the actions, permissions and review points agreed up front.",
     ],
     team: {
-      title: "Talk to the engineers behind your agent",
+      title: "Agree what the agent may do",
       description:
-        "Deciding what an agent may do takes close conversation with the people who own the process. You'll work with the team building it, confirmed at kickoff, and your first contact stays involved.",
+        "An agent can look up records, prepare updates and create requests. The useful conversation is about permissions, which actions need approval, and how your team can see what happened.",
     },
     outcomes: [
       { value: "Limits", label: "Set for each action" },
@@ -325,7 +329,7 @@ export const aiServices: AIService[] = [
       {
         title: "Work in approved systems",
         description:
-          "The agent connects only to the business systems and APIs you approve, and reads or updates information within the permissions you set.",
+          "The agent connects only to the systems and APIs that are approved, and reads or updates information within the permissions that are set.",
       },
       {
         title: "Break a task into steps",
@@ -361,7 +365,7 @@ export const aiServices: AIService[] = [
     process: steps([
       [
         "Choose the workflow",
-        "We pick a repeatable process and agree what a successful result looks like.",
+        "We pick a defined task, whether it already happens today or is being designed for a new product, and agree what a successful result looks like.",
       ],
       [
         "Define the boundaries",
@@ -384,7 +388,7 @@ export const aiServices: AIService[] = [
       eyebrow: "In practice",
       prefix: "Business tasks AI agents",
       accent: "can help with.",
-      lead: "These are examples. What's possible for you depends on the integrations available, the permissions you grant and your business rules.",
+      lead: "These are examples. What's possible depends on the integrations available, the permissions that are granted and the rules of the product or organisation.",
     },
     useCases: [
       "Preparing sales records and drafting follow-up messages after a call",
@@ -430,18 +434,18 @@ export const aiServices: AIService[] = [
       eyebrow: "Technical approach",
       prefix: "What keeps an agent",
       accent: "under control.",
-      lead: "A few terms come up often in agent projects. Here's what they mean in practice.",
+      lead: "A few terms come up often in agent projects. Each one is explained in plain language first.",
     },
     technical: [
       {
         title: "Tool calling",
         description:
-          'A tool is a specific action the agent is allowed to request, such as "look up order" or "create ticket". Our code checks each request and runs it with a restricted account, so limits are enforced outside the model.',
+          'Tool calling means the agent can ask to use a specific action, such as "look up order" or "create ticket". Our code checks each request and runs it with a restricted account, so the limits sit outside the model.',
       },
       {
         title: "Orchestration and retries",
         description:
-          "An orchestration layer, built with a framework or a workflow engine, tracks each step. If a system is briefly unavailable, the step can be retried. Actions are designed so a retry doesn't create a duplicate record.",
+          "Orchestration is the part that tracks each step, waits where it should, and retries if a system is briefly unavailable. Actions are designed so a retry doesn't create a duplicate record.",
       },
       {
         title: "Memory",
@@ -449,9 +453,9 @@ export const aiServices: AIService[] = [
           "Memory is the information an agent keeps between steps or tasks, such as earlier messages or reference notes. We agree what it stores, for how long and which personal details stay out.",
       },
       {
-        title: "Observability and evaluation",
+        title: "Monitoring what the agent does",
         description:
-          "Observability means being able to see what the agent did, how long it took and what it cost, through logs and traces. Before changes go live, we rerun a set of representative tasks to check behaviour hasn't slipped.",
+          "Monitoring, sometimes called observability, means being able to see what the agent did, how long it took and what it cost, through logs and traces. Evaluation means rerunning a set of representative tasks before changes go live, to check behaviour hasn't slipped.",
       },
     ],
     stackLabel: "Tools we may consider",
@@ -485,57 +489,58 @@ export const aiServices: AIService[] = [
       },
       {
         q: "How do you measure whether an agent is worthwhile?",
-        a: "Before building, we agree on measures such as how often tasks finish correctly, how often a person has to step in, time spent on the workflow and running cost. We compare these with how the work is done today. We don't promise a return before there's real data.",
+        a: "Before building, we agree on measures such as how often tasks finish correctly, how often a person has to step in, time spent on the workflow and running cost. Where the work already happens today, we compare against that. We don't promise a return before there's real data.",
       },
     ],
     projects: {
       eyebrow: "Related work",
       prefix: "Agents and approvals",
       accent: "in practice.",
-      lead: "Role agents is an ongoing workflow we're developing, in which AI agents take on development tasks and a person merges the work. In AR Workflow, AI drafts replies that the team approves.",
+      lead: "Role agents is ongoing work we are still developing. AI agents take on development tasks and a person merges the work. AR Workflow is in production: it uses AI to draft replies for the team to approve, and it is not itself an AI agent implementation.",
       slugs: ["role-agents", "ar-workflow"],
     },
     cta: {
       eyebrow: "Start a conversation",
-      title: "Have a process that takes too many steps? Let's explore it.",
-      lead: "Walk us through the task, the systems involved and the points where someone needs to sign off. We'll help you judge whether an agent is a good fit.",
+      title: "Have a task in mind? Let's explore it.",
+      lead: "Tell us the task, even if the systems and approval points aren't chosen yet. We'll help you judge whether an agent is a good fit.",
     },
   },
   {
     slug: "ai-integrations",
     title: "AI Integrations",
+    seoTitle: "AI Integration Services | Triodec",
     titlePrefix: "Bring AI into the tools",
     titleAccent: "your team already uses.",
-    short: "AI features added to the CRM, help desk and other tools your team already uses.",
+    short: "Bring AI into websites, applications and the software people already use.",
     summary:
-      "Your team can summarise, draft and sort with AI inside the applications they already use, without switching to another platform.",
-    long: "Your team shouldn't have to switch between applications just to use AI. We connect AI capabilities to the systems you already work with, helping people summarise information, draft responses, organise requests and find useful insights in their existing workflows.",
+      "Bring AI into websites, applications and the software people already use, without making them switch between different tools.",
+    long: "AI can sit inside a website, a new product, or software people already use. It can help summarise information, draft responses, organise requests and find relevant details within an application, without making someone switch between different tools.",
     icon: Plug,
     overviewHeading: {
       eyebrow: "Overview",
       prefix: "AI that fits into",
-      accent: "your existing workflow.",
+      accent: "the application itself.",
     },
-    tldr: "Most businesses already rely on a CRM, a support platform, collaboration apps and internal software. An AI integration adds a useful capability inside those tools, so nobody needs another separate application.",
+    tldr: "An AI integration adds a useful capability inside an application. That might be a CRM or help desk someone already uses, or a product that is still being designed.",
     overview: [
-      "In practice, that might be a summary at the top of a long support ticket, a suggested reply in the help desk or a button in your CRM that prepares call notes. The person using it stays in the same screen and decides what to keep.",
-      "The aim is to make everyday tasks easier while respecting the access rules, processes and information your team already works with. Permissions don't carry over on their own, so we design and test them for each integration.",
-      "We also check the simpler routes first. Your software may already include an AI feature that does the job. And if the real need is moving data from one system to another, a standard integration without AI is often the better answer.",
+      "In practice, that might be a summary at the top of a long support ticket, a suggested reply in the help desk or a button in a CRM that prepares call notes. The person using it stays in the same screen and decides what to keep.",
+      "The aim is to make everyday tasks easier while respecting access rules and the information the application already holds. Permissions don't carry over on their own, so we design and test them for each integration.",
+      "We also check the simpler routes first. The software may already include an AI feature that does the job. And if the real need is moving data from one system to another, a standard integration without AI is often the better answer.",
     ],
     team: {
-      title: "Engineers who work alongside your team",
+      title: "Work through access with the people who know the application",
       description:
-        "Integration work touches systems your administrators and developers look after. We work with them directly, confirm our project team at kickoff and keep your first contact involved.",
+        "An AI feature inside a CRM, help desk or new product has to respect the access rules of that application. We work through those rules with the people who look after it, or who are designing it.",
     },
     outcomes: [
-      { value: "In place", label: "Inside existing tools" },
+      { value: "In place", label: "Inside the application" },
       { value: "Access", label: "Designed and tested" },
       { value: "Phased", label: "One workflow first" },
     ],
     capabilitiesHeading: {
       eyebrow: "Capabilities",
       prefix: "Ways AI can work inside",
-      accent: "your business tools.",
+      accent: "an application.",
       lead: "Most integrations do one or two of these well. What we build depends on the application and what its interface allows.",
     },
     capabilities: [
@@ -577,8 +582,8 @@ export const aiServices: AIService[] = [
     },
     process: steps([
       [
-        "Review your systems",
-        "We learn which applications your team uses and where AI could help.",
+        "Review the application",
+        "We learn which application the AI should sit in, including a product still being designed, and where AI could help.",
       ],
       [
         "Choose a starting point",
@@ -650,7 +655,7 @@ export const aiServices: AIService[] = [
       {
         title: "APIs, webhooks and middleware",
         description:
-          "A small service usually sits between your application and the AI model. It receives events through webhooks or calls the application's API, and can run in your cloud account or on an integration platform.",
+          "An API is the supported way one system asks another for information or an update. A webhook is a notice sent when something changes. Middleware is the connecting piece: a small service that passes information between the application and the AI system. It can run in a cloud account or on an integration platform.",
       },
       {
         title: "Where the feature appears",
@@ -660,7 +665,7 @@ export const aiServices: AIService[] = [
       {
         title: "Identity and permissions",
         description:
-          "We map single sign-on, roles and record-level access into the integration. Some APIs act with broader rights than an individual user, so those gaps have to be handled in the design and tested.",
+          "Access permissions decide which records a person can see and which actions they can take. Single sign-on (SSO) lets people use the same login they already have. We map that login, their roles and which records they can see into the integration. Some APIs act with broader rights than an individual user, so those gaps have to be handled in the design and tested.",
       },
       {
         title: "Data handling and change",
@@ -674,7 +679,7 @@ export const aiServices: AIService[] = [
       eyebrow: "FAQ",
       prefix: "Common questions about",
       accent: "AI integrations.",
-      lead: "Practical concerns about adding AI to software your team depends on.",
+      lead: "Practical concerns about adding AI to an application people rely on.",
     },
     faqs: [
       {
@@ -710,40 +715,41 @@ export const aiServices: AIService[] = [
       eyebrow: "Related software projects",
       prefix: "Integration work",
       accent: "behind our projects.",
-      lead: "AR Workflow connects to QuickBooks Online and includes AI-drafted replies. AAIS is not an AI project. It shows our work building inside tools people already use, through Gmail and Outlook add-ins.",
+      lead: "AR Workflow is in production. It connects to QuickBooks Online and includes AI-drafted replies. AAIS is a software integration example, not an AI project. It shows work inside tools people already use, through Gmail and Outlook add-ins.",
       slugs: ["ar-workflow", "aais"],
     },
     cta: {
       eyebrow: "Start a conversation",
-      title: "Let's make the tools your team already uses more useful.",
-      lead: "Tell us which applications your team spends the day in and which task slows them down. We'll look at whether an AI integration would help.",
+      title: "Want AI inside an application? Let's talk.",
+      lead: "Tell us about the application and the task you have in mind. We'll look at whether an AI integration would help, or whether a standard connection is enough.",
     },
   },
   {
     slug: "intelligent-automation",
     title: "Intelligent Automation",
+    seoTitle: "Intelligent Automation Services | Triodec",
     titlePrefix: "Automate repetitive work without",
     titleAccent: "losing control of the process.",
-    short: "Automation for repetitive, document-heavy work, with exceptions sent to a person.",
+    short: "Make repetitive tasks easier, with people involved when something needs attention.",
     summary:
-      "Less repetitive manual work for your team, with documents, business rules, AI and existing systems connected in one manageable process.",
-    long: "Many business processes involve the same steps repeated throughout the day. We build automation that can read information, follow agreed rules, update your systems and move work forward. When something doesn't fit the usual process, it goes to a person for review.",
+      "Make repetitive tasks easier to manage, from handling documents to moving information between systems, with people involved when something needs attention.",
+    long: "Repetitive work can be made easier to manage, whether the process already runs today or is being designed for a new product. We build automation that can read information, follow agreed rules, update systems and move work forward. When something doesn't fit, it goes to a person for review.",
     icon: Workflow,
     overviewHeading: {
       eyebrow: "Overview",
       prefix: "Automating the steps that",
-      accent: "take up your team's time.",
+      accent: "take up time.",
     },
     tldr: "Some tasks follow a clear set of rules. Others involve documents, varied formats or decisions that need more context.",
     overview: [
-      "Rules-based automation does exactly what you tell it: when an invoice is approved, post it to the accounting system. It's predictable and inexpensive, and it's the right tool whenever the input is structured and the rules are stable.",
-      "AI-assisted processing helps with the messier parts, such as reading a supplier invoice in an unfamiliar layout or working out what an email is asking for. Because AI can misread things, we check its output against your rules and send doubtful cases to a person.",
-      "We combine workflow automation, document processing and AI only where each is useful. Routine steps move forward automatically. Unusual cases reach a reviewer with the information they need, and sensitive decisions stay with your team.",
+      "Rules-based automation does exactly what it is told: when an invoice is approved, post it to the accounting system. It's predictable and inexpensive, and it's the right tool whenever the input is structured and the rules are stable. Not every automation requirement needs AI.",
+      "AI-assisted processing helps with the messier parts, such as reading a supplier invoice in an unfamiliar layout or working out what an email is asking for. Because AI can misread things, we check its output against the agreed rules and send doubtful cases to a person.",
+      "We combine workflow automation, document processing and AI only where each is useful. Routine steps move forward automatically. Unusual cases reach a reviewer with the information they need, and sensitive decisions stay with a person.",
     ],
     team: {
-      title: "Work with the people automating your process",
+      title: "Map the process with the people who know it",
       description:
-        "Good automation depends on details only your operations team knows. We speak with them directly throughout the project. Our team is confirmed at kickoff, and your first contact remains involved.",
+        "The useful detail is in the steps, the exceptions and who reviews them. We work that out with the people who handle the process today, or with the people designing it for a new product.",
     },
     outcomes: [
       { value: "Rules", label: "For routine steps" },
@@ -804,7 +810,7 @@ export const aiServices: AIService[] = [
       ],
       [
         "Build and compare",
-        "We run the automation alongside your current process and compare the results.",
+        "We test the automation against realistic cases and compare the results with the intended process.",
       ],
       [
         "Introduce it carefully",
@@ -861,28 +867,28 @@ export const aiServices: AIService[] = [
       eyebrow: "Technical approach",
       prefix: "The parts of an",
       accent: "automated workflow.",
-      lead: "We choose components to match your volumes, document types and the systems you already run.",
+      lead: "We choose components to match expected volumes, document types and the systems involved. RPA, or robotic process automation, is software that clicks through an application the way a person would, and is sometimes used when an older system has no API.",
     },
     technical: [
       {
         title: "Workflow orchestration",
         description:
-          "A workflow engine runs the steps in order, waits for approvals and retries temporary failures. This might be a tool such as Temporal or n8n, or background jobs inside an application you already have.",
+          "Orchestration means running the steps in order, waiting for approvals and retrying temporary failures. This might be a workflow tool such as Temporal or n8n, or background jobs inside an application.",
       },
       {
         title: "Document processing",
         description:
-          "Optical character recognition (OCR) and AI extraction services turn scans and PDFs into structured fields. Validation rules and confidence thresholds decide which fields can pass and which need checking.",
+          "OCR, or optical character recognition, reads text from scanned documents and PDFs. AI can then identify details such as invoice numbers, dates and amounts. Checks decide which information is ready to move forward and which needs a person to review it. A confidence threshold is one of those checks: if the reading is too uncertain, the item waits for a person. Exception handling is the path those uncertain or mismatched items take.",
       },
       {
         title: "System connections",
         description:
-          "We prefer APIs for systems such as an ERP or CRM. Where an older application has no API, an existing RPA bot or a file exchange can sometimes fill the gap.",
+          "We prefer APIs for systems such as an ERP or CRM. An API is the supported way one system asks another for information or an update. Where an older application has no API, an existing RPA bot or a file exchange can sometimes fill the gap.",
       },
       {
         title: "Review queues and audit trail",
         description:
-          "Exceptions land in a queue, which may be a simple screen or a view in a tool you already use. Status changes and reviewer decisions are stored so each item can be traced.",
+          "Exceptions land in a queue, which may be a simple screen or a view in a connected tool. Status changes and reviewer decisions are stored so each item can be traced.",
       },
     ],
     stackLabel: "Tools we may consider",
@@ -904,7 +910,7 @@ export const aiServices: AIService[] = [
     faqs: [
       {
         q: "How is this different from RPA?",
-        a: "RPA copies fixed steps, often through the same screens a person uses. Intelligent automation keeps that kind of rule-following and adds AI for inputs that vary, like documents and emails. If your process is fully predictable, RPA or a simple integration may be all you need.",
+        a: "Robotic process automation (RPA) copies fixed steps, often through the same screens a person uses. Intelligent automation keeps that kind of rule-following and adds AI for inputs that vary, like documents and emails. If your process is fully predictable, RPA or a simple integration may be all you need.",
       },
       {
         q: "What should we automate first?",
@@ -931,40 +937,41 @@ export const aiServices: AIService[] = [
       eyebrow: "Related software projects",
       prefix: "Workflow projects with",
       accent: "people in control.",
-      lead: "AR Workflow automates scheduled invoice reminders and uses AI to draft replies for approval. Dacche is a rules-based approval workflow with no AI, connecting Azure AD and SAP.",
+      lead: "AR Workflow is in production. It automates scheduled invoice reminders and uses AI to draft replies for approval. Dacche is a rules-based approval workflow, not an AI project. It connects Azure AD and SAP, and a person still approves or rejects the request. Not every workflow needs AI.",
       slugs: ["ar-workflow", "dacche"],
     },
     cta: {
       eyebrow: "Discuss your process",
-      title: "Which repetitive process would you like to make easier?",
-      lead: "Describe how the work is done today, roughly how often it happens and where it tends to get stuck. A rough outline is plenty.",
+      title: "Which repetitive work would you like to make easier?",
+      lead: "Describe the work, roughly how often it happens and where it tends to get stuck. A rough outline is plenty, including for a process that is still being designed.",
     },
   },
   {
     slug: "ai-consulting",
     title: "AI Consulting",
+    seoTitle: "AI Consulting & Advisory | Triodec",
     titlePrefix: "Know where AI makes sense",
     titleAccent: "before you invest in it.",
-    short: "Help working out where AI fits, comparing options and planning the first steps.",
+    short: "Help exploring where AI fits, what's practical and what is worth building.",
     summary:
-      "Not sure where to begin? We'll help you see where AI makes sense, compare your options and agree a practical plan before you commit.",
-    long: "Not every business problem needs AI, and not every AI product is worth buying. We help you understand where AI could make a difference, compare the options and plan an approach that fits your goals, data, budget and team.",
+      "Not sure where AI fits? We can help you explore the options, understand what's practical and decide what is worth building.",
+    long: "Not every business problem needs AI, and not every AI product is worth buying. If you're exploring an idea, unsure where to begin, or weighing a specific decision, we can help you see whether AI is suitable, compare build, buy and adapt options, and decide on a sensible first step.",
     icon: Lightbulb,
     overviewHeading: {
       eyebrow: "Overview",
       prefix: "Start with the business need,",
       accent: "not the AI tool.",
     },
-    tldr: "New AI products appear constantly, and it can be hard to tell which ones solve a real problem and which add complexity.",
+    tldr: "New AI products appear constantly, and it can be hard to tell which ones solve a real problem and which add complexity. Consulting is also a place to start if you only have an idea.",
     overview: [
-      "We help you review your business needs, identify worthwhile opportunities and understand the practical work involved. Sometimes the right answer is a custom AI solution. Other times an existing product or a simpler software change is the better option.",
-      "That might mean looking at why your support team spends hours tagging tickets, or whether the sales data spread across three systems is usable yet. You come away with a clearer view of what to do first, what to postpone and what to leave alone.",
-      "Our advice covers technology and project planning. You can take the plan to your own developers, to another vendor or ask us to help build it.",
+      "We look at the idea or problem, the information that would be needed, the available AI options and how a solution would be managed. Sometimes a custom AI solution is the right answer. Other times an existing product or a simpler software change is better. Not every situation will benefit from AI.",
+      "That might mean exploring a new product idea, looking at why support questions take so long to answer, or checking whether information spread across several places is usable yet. You come away with a clearer view of what to do first, what to postpone and what to leave alone.",
+      "Our advice covers technology and project planning. You can take the plan to developers you already work with, to another vendor, or ask us to help build it. A technology team is not a requirement for starting.",
     ],
     team: {
-      title: "Advice from people who build software",
+      title: "Advice tied to what a build would take",
       description:
-        "You'll discuss your plans with people involved in designing and delivering software, so recommendations reflect what implementation really takes. We confirm who will be involved before work starts.",
+        "The assessment covers use cases, data, build-versus-buy options and the risks of each path. You can take the recommendations to your own team or another vendor.",
     },
     outcomes: [
       { value: "Need", label: "Business problem first" },
@@ -981,17 +988,17 @@ export const aiServices: AIService[] = [
       {
         title: "Where AI could help",
         description:
-          "Identify possible use cases and weigh each one for business value and feasibility.",
+          "Explore an idea, identify possible uses and weigh each one for value and feasibility.",
       },
       {
-        title: "Whether your data is ready",
+        title: "What information and technical pieces are needed",
         description:
-          "Review what data exists, where it sits, who can access it and whether it's good enough for the job.",
+          "This means checking what information exists or would need to be gathered, where it would sit, who can access it and whether it is good enough for the job.",
       },
       {
         title: "Build, buy or adapt",
         description:
-          "Compare a custom solution, an off-the-shelf product and extending software you already have.",
+          "Compare a custom solution, an off-the-shelf product and extending software that already exists.",
       },
       {
         title: "Which platform or vendor",
@@ -1005,7 +1012,7 @@ export const aiServices: AIService[] = [
       },
       {
         title: "What to do first, and who needs to know",
-        description: "Set out a phased roadmap and help your teams understand the chosen approach.",
+        description: "Set out a phased roadmap and a sensible first step, including who needs to understand the chosen approach.",
       },
     ],
     processHeading: {
@@ -1014,13 +1021,13 @@ export const aiServices: AIService[] = [
       accent: "a practical roadmap.",
     },
     process: steps([
-      ["Understand the business", "We discuss your goals, current systems, teams and challenges."],
-      ["Identify opportunities", "We look for processes and problems where AI may help."],
+      ["Understand the idea or need", "We discuss your goals, what you know so far, and any systems or constraints that already exist."],
+      ["Identify opportunities", "We look at ideas, problems and processes where AI may help."],
       ["Compare options", "We review costs, risks, data needs and technical choices."],
       ["Set priorities", "We prepare a practical sequence of work based on value and feasibility."],
       [
         "Support the first steps",
-        "Where agreed, we help your team move from planning into implementation.",
+        "Where agreed, we help move from planning into implementation.",
       ],
     ]),
     useCasesHeading: {
@@ -1030,12 +1037,12 @@ export const aiServices: AIService[] = [
       lead: "It's most useful when a decision is needed and the options aren't yet clear. These are some common situations.",
     },
     useCases: [
-      "Your leadership team needs to decide where to begin with AI",
+      "You have an idea and want to know whether AI is a good fit",
       "You're comparing AI vendors or platforms and want a technical view",
-      "Several teams have AI ideas but there's no agreed priority",
+      "Several ideas are on the table but there's no agreed priority",
       "You need to choose between building a solution and buying one",
-      "Your technology team wants to know if its data is ready",
-      "Staff are already using AI tools and you need practical guidelines",
+      "You want to know what information and technical pieces a first version would need",
+      "People are already using AI tools and you need practical guidelines",
     ],
     deliverablesHeading: {
       eyebrow: "Deliverables",
@@ -1073,28 +1080,28 @@ export const aiServices: AIService[] = [
       eyebrow: "Technical approach",
       prefix: "What we look at in",
       accent: "a technical assessment.",
-      lead: "For technology leads, this is the ground an assessment typically covers. The depth depends on the decision in front of you.",
+      lead: "We look at the idea or problem, the information that would be needed, the available AI options and how a solution would be managed. The depth depends on the decision in front of you.",
     },
     technical: [
       {
         title: "Data and integration readiness",
         description:
-          "Source systems, data quality, available APIs, access controls and how information would reach an AI application.",
+          "This is a check of source systems, data quality, available APIs, access controls and how information would reach an AI application. An API is the supported way one system requests data or an update from another. If the product is new, this can also cover what information would need to be collected.",
       },
       {
         title: "Choice of approach",
         description:
-          "Whether prompting, retrieval-augmented generation, fine-tuning, classic machine learning or plain business rules best fit each use case.",
+          "We compare prompting, retrieval-augmented generation (RAG), fine-tuning, classic machine learning and plain business rules. RAG means looking up relevant material before the model answers. Fine-tuning means training a model further on your examples, which most projects do not need.",
       },
       {
         title: "Models and hosting",
         description:
-          "Hosted model APIs compared with models run in your own cloud, considering data location, expected volume, latency and operating cost.",
+          "Hosted model APIs compared with models run in your own cloud, considering data location, expected volume, latency and operating cost. Latency is how long a response takes. Hosting is where the model runs and where the data is processed.",
       },
       {
         title: "Evaluation and governance",
         description:
-          "How quality will be measured before and after launch, who owns each system, what gets logged and which uses require human sign-off.",
+          "Evaluation is how quality will be measured before and after launch. Governance is who owns each system, what gets logged, which uses require human sign-off and what staff are allowed to do with the tools.",
       },
     ],
     stackLabel: "Platforms we may assess",
@@ -1139,24 +1146,25 @@ export const aiServices: AIService[] = [
       eyebrow: "Related work",
       prefix: "Examples of where",
       accent: "AI fits in.",
-      lead: "In AR Workflow, AI drafts replies and the team approves them. Role agents, an ongoing project of ours, gives AI agents defined tasks while a person merges the work. Both show a limited, reviewable role for AI.",
+      lead: "AR Workflow is in production: AI drafts replies and the team approves them. Role agents is ongoing work, in which AI agents take on defined tasks while a person merges the work. Neither project is a consulting engagement, and neither shows every AI service.",
       slugs: ["ar-workflow", "role-agents"],
     },
     cta: {
       eyebrow: "Start a conversation",
-      title: "Have an AI decision to make? Let's work through it.",
-      lead: "Share the decision you're facing. We'll reply to arrange a conversation and suggest how we could help, or tell you if you may not need us.",
+      title: "Exploring an idea, or facing an AI decision? Let's work through it.",
+      lead: "Share what you're thinking about or the decision you're facing. We'll reply by email and suggest how we could help, or tell you if you may not need us.",
     },
   },
   {
     slug: "generative-ai-development",
     title: "Generative AI Development",
-    titlePrefix: "Build AI applications that create",
-    titleAccent: "useful work from your information.",
-    short: "Custom applications that draft, summarise and help people work with information.",
+    seoTitle: "Generative AI Development | Triodec",
+    titlePrefix: "Build AI applications that turn information into",
+    titleAccent: "useful drafts, summaries and tools.",
+    short: "Applications that draft, summarise, analyse information or support a task.",
     summary:
-      "Custom applications for drafting, summarising and creating content, built around the way your people work with complex information.",
-    long: "From tools that draft proposals and summarise documents to applications that generate content or help people work with complex information, we build custom generative AI solutions around your needs. We focus on useful outputs, appropriate safeguards and the cost of running the product over time.",
+      "Build applications and features that use AI to create drafts, summaries, analyse information or support a particular task.",
+    long: "We build applications and features that use AI to create drafts, summaries, analyse information or support a particular task. That can be a new AI-powered product, or a feature added to software you already have. We focus on useful outputs, a way for people to review them, and the cost of running the product over time.",
     icon: Sparkles,
     overviewHeading: {
       eyebrow: "Overview",
@@ -1165,14 +1173,14 @@ export const aiServices: AIService[] = [
     },
     tldr: "Generative AI can help people create, summarise and work with information. A useful product, though, needs more than access to an AI model.",
     overview: [
-      "It needs to understand the task, use the right information, produce output that meets your requirements and give people a way to review the result. We bring those parts together in an application that fits your product or business process.",
-      "Picture a proposal tool. It pulls approved service descriptions and past examples, fills in your template and marks anything it couldn't support with a source. A salesperson then edits and approves the draft.",
-      "Generated content can be wrong or off-tone, so testing and human review are part of the design. If an off-the-shelf writing assistant already covers your needs, or a fixed template would do, we'll say so.",
+      "It needs to understand the task, use the right information, produce output that meets the requirements and give people a way to review the result. We bring those parts together in an application, whether the product is new or already in use.",
+      "Picture a proposal tool. It pulls approved service descriptions and past examples, fills in a template and marks anything it couldn't support with a source. A person then edits and approves the draft.",
+      "Generated content can be wrong or off-tone, so testing and human review are part of the design. If an off-the-shelf writing assistant already covers the need, or a fixed template would do, we'll say so.",
     ],
     team: {
-      title: "Build alongside the product team",
+      title: "Review real output as the product takes shape",
       description:
-        "Shaping an AI product takes frequent feedback on real output. You'll work directly with the people building it. The team is confirmed at kickoff and your first contact stays involved.",
+        "A drafting or summary tool has to be judged on the work it produces. We review sample outputs with the people who will use the application, including tone, missing sources and running cost.",
     },
     outcomes: [
       { value: "Focus", label: "A clearly defined task" },
@@ -1183,7 +1191,7 @@ export const aiServices: AIService[] = [
       eyebrow: "Capabilities",
       prefix: "What we can build with",
       accent: "generative AI.",
-      lead: "We can build a standalone product or add a generative feature to software you already offer.",
+      lead: "We can build a new standalone product or add a generative feature to software you already offer.",
     },
     capabilities: [
       {
@@ -1194,7 +1202,7 @@ export const aiServices: AIService[] = [
       {
         title: "Summaries and research",
         description:
-          "Applications that condense long documents or help staff explore approved company information, with links back to sources.",
+          "Applications that condense long documents or help people explore approved information, with links back to sources.",
       },
       {
         title: "Content tools with a house style",
@@ -1208,7 +1216,7 @@ export const aiServices: AIService[] = [
       },
       {
         title: "AI features in your software",
-        description: "Writing, rewriting or summarising features built into an existing product.",
+        description: "Writing, rewriting or summarising features built into a new or existing product.",
       },
       {
         title: "Quality, cost and speed controls",
@@ -1226,7 +1234,7 @@ export const aiServices: AIService[] = [
         "Define the use case",
         "We learn who will use the application and what it needs to produce.",
       ],
-      ["Build a prototype", "Your team tries an early version using realistic information."],
+      ["Build a prototype", "People who will use it try an early version using realistic information."],
       [
         "Check quality and safeguards",
         "We review factual accuracy, tone, permissions and expected behaviour.",
@@ -1289,22 +1297,22 @@ export const aiServices: AIService[] = [
       {
         title: "Retrieval",
         description:
-          "The application looks up relevant material in your content and hands it to the model with the request. Known as retrieval-augmented generation (RAG), this is a common way to work with private or frequently changing information.",
+          "Retrieval-augmented generation (RAG) means the application looks up relevant material in the information it has been given and hands it to the model with the request. This is a common way to work with private or frequently changing information.",
       },
       {
         title: "Fine-tuning",
         description:
-          "Fine-tuning trains an existing model further on your examples. It can help with a consistent style or a narrow, repeated task. Most projects don't need it, and it's a poor way to keep facts current.",
+          "Fine-tuning trains an existing model further on a set of examples. It can help with a consistent style or a narrow, repeated task. Most projects don't need it, and it's a poor way to keep facts current.",
       },
       {
         title: "Model routing and caching",
         description:
-          "Routing sends simple requests to smaller, cheaper models and harder ones to more capable models. Caching reuses results or repeated input so you don't pay for the same work twice.",
+          "Model routing means using a less expensive model for straightforward tasks and a more capable one when the task needs it. This helps balance output quality and running costs. Caching reuses results or repeated input so the same work is not paid for twice.",
       },
       {
         title: "Evaluation and guardrails",
         description:
-          "Outputs are scored against agreed examples using automated checks and human review. Guardrails filter inputs and outputs, enforce formats and restrict what users can ask the system to do.",
+          "Evaluation means scoring outputs against agreed examples, using automated checks and human review. Guardrails are the filters and limits that check inputs and outputs, enforce formats and restrict what users can ask the system to do.",
       },
     ],
     stackLabel: "Tools we may consider",
@@ -1357,11 +1365,11 @@ export const aiServices: AIService[] = [
       eyebrow: "Related work",
       prefix: "Generated drafts that",
       accent: "people review.",
-      lead: "AR Workflow uses AI to draft replies that the team approves. LinkedIn prospects is an ongoing internal tool that prepares a suggested solution for a person to assess.",
+      lead: "AR Workflow is in production and uses AI to draft replies that the team approves. LinkedIn prospects is ongoing internal tool development. It prepares a suggested solution for a person to assess, and it is not a completed customer product.",
       slugs: ["ar-workflow", "linkedin-prospects"],
     },
     cta: {
-      eyebrow: "Tell us what you want to build",
+      eyebrow: "Discuss your idea",
       title: "Have an idea for an AI-powered product? Let's explore it.",
       lead: "Tell us who it's for and what it should help them produce. We'll talk through whether generative AI is the right fit and what a first version could include.",
     },

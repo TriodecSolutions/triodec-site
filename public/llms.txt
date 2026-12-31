@@ -25,11 +25,11 @@ Triodec is a software engineering company for new products and existing systems.
 
 ## How a project usually starts
 
-- First step: It usually starts with a 30-minute call about how the work is done today, what's getting in the way, what you've already tried and what a good result would look like. Afterwards, we send a short note with a few options, their trade-offs and the step we'd take first. From there, many projects begin with a small pilot or are planned in phases.
-- Timing: A member of our team will reply within one business day. We agree a start date and timeline once the approach is clear, because timing depends on the scope, the condition of your data, the systems involved and any access or reviews needed on your side.
+- First step: It starts with a short note about an idea, a problem, or something you want to explore. You don't need a finished plan. We reply by email. If a conversation would help, we suggest a time for a short call. Afterwards, we can follow up with a few options, their trade-offs and a sensible first step. From there, many projects begin with a small first version or are planned in phases.
+- Timing: We reply by email after you get in touch. A start date and timeline are agreed once the approach is clear, because timing depends on the scope, the information involved, any systems that need connecting and any access or reviews needed on your side.
 - Who works it: The team depends on the approach and scope we agree with you. We confirm who will be working on your project at kickoff, and the person you first speak with stays involved.
 - Pricing shape: It depends on the work. A well-defined project can have a fixed price billed at milestones, a longer build can run on a monthly fee for an agreed list of work, and support can be a flat fee. We share a phased budget early and raise any change in scope before it's billed. AI projects also have running costs, such as model usage and hosting, which we estimate with you during planning.
-- Cloud and models: Not tied to one vendor. We work with AWS, Azure and Google Cloud, and with models from providers such as OpenAI and Anthropic. The choice depends on your requirements and existing systems. We design so that a model can be changed later if pricing or needs shift, although a switch still involves some testing and adjustment.
+- Cloud and models: Not tied to one vendor. We work with AWS, Azure and Google Cloud, and with models from providers such as OpenAI and Anthropic. The choice depends on the requirements of the project, including any systems that already exist. We design so that a model can be changed later if pricing or needs shift, although a switch still involves some testing and adjustment.
 
 ## Primary pages
 
@@ -40,16 +40,16 @@ Triodec is a software engineering company for new products and existing systems.
 - [Case studies](https://triodec.com/case-studies): 14 projects with outcomes
 - [About](https://triodec.com/about): Company story and principles
 - [Blog](https://triodec.com/blog): Notes on AI, cloud, security, and legacy systems
-- [Contact](https://triodec.com/contact): Book a 30-minute call
+- [Contact](https://triodec.com/contact): Send an enquiry
 
 ## AI services
 
-- [AI Chatbots](https://triodec.com/ai/ai-chatbots): Give customers and employees a better way to find answers using your business documents, product information and support knowledge.
-- [AI Agents](https://triodec.com/ai/ai-agents): Let an AI agent carry out agreed tasks across your business systems, while your people approve the actions that matter.
-- [AI Integrations](https://triodec.com/ai/ai-integrations): Your team can summarise, draft and sort with AI inside the applications they already use, without switching to another platform.
-- [Intelligent Automation](https://triodec.com/ai/intelligent-automation): Less repetitive manual work for your team, with documents, business rules, AI and existing systems connected in one manageable process.
-- [AI Consulting](https://triodec.com/ai/ai-consulting): Not sure where to begin? We'll help you see where AI makes sense, compare your options and agree a practical plan before you commit.
-- [Generative AI Development](https://triodec.com/ai/generative-ai-development): Custom applications for drafting, summarising and creating content, built around the way your people work with complex information.
+- [AI Chatbots](https://triodec.com/ai/ai-chatbots): Chatbots that answer questions using the information you provide, help people find what they need and pass a conversation to a person when necessary.
+- [AI Agents](https://triodec.com/ai/ai-agents): AI agents that can carry out defined tasks, work with connected tools and ask for approval when a person needs to step in.
+- [AI Integrations](https://triodec.com/ai/ai-integrations): Bring AI into websites, applications and the software people already use, without making them switch between different tools.
+- [Intelligent Automation](https://triodec.com/ai/intelligent-automation): Make repetitive tasks easier to manage, from handling documents to moving information between systems, with people involved when something needs attention.
+- [AI Consulting](https://triodec.com/ai/ai-consulting): Not sure where AI fits? We can help you explore the options, understand what's practical and decide what is worth building.
+- [Generative AI Development](https://triodec.com/ai/generative-ai-development): Build applications and features that use AI to create drafts, summaries, analyse information or support a particular task.
 
 ## Solutions
 
