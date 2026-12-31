@@ -1,0 +1,15 @@
+---
+description: "Triodec voice and editing conventions for public-facing prose, labels and messages."
+globs: "src/data/*.ts,src/data/posts/*.ts,src/components/sections/*.tsx,src/components/layout/*.tsx,src/components/chat/SiteChat.tsx,src/lib/chat-instructions.ts,docs/content/*.md"
+alwaysApply: false
+---
+
+# Write like Triodec
+
+For public copy changes, consult [Brand voice](../../docs/content/BRAND_VOICE.md) and the relevant [writing rules](../../docs/content/CONTENT_GUIDELINES.md). Skip editorial work for code-only changes.
+
+- Name the user's task first. Use plain English, short active sentences, “we” for Triodec and “you” for the reader.
+- Write “AI drafts a reply for review”, not “intelligent transformation”. Do not imply it sends the reply.
+- Preserve exact product names, approved quotes, status and important qualifications. Respect stricter chat instructions.
+- Remove repetition, jargon, urgency and unsupported superlatives. Keep useful existing wording.
+- For a voice review, use `brand-consistency-reviewer` and suggest changes without applying them unless asked.

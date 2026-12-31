@@ -1,0 +1,15 @@
+---
+description: "Verify business facts and enforce Triodec's mandatory AI editing boundaries in public content and metadata."
+globs: "src/data/*.ts,src/data/posts/*.ts,src/routes/*.tsx,src/components/sections/*.tsx,src/components/layout/*.tsx,src/components/chat/*.tsx,src/lib/chat-instructions.ts,src/lib/seo.ts,src/lib/generate-public-seo.ts,docs/content/*.md,docs/seo/*.md,docs/triodec-*.md"
+alwaysApply: false
+---
+
+# Verify before reuse
+
+For content tasks follow the [12 mandatory principles](../../docs/content/CONTENT_GUIDELINES.md) and [claim register](../../docs/content/CONTENT_STRATEGY.md). No editorial review is needed for unrelated code.
+
+- Verify claims against approved evidence. Existing copy, AI output, draft strategy and seed terms do not independently prove claims.
+- Never invent clients, testimonials, credentials, numbers, prices, timelines or guarantees. A scheduled reminder is not evidence of increased collections.
+- Keep remote targeting location-neutral. Respect chat restrictions. Record missing evidence as a private `TODO(owner)` or ask; omit it from public output.
+- No ranking promises, stuffing, padding or page clones. Preserve positioning, meaning and valid links. Obtain approval for changes in positioning.
+- Review is read-only by default. Explain substantial edits and flag facts requiring approval; an AI review is not sign-off.
