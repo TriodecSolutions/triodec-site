@@ -1,0 +1,14 @@
+---
+description: "Plan or edit Triodec homepage, services, industry, case study, About and landing page copy."
+globs: "src/routes/index.tsx,src/routes/about.tsx,src/routes/ai.*.tsx,src/routes/solutions.*.tsx,src/routes/industries.*.tsx,src/routes/case-studies.*.tsx,src/routes/landing*.tsx,src/data/homepage.ts,src/data/solutions.ts,src/data/ai.ts,src/data/industries.ts,src/data/case-studies.ts,src/components/sections/Hero.tsx"
+alwaysApply: false
+---
+
+# One reader and decision
+
+When drafting or editing a marketing page, consult [page patterns](../../docs/content/PAGE_CONTENT_STANDARDS.md), the matching [audience](../../docs/content/TARGET_AUDIENCE.md) and [voice](../../docs/content/BRAND_VOICE.md). Use `marketing-content-writer` for full drafts.
+
+1. Inspect the current route, data, shared sections, incoming links and CTA. Preserve the page's intent and accurate existing facts.
+2. Show the task, trade-off, deliverable, evidence and next step. For example, explain chatbot handoff separately from agent approvals.
+3. Do not clone sibling copy, apply an unpublished strategy draft, invent proof or silently shift positioning.
+4. Keep correct links. Limit changes to the request. Explain substantial edits and flag business decisions for approval.
