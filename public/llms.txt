@@ -36,11 +36,11 @@ Triodec is a software engineering company for new products and existing systems.
 - [Home](https://triodec.com/): Studio overview
 - [AI](https://triodec.com/ai): Chatbots, agents, automation, integrations, consulting, generative AI
 - [Solutions](https://triodec.com/solutions): Managed services, consulting, security, web, mobile, cloud
-- [Industries](https://triodec.com/industries): Sectors we build for
+- [Industries](https://triodec.com/industries): Sector workflows and possible software applications
 - [Case studies](https://triodec.com/case-studies): 14 projects with outcomes
 - [About](https://triodec.com/about): Company story and principles
 - [Blog](https://triodec.com/blog): Notes on AI, cloud, security, and legacy systems
-- [Contact](https://triodec.com/contact): Book a 30-minute call
+- [Contact](https://triodec.com/contact): Send an enquiry
 
 ## AI services
 
@@ -62,12 +62,12 @@ Triodec is a software engineering company for new products and existing systems.
 
 ## Industries
 
-- [Industry & Manufacturing](https://triodec.com/industries/industry-manufacturing): Production, inventory, purchasing, and day-to-day operations.
-- [Transportation & Logistics](https://triodec.com/industries/transportation-logistics): Shipments, schedules, deliveries, and the teams coordinating them.
-- [Healthcare](https://triodec.com/industries/healthcare): Appointments, patient administration, billing, and staff workflows.
-- [Banks & Insurance](https://triodec.com/industries/banks-insurance): Records, approvals, reporting, and internal financial workflows.
-- [Consulting Providers](https://triodec.com/industries/consulting-providers): Client projects, documents, deliverables, and team coordination.
-- [Non-Profit](https://triodec.com/industries/non-profit): People, volunteers, programmes, events, donors, and reporting.
+- [Industry & Manufacturing](https://triodec.com/industries/industry-manufacturing): Software for manufacturing work orders, stock, purchasing and production progress. We start from how planners, stores and the floor share a job today.
+- [Transportation & Logistics](https://triodec.com/industries/transportation-logistics): Software for shipments, dispatch, warehouse handoffs and order status. We start from how a schedule change reaches the people doing the work.
+- [Healthcare](https://triodec.com/industries/healthcare): Administrative software for appointments, registration, billing and staff workflows. This is operational software, not a system for diagnosis or treatment.
+- [Banks & Insurance](https://triodec.com/industries/banks-insurance): Supporting software for financial records, documents, approvals and reporting. This is not a core banking or core insurance platform.
+- [Consulting Providers](https://triodec.com/industries/consulting-providers): Software for consulting firms: client portals, project files, approvals and billing. This page is about tools for the firm, not Triodec's own advisory service.
+- [Non-Profit](https://triodec.com/industries/non-profit): Software for non-profit people, programmes, events, donors and reporting. Event sign-ups can stay separate from other records, including clinic-style appointments.
 
 ## Case studies
 

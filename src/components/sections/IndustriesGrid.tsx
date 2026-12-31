@@ -16,11 +16,10 @@ export function IndustriesGrid({ limit }: { limit?: number }) {
           eyebrow="Industries"
           title={
             <>
-              Industries we{" "}
-              <span className="text-gradient-brand">work with.</span>
+              Choose a sector <span className="text-gradient-brand">to see the work.</span>
             </>
           }
-          lead="From manufacturing floors to healthcare teams, financial services and growing organisations, we build software around the needs of the people using it."
+          lead="Each page describes typical work and possible software. These pages are examples of applications, not a list of clients in that sector."
         />
         <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((it, i) => {
