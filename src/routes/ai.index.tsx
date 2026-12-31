@@ -4,13 +4,14 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { CaseStudiesRow } from "@/components/sections/CaseStudiesRow";
 import { VendorStack } from "@/components/sections/VendorStack";
+import { AIRelatedLinks } from "@/components/sections/AIRelatedLinks";
 import { FAQ } from "@/components/sections/FAQ";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Stagger, StaggerItem, Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
-import { aiServices } from "@/data/ai";
+import { aiServices, type AIRelatedLink } from "@/data/ai";
 import { faqs } from "@/data/faqs";
 import { absoluteUrl, breadcrumbJsonLd, canonicalLink, faqJsonLd } from "@/lib/seo";
 import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
@@ -18,11 +19,11 @@ import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
 export const Route = createFileRoute("/ai/")({
   head: () => ({
     meta: [
-      { title: "AI. Chatbots, agents, and automation | Triodec" },
-      { name: "description", content: "Chatbots, agents, integrations, and automation built on the data and the process you already have. A person stays on the steps that can go wrong." },
+      { title: "AI services: chatbots, agents and automation | Triodec" },
+      { name: "description", content: "Triodec helps businesses plan and build practical AI, from chatbots and agents to integrations and automation that work with your data, systems and people." },
       { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
-      { property: "og:title", content: "AI. Triodec" },
-      { property: "og:description", content: "Chatbots, agents, and automation built on your own data, with a person on the steps that can go wrong." },
+      { property: "og:title", content: "AI services | Triodec" },
+      { property: "og:description", content: "Practical AI assistants, automation and custom applications built around your data, systems and people." },
       { property: "og:url", content: absoluteUrl("/ai") },
       { "script:ld+json": faqJsonLd(faqs) },
       {
@@ -37,13 +38,35 @@ export const Route = createFileRoute("/ai/")({
   component: AIHub,
 });
 
+const approachPoints = [
+  "The answer is already written down. A chatbot can find it and reply.",
+  "The task changes from case to case. An agent can carry it, with approval where it matters.",
+  "The same kind of document arrives every day. Automation can handle the usual path.",
+  "The data only needs to move between two systems. A standard integration may be enough, without AI.",
+];
+
+const principles = [
+  { value: "Start", label: "With the work today" },
+  { value: "Test", label: "On real examples" },
+  { value: "Review", label: "A person decides" },
+];
+
+const relatedLinks: AIRelatedLink[] = [
+  { label: "Web Development", to: "/solutions/$slug", slug: "web-development" },
+  { label: "Cloud Services", to: "/solutions/$slug", slug: "cloud-services" },
+  { label: "IT Consulting & Advisory", to: "/solutions/$slug", slug: "it-consulting-advisory" },
+  { label: "Industry & Manufacturing", to: "/industries/$slug", slug: "industry-manufacturing" },
+  { label: "Banks & Insurance", to: "/industries/$slug", slug: "banks-insurance" },
+];
+
 function AIHub() {
   return (
-    <>
+    // Longer headings on the AI pages use a slightly smaller display size.
+    <div className="[&_h2.display-section]:text-[length:clamp(32px,4.4vw,60px)] [&_h2.display-section]:leading-[1.05]">
       <PageHeader
-        eyebrow="AI"
-        title={<>AI for work <span className="text-gradient-brand">you already do.</span></>}
-        lead="Chatbots, agents, and the automation around them. We start from the data and the process you have. A person stays on the steps that can go wrong."
+        eyebrow="AI services"
+        title={<>Practical AI for a defined piece <span className="text-gradient-brand">of the work you already do.</span></>}
+        lead="That can mean answering from your own documents, drafting a reply, or moving a task through tools your team already uses. A person stays on the steps that need judgement."
       >
         <Container className="!px-0"><Breadcrumbs items={[{ label: "AI" }]} /></Container>
         <div className="flex flex-wrap gap-3">
@@ -60,49 +83,44 @@ function AIHub() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">How we see it</div>
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Our approach</div>
               <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
-                The demo is <span className="text-gradient-brand">the easy part.</span>
+                Start with the work <span className="text-gradient-brand">your team does every day.</span>
               </h2>
               <div className="mt-6 space-y-5 text-base leading-relaxed text-foreground/85">
                 <p>
-                  The pilot usually works. Then the real questions show up: half a sentence, a missing order number,
-                  a case nobody wrote down. If the system invents an answer and someone senior sees it, the project stops.
+                  A demonstration usually runs on clean examples. Daily work brings a question that is unclear, a
+                  document that is hard to read, or two records that do not agree.
                 </p>
                 <p>
-                  We start with the data you have and the steps people already follow. An answer has to point at your
-                  own material. We check a set of real questions before a release. If the system is not sure, a person gets it.
+                  We start with how the work is done today. Then we connect the system to the right information and
+                  test it on real examples from your business. We also agree when it should act, when it should ask
+                  for more, and when a person should take over.
                 </p>
                 <p>
-                  After that you can put it in front of customers, or in front of your own team. We keep looking at what it got wrong.
+                  After launch, we look at what worked and where someone still had to step in. The same approach
+                  applies if you already have an AI tool that is not helping.
                 </p>
               </div>
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-5">
               <div className="sticky top-28 grid gap-4">
                 <div className="rounded-3xl border border-primary/20 bg-primary-soft p-6 md:p-7">
-                  <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">What we mean by live</div>
+                  <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Where to start</div>
                   <ul className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/85">
-                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Answers come from your data, not a generic chat window with your logo.</li>
-                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> We check the answers before anyone relies on them, not after the first bad one.</li>
-                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> Cost, speed, and whether the answers are right are numbers you can see.</li>
-                    <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> We are not tied to one model. We change it when the work or the contract says so.</li>
+                    {approachPoints.map((point) => (
+                      <li key={point} className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" /> {point}</li>
+                    ))}
                   </ul>
                 </div>
                 <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
                   <div className="grid grid-cols-3 gap-3">
-                    <div className="text-center">
-                      <div className="font-display text-2xl font-semibold text-foreground">First</div>
-                      <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Approach, then a timeline</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="font-display text-2xl font-semibold text-foreground">100%</div>
-                      <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Actions written to a log</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="font-display text-2xl font-semibold text-foreground">0</div>
-                      <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Commission from vendors</div>
-                    </div>
+                    {principles.map((item) => (
+                      <div key={item.value} className="text-center">
+                        <div className="font-display text-2xl font-semibold text-foreground">{item.value}</div>
+                        <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{item.label}</div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -114,9 +132,9 @@ function AIHub() {
       <section className="py-12 md:py-20">
         <Container>
           <SectionHeading
-            eyebrow="The work"
-            title={<>Six things <span className="text-gradient-brand">we take on.</span></>}
-            lead="Start with one problem. The others can wait until people are using the first."
+            eyebrow="Our services"
+            title={<>Find the right place <span className="text-gradient-brand">to start with AI.</span></>}
+            lead="AI can help in different ways depending on the problem you're trying to solve. You might need a chatbot that answers questions, an agent that carries out tasks or an application built around a specific use of generative AI. Here are the areas where we can help."
           />
           <Stagger className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {aiServices.map((s) => (
@@ -133,28 +151,39 @@ function AIHub() {
                     <ArrowUpRight className="size-5 text-muted-foreground transition group-hover:text-primary" />
                   </div>
                   <h3 className="mt-6 font-display text-xl font-semibold tracking-tight">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.short}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
                 </Link>
               </StaggerItem>
             ))}
           </Stagger>
+          <AIRelatedLinks
+            lead="Some problems are better solved with conventional software, and many AI projects need it alongside them. You can also see how we approach software in different industries."
+            links={relatedLinks}
+          />
         </Container>
       </section>
 
       <VendorStack />
-      <CaseStudiesRow />
+      <CaseStudiesRow
+        slugs={["ar-workflow", "role-agents"]}
+        eyebrow="Related software projects"
+        title="Software projects built around"
+        titleAccent="real business needs."
+        lead="In AR Workflow, an invoice follow-up product we worked on, AI drafts replies for the team to approve. Role agents is an ongoing workflow we're developing with AI agents. Both show how AI depends on solid software and integration work."
+      />
       <FAQ
         items={faqs}
-        eyebrow="Questions"
-        title={<>Questions we get <span className="text-gradient-brand">before a project.</span></>}
-        lead="Timing, cost, security, and what happens after it goes live."
+        eyebrow="FAQ"
+        title={<>Questions worth asking <span className="text-gradient-brand">before starting an AI project.</span></>}
+        lead="How projects start, what they cost, how data is handled and what happens after launch."
       />
       <CTABanner
-        eyebrow="If this is the work"
-        title="Send a note about one problem."
-        lead="What it is, where it breaks today, and when you need a first version. We reply within a business day."
+        eyebrow="Start a conversation"
+        title="Have an AI idea or problem to work through?"
+        lead="Tell us what you're trying to build, improve or make easier. You don't need to have the technical details figured out. We'll help you understand the options and decide where to start."
         ctaLabel="Book a 30-minute call"
+        helper="We reply within one business day."
       />
-    </>
+    </div>
   );
 }
