@@ -24,11 +24,19 @@ import {
   Link2,
   CircleHelp,
   RefreshCw,
+  Lightbulb,
+  BrainCircuit,
 } from "lucide-react";
 import { site } from "@/data/site";
 
 const interests = [
-  { id: "ai-agents", label: "AI Agents", icon: Bot },
+  { id: "ai-chatbots", label: "AI Chatbots", icon: Bot },
+  { id: "ai-agents", label: "AI Agents", icon: BrainCircuit },
+  { id: "ai-integrations", label: "AI Integrations", icon: Link2 },
+  { id: "intelligent-automation", label: "Intelligent Automation", icon: Workflow },
+  { id: "ai-consulting", label: "AI Consulting", icon: Lightbulb },
+  { id: "generative-ai", label: "Generative AI Development", icon: Sparkles },
+  { id: "ai-not-sure", label: "AI / Not sure yet", icon: CircleHelp },
   { id: "automation", label: "Automation", icon: Workflow },
   { id: "cloud", label: "Cloud", icon: Cloud },
   { id: "security", label: "Cyber Security", icon: Shield },
@@ -107,15 +115,15 @@ export function ContactForm({ id }: { id?: string }) {
           <Reveal className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary">
               <Sparkles className="size-3.5" />
-              We reply within 1 business day
+              We reply by email
             </div>
             <h2 className="mt-5 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground md:text-5xl">
               Tell us what you're <span className="text-gradient-brand">working on.</span>
             </h2>
             <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
-              You don't need to prepare a formal proposal or a lengthy brief. A little context is
-              enough to begin. Tell us what you want to build, what needs to improve, or where
-              you're running into difficulty.
+              You don't need a complete plan to get in touch. Tell us about an idea, something
+              you're trying to solve or a project you're considering. We'll review it and get back
+              to you to discuss what might make sense.
             </p>
 
             {/* illustrative example of a message and a reply */}
@@ -168,7 +176,7 @@ export function ContactForm({ id }: { id?: string }) {
                   {site.email}
                 </span>
                 <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-                  A team member replies within one business day.
+                  A team member reviews your note and replies by email.
                 </span>
               </span>
               <ArrowRight className="size-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
@@ -203,8 +211,9 @@ export function ContactForm({ id }: { id?: string }) {
                         </motion.div>
                         <h3 className="mt-6 font-display text-2xl font-semibold text-foreground">Message received.</h3>
                         <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-                          Thanks for getting in touch. A team member will reply by email within one
-                          business day.
+                          Thanks for getting in touch. Someone from our team will review your enquiry
+                          and reply by email. If a conversation would help, we'll suggest a time for
+                          a short call.
                         </p>
                         <button
                           onClick={() => {

@@ -19,11 +19,11 @@ import { aiKeywordGroups, keywordMetaContent } from "@/data/keywords";
 export const Route = createFileRoute("/ai/")({
   head: () => ({
     meta: [
-      { title: "AI services: chatbots, agents and automation | Triodec" },
-      { name: "description", content: "Triodec helps businesses plan and build practical AI, from chatbots and agents to integrations and automation that work with your data, systems and people." },
+      { title: "AI Development & Consulting Services | Triodec" },
+      { name: "description", content: "Triodec helps people explore, plan and build practical AI: chatbots, agents, integrations, automation, consulting and custom applications. You can start with an idea, a problem, or an existing product." },
       { name: "keywords", content: keywordMetaContent(aiKeywordGroups()) },
-      { property: "og:title", content: "AI services | Triodec" },
-      { property: "og:description", content: "Practical AI assistants, automation and custom applications built around your data, systems and people." },
+      { property: "og:title", content: "AI Development & Consulting Services | Triodec" },
+      { property: "og:description", content: "Explore, plan and build practical AI with Triodec. Chatbots, agents, integrations, automation, consulting and custom applications, starting from an idea or an existing product." },
       { property: "og:url", content: absoluteUrl("/ai") },
       { "script:ld+json": faqJsonLd(faqs) },
       {
@@ -39,16 +39,18 @@ export const Route = createFileRoute("/ai/")({
 });
 
 const approachPoints = [
-  "The answer is already written down. A chatbot can find it and reply.",
-  "The task changes from case to case. An agent can carry it, with approval where it matters.",
-  "The same kind of document arrives every day. Automation can handle the usual path.",
-  "The data only needs to move between two systems. A standard integration may be enough, without AI.",
+  "You have an idea for a new product or feature, and want to know if AI belongs in it.",
+  "You have a problem, but not yet a solution or a technical plan.",
+  "People keep asking similar questions, and the answers can be written down.",
+  "A task needs checking, updating or preparing, with approval where it matters.",
+  "A process is repeated, or is being designed, and the usual path could be simpler.",
+  "Information only needs to move between systems. A standard integration may be enough, without AI.",
 ];
 
 const principles = [
-  { value: "Start", label: "With the work today" },
-  { value: "Test", label: "On real examples" },
-  { value: "Review", label: "A person decides" },
+  { value: "Start", label: "With the idea or problem" },
+  { value: "Test", label: "Realistic situations" },
+  { value: "Review", label: "A person stays involved" },
 ];
 
 const relatedLinks: AIRelatedLink[] = [
@@ -65,13 +67,14 @@ function AIHub() {
     <div className="[&_h2.display-section]:text-[length:clamp(32px,4.4vw,60px)] [&_h2.display-section]:leading-[1.05]">
       <PageHeader
         eyebrow="AI services"
-        title={<>Practical AI for a defined piece <span className="text-gradient-brand">of the work you already do.</span></>}
-        lead="That can mean answering from your own documents, drafting a reply, or moving a task through tools your team already uses. A person stays on the steps that need judgement."
+        title={<>Have an idea for AI? <span className="text-gradient-brand">Or a problem you want to solve?</span></>}
+        titleClassName="max-sm:text-[32px] leading-[1.1] md:text-5xl"
+        lead="You don't need to have everything figured out. Whether you're exploring an idea, planning a new product or looking for a better way to do something, we can help you work out where AI makes sense and what it would take to build."
       >
         <Container className="!px-0"><Breadcrumbs items={[{ label: "AI" }]} /></Container>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg" className="rounded-full bg-primary text-primary-foreground shadow-glow hover:bg-primary/90">
-            <Link to="/contact">Book a 30-minute call <ArrowRight className="ml-1 size-4" /></Link>
+            <Link to="/contact">Discuss your idea <ArrowRight className="ml-1 size-4" /></Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="rounded-full">
             <Link to="/case-studies">See recent work</Link>
@@ -85,21 +88,25 @@ function AIHub() {
             <Reveal className="lg:col-span-7">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Our approach</div>
               <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
-                Start with the work <span className="text-gradient-brand">your team does every day.</span>
+                Making an AI idea <span className="text-gradient-brand">work in practice.</span>
               </h2>
               <div className="mt-6 space-y-5 text-base leading-relaxed text-foreground/85">
                 <p>
-                  A demonstration usually runs on clean examples. Daily work brings a question that is unclear, a
-                  document that is hard to read, or two records that do not agree.
+                  An AI idea can look promising in a demo. The real work starts when people begin using it. What happens
+                  when information is missing? Can it handle a question it hasn't seen before? Does it know when to ask
+                  someone for help?
                 </p>
                 <p>
-                  We start with how the work is done today. Then we connect the system to the right information and
-                  test it on real examples from your business. We also agree when it should act, when it should ask
-                  for more, and when a person should take over.
+                  These are the things worth thinking about before building. We look at the information available, how
+                  the solution should behave and where a person needs to stay involved. We test it against realistic
+                  situations before it is relied on.
                 </p>
                 <p>
-                  After launch, we look at what worked and where someone still had to step in. The same approach
-                  applies if you already have an AI tool that is not helping.
+                  That can mean using documents, connected systems, or information gathered as part of a new product.
+                  We check how the AI responds, including when it is unsure, and agree where a person should review or
+                  approve. Quality, speed and running costs are part of the same conversation. After release, we keep
+                  an eye on how it behaves. The mix depends on the solution. Not every project needs every one of these
+                  pieces.
                 </p>
               </div>
             </Reveal>
@@ -134,7 +141,7 @@ function AIHub() {
           <SectionHeading
             eyebrow="Our services"
             title={<>Find the right place <span className="text-gradient-brand">to start with AI.</span></>}
-            lead="AI can help in different ways depending on the problem you're trying to solve. You might need a chatbot that answers questions, an agent that carries out tasks or an application built around a specific use of generative AI. Here are the areas where we can help."
+            lead="You might want a chatbot, an agent that carries out defined tasks, AI inside an application, help automating repetitive work, advice on where to start, or a custom AI product. Here are the areas where we can help."
           />
           <Stagger className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {aiServices.map((s) => (
@@ -167,9 +174,9 @@ function AIHub() {
       <CaseStudiesRow
         slugs={["ar-workflow", "role-agents"]}
         eyebrow="Related software projects"
-        title="Software projects built around"
-        titleAccent="real business needs."
-        lead="In AR Workflow, an invoice follow-up product we worked on, AI drafts replies for the team to approve. Role agents is an ongoing workflow we're developing with AI agents. Both show how AI depends on solid software and integration work."
+        title="Software we've built,"
+        titleAccent="and AI work we're exploring."
+        lead="These examples show product and software engineering work. They are not a catalogue of AI implementations. AR Workflow is in production: AI drafts replies for a person to approve. Role agents is ongoing work we are still developing. Other projects on the site show broader software, integration and automation experience."
       />
       <FAQ
         items={faqs}
@@ -179,10 +186,10 @@ function AIHub() {
       />
       <CTABanner
         eyebrow="Start a conversation"
-        title="Have an AI idea or problem to work through?"
-        lead="Tell us what you're trying to build, improve or make easier. You don't need to have the technical details figured out. We'll help you understand the options and decide where to start."
-        ctaLabel="Book a 30-minute call"
-        helper="We reply within one business day."
+        title="Have something in mind? Let's talk."
+        lead="Tell us about your idea, a problem you're trying to solve or something you'd like to explore. You don't need to have all the answers yet. We'll help you work out a sensible next step."
+        ctaLabel="Start a conversation"
+        helper="Send an enquiry. We'll reply by email. If a conversation would help, we'll suggest a time for a short call."
       />
     </div>
   );

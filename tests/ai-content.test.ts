@@ -54,6 +54,17 @@ describe("AI content", () => {
     expect(text).not.toMatch(/100%|commission|one-click|weekly|quarterly|on-call|guarantee/i);
   });
 
+  test("service pages use the agreed search titles", () => {
+    expect(aiServices.map((service) => service.seoTitle)).toEqual([
+      "AI Chatbot Development | Triodec",
+      "AI Agent Development | Triodec",
+      "AI Integration Services | Triodec",
+      "Intelligent Automation Services | Triodec",
+      "AI Consulting & Advisory | Triodec",
+      "Generative AI Development | Triodec",
+    ]);
+  });
+
   test("llms.txt still finds the FAQ answers", () => {
     const llms = buildLlmsTxt();
     for (const label of [
@@ -65,5 +76,7 @@ describe("AI content", () => {
     ]) {
       expect(llms).toContain(label);
     }
+    expect(llms).toContain("Send an enquiry");
+    expect(llms).not.toContain("Book a 30-minute call");
   });
 });

@@ -22,7 +22,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact Triodec" },
       {
         property: "og:description",
-        content: "Tell us what you're working on. A team member replies within one business day.",
+        content: "Tell us what you're working on. Someone from our team will review your enquiry and reply by email.",
       },
       { property: "og:url", content: absoluteUrl("/contact") },
       { "script:ld+json": faqJsonLd(contactFaqs) },
@@ -35,8 +35,8 @@ export const Route = createFileRoute("/contact")({
 const expectations = [
   {
     icon: Clock,
-    title: "Reply within one business day",
-    desc: "The reply comes by email, to the address you give in the form.",
+    title: "We review your enquiry",
+    desc: "Once you send your enquiry, someone from our team will review it and get back to you by email, to the address you give in the form.",
   },
   {
     icon: MessageSquare,
@@ -46,7 +46,7 @@ const expectations = [
   {
     icon: FileCheck2,
     title: "A next step",
-    desc: "A few questions, an honest take on whether Triodec should do the work, and a next step such as a call, a short scoping session, or written options.",
+    desc: "If a conversation would help, we'll suggest a time for a short call. From there, we can discuss the problem, the available options and a sensible next step. Sending the form does not book a call.",
   },
 ];
 
@@ -74,7 +74,7 @@ function ContactPage() {
             <span className="text-gradient-brand">build, improve, or figure out.</span>
           </>
         }
-        lead="It could be a new product idea, an existing system that needs attention, or a process that takes too much time. Tell us what you're working on and what you know so far. You don't need a finished brief to start."
+        lead="You don't need a complete plan to get in touch. Tell us about an idea, something you're trying to solve or a project you're considering. We'll review it and get back to you to discuss what might make sense."
       />
 
       <ContactForm id="contact-form" />
@@ -92,8 +92,9 @@ function ContactPage() {
               What happens after you <span className="text-gradient-brand">get in touch?</span>
             </h2>
             <p className="lede mx-auto mt-6 max-w-xl">
-              We'll take a look at your message and get back to you with a useful next step. You
-              don't need to prepare a lengthy brief or presentation before contacting us.
+              Once you send your enquiry, someone from our team will review it and get back to you.
+              If a conversation would help, we'll suggest a time for a short call. From there, we can
+              discuss the problem, the available options and a sensible next step.
             </p>
           </div>
 
@@ -195,7 +196,7 @@ function ContactPage() {
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-foreground/85">
                     You don't need a complete brief. Start with what you're trying to achieve,
-                    what's happening today and anything you already know could affect the work. A
+                    what you know so far and anything that could affect the work. A
                     rough explanation is enough to begin.
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-foreground/85">
@@ -262,7 +263,7 @@ function ContactPage() {
                       </span>
                       <div>
                         <div className="text-sm font-semibold text-foreground">Reply</div>
-                        <div className="text-sm text-muted-foreground">{site.responseTime}</div>
+                        <div className="text-sm text-muted-foreground">By email, after we review your enquiry</div>
                         <div className="mt-1 text-xs text-muted-foreground">
                           The first reply comes by email, from someone who can understand the work.
                         </div>
@@ -308,8 +309,9 @@ function ContactPage() {
               <span className="text-gradient-brand">what you're working on?</span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-              You don't need a complete plan to get started. Tell us what you want to build, improve
-              or understand better. We'll help you work out a sensible next step.
+              Tell us about your idea, a problem you're trying to solve or something you'd like to
+              explore. You don't need to have all the answers yet. We'll help you work out a
+              sensible next step.
             </p>
             <a
               href="#contact-form"

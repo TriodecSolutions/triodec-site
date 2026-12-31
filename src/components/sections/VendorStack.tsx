@@ -24,19 +24,22 @@ export function VendorStack() {
       <Container>
         <SectionHeading
           className="max-w-4xl"
-          eyebrow="Technology"
+          eyebrow="Examples"
           title={
             <>
-              Start with the problem <span className="text-gradient-brand">your team already has.</span>
+              See how AI could help <span className="text-gradient-brand">with a real task.</span>
             </>
           }
-          lead="The same questions, a task that waits on someone, invoices that get typed by hand, a ticket that takes too long to read. Choose an example to see what AI can take on, and where a person still decides."
+          lead="A repeated question, a task that waits on someone, a document that needs checking, a long ticket. Choose an example to see what AI can take on, and where a person still decides."
         />
         <Reveal className="mt-12">
           <AIRequestTrace />
         </Reveal>
         <Reveal className="mt-8">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+            We choose tools to suit the project, rather than reselling a particular platform. The list below is not used on every piece of work.
+          </p>
+          <div className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             Tools we may consider
           </div>
           <div className="mt-3 flex flex-wrap gap-2">

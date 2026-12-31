@@ -60,7 +60,7 @@ function IndustryDetail() {
         lead={industry.long}
       >
         <Button asChild size="lg" className="rounded-full bg-primary text-primary-foreground shadow-glow hover:bg-primary/90">
-          <Link to="/contact">Book a 30-minute call <ArrowRight className="ml-1 size-4" /></Link>
+          <Link to="/contact">Discuss your project <ArrowRight className="ml-1 size-4" /></Link>
         </Button>
       </PageHeader>
 
