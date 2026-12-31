@@ -36,11 +36,11 @@ Triodec is a software engineering company for new products and existing systems.
 - [Home](https://triodec.com/): Studio overview
 - [AI](https://triodec.com/ai): Chatbots, agents, automation, integrations, consulting, generative AI
 - [Solutions](https://triodec.com/solutions): Managed services, consulting, security, web, mobile, cloud
-- [Industries](https://triodec.com/industries): Sectors we build for
+- [Industries](https://triodec.com/industries): Sector workflows and possible software applications
 - [Case studies](https://triodec.com/case-studies): 14 projects with outcomes
 - [About](https://triodec.com/about): Company story and principles
 - [Blog](https://triodec.com/blog): Notes on AI, cloud, security, and legacy systems
-- [Contact](https://triodec.com/contact): Book a 30-minute call
+- [Contact](https://triodec.com/contact): Send an enquiry
 
 ## AI services
 
@@ -62,12 +62,12 @@ Triodec is a software engineering company for new products and existing systems.
 
 ## Industries
 
-- [Industry & Manufacturing](https://triodec.com/industries/industry-manufacturing): Software for jobs, stock, and purchasing.
-- [Transportation & Logistics](https://triodec.com/industries/transportation-logistics): Software for sites, schedules, and orders.
-- [Healthcare](https://triodec.com/industries/healthcare): A portal, bookings, and billing a health team can use.
-- [Banks & Insurance](https://triodec.com/industries/banks-insurance): Business software that has to pass a review.
-- [Consulting Providers](https://triodec.com/industries/consulting-providers): A client portal for a firm whose people work at the client.
-- [Non-Profit](https://triodec.com/industries/non-profit): A simple portal, bookings, and billing for a small organisation.
+- [Industry & Manufacturing](https://triodec.com/industries/industry-manufacturing): Software for manufacturing work orders, stock, purchasing and production progress. We start from how planners, stores and the floor share a job today.
+- [Transportation & Logistics](https://triodec.com/industries/transportation-logistics): Software for shipments, dispatch, warehouse handoffs and order status. We start from how a schedule change reaches the people doing the work.
+- [Healthcare](https://triodec.com/industries/healthcare): Administrative software for appointments, registration, billing and staff workflows. This is operational software, not a system for diagnosis or treatment.
+- [Banks & Insurance](https://triodec.com/industries/banks-insurance): Supporting software for financial records, documents, approvals and reporting. This is not a core banking or core insurance platform.
+- [Consulting Providers](https://triodec.com/industries/consulting-providers): Software for consulting firms: client portals, project files, approvals and billing. This page is about tools for the firm, not Triodec's own advisory service.
+- [Non-Profit](https://triodec.com/industries/non-profit): Software for non-profit people, programmes, events, donors and reporting. Event sign-ups can stay separate from other records, including clinic-style appointments.
 
 ## Case studies
 
@@ -93,8 +93,8 @@ Triodec is a software engineering company for new products and existing systems.
 - [From AI Pilot to Production: A Practical Roadmap for Business AI Adoption](https://triodec.com/blog/ai-pilot-to-production-roadmap): A pilot that impresses in a conference room still has to survive the Tuesday morning queue. Here is how to tell whether it should, and how to take it there.
 - [Integrating AI with ERP and CRM Systems: A Practical Guide for Businesses](https://triodec.com/blog/integrating-ai-with-erp-crm-systems): The useful AI projects sit on top of the ERP and CRM you already run. They read the record, draft the next step, and stop before they quietly change it.
 - [Server Migration Without Unplanned Downtime: A Practical Step-by-Step Guide](https://triodec.com/blog/server-migration-checklist-minimal-downtime): Downtime gets expensive when it is a surprise. A server move can stay inside a window you chose, if the rehearsal and the way back are real.
-- [Cloud Cost Optimization: How to Reduce Infrastructure Costs Without Slowing Your Business](https://triodec.com/blog/cloud-cost-optimization-guide): Cloud bills rise because idle resources, oversized machines, and data movement are easy to start and easy to forget. Cut those before you buy a discount on them.
-- [Application Performance Optimization: How to Identify and Fix the Real Bottlenecks](https://triodec.com/blog/application-performance-optimization): Slow software gets blamed on the server. Often the server is waiting on a query, a chatty API, or a page that ships too much. Measure that before you resize anything.
+- [Cloud Cost Optimisation: How to Reduce Infrastructure Costs Without Slowing Your Business](https://triodec.com/blog/cloud-cost-optimization-guide): Cloud bills rise because idle resources, oversized machines, and data movement are easy to start and easy to forget. Cut those before you buy a discount on them.
+- [Application Performance Optimisation: How to Identify and Fix the Real Bottlenecks](https://triodec.com/blog/application-performance-optimization): Slow software gets blamed on the server. Often the server is waiting on a query, a chatty API, or a page that ships too much. Measure that before you resize anything.
 - [Application and Cloud Security: A Practical Checklist for Growing Businesses](https://triodec.com/blog/application-cloud-security-checklist): Security for a growing company is mostly access, secrets, patches, and the ability to notice when something looks wrong. A checklist beats a scare story.
 - [What the old systems cost](https://triodec.com/blog/the-quiet-cost-of-legacy-it): The most expensive systems are usually the ones nobody talks about. Here is how to see the real cost, and start taking them apart without a rewrite.
 - [What a good SOC looks like](https://triodec.com/blog/what-good-soc-actually-looks-like): Most SOC proposals are won on logos, not on what the team can do. A checklist for judging managed detection, past the marketing.

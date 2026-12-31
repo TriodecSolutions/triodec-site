@@ -160,7 +160,7 @@ export const integratingAiWithErpCrm: Post = {
     { type: "h2", text: "What implementation asks of the team" },
     {
       type: "p",
-      text: "Cost is mostly attention and access, not a license line you can look up in this article. Budget for the unglamorous parts.",
+      text: "Cost is mostly attention and access, not a licence line you can look up in this article. Budget for the unglamorous parts.",
     },
     {
       type: "ul",

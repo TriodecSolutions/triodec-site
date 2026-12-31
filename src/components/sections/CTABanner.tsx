@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
@@ -8,11 +8,11 @@ import { AtmosphereLayer } from "@/components/system-visuals/AtmosphereLayer";
 export function CTABanner({
   eyebrow = "Let's talk",
   title = "If there's a project, send it over.",
-  lead = "A short note is enough. What it is, what's in the way, and when you need it. We reply within a business day.",
-  ctaLabel = "Schedule consultation",
+  lead = "A short note is enough. What it is, what's in the way, and when you need it. We'll reply by email.",
+  ctaLabel = "Start a conversation",
   ctaTo = "/contact",
   secondaryLabel = "Or browse case studies",
-  helper = "Half an hour. No deck.",
+  helper = "Send an enquiry. We'll reply by email.",
 }: {
   eyebrow?: string;
   title?: string;
@@ -75,7 +75,6 @@ export function CTABanner({
 
           <div className="mt-14 flex flex-wrap items-center justify-center gap-4">
             <Link to={ctaTo} className="cta-pill">
-              <Calendar className="size-4" />
               {ctaLabel}
               <ArrowRight className="size-4" />
             </Link>
