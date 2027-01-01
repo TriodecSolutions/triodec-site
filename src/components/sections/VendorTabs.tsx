@@ -13,9 +13,13 @@ export function VendorTabs() {
     <section className="py-24 md:py-32">
       <Container>
         <SectionHeading
-          eyebrow="Tools"
-          title={<>Platforms we <span className="text-gradient-brand">work with.</span></>}
-          lead="Chosen for the job. We don't get paid to pick one over another."
+          eyebrow="Platforms we work with"
+          title={
+            <>
+              Named platforms, <span className="text-gradient-brand">chosen for the job.</span>
+            </>
+          }
+          lead="Choose the service above first. These platforms are the ones we can name. We start from the systems you already run, and a tool is listed here only when a service page or a public project already names it."
         />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-12">
@@ -60,7 +64,7 @@ export function VendorTabs() {
                 className="rounded-3xl border border-border bg-card p-8 shadow-soft md:p-10"
               >
                 <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                  Your stack
+                  Platforms we can name
                 </div>
                 <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight md:text-3xl">
                   {current.title}

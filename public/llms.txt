@@ -35,12 +35,12 @@ Triodec is a software engineering company for new products and existing systems.
 
 - [Home](https://triodec.com/): Studio overview
 - [AI](https://triodec.com/ai): Chatbots, agents, automation, integrations, consulting, generative AI
-- [Solutions](https://triodec.com/solutions): Managed services, consulting, security, web, mobile, cloud
+- [Solutions](https://triodec.com/solutions): Build, operate and advise: managed services, consulting, security, web, mobile, cloud
 - [Industries](https://triodec.com/industries): Sectors we build for
 - [Case studies](https://triodec.com/case-studies): 14 projects with outcomes
 - [About](https://triodec.com/about): Company story and principles
 - [Blog](https://triodec.com/blog): Notes on AI, cloud, security, and legacy systems
-- [Contact](https://triodec.com/contact): Book a 30-minute call
+- [Contact](https://triodec.com/contact): Send an enquiry
 
 ## AI services
 
@@ -53,12 +53,12 @@ Triodec is a software engineering company for new products and existing systems.
 
 ## Solutions
 
-- [Managed Services](https://triodec.com/solutions/managed-services): Day-to-day support, monitoring, and the tickets your own team should not have to carry.
-- [IT Consulting & Advisory](https://triodec.com/solutions/it-consulting-advisory): Help choosing the technology, and a plan your own team can follow.
-- [Cyber Security](https://triodec.com/solutions/cyber-security): Access, secrets, and the notes a review asks for, as part of the software we build.
-- [Web Development](https://triodec.com/solutions/web-development): Sites and web apps that load quickly, and that your team can still change next year.
-- [Mobile Development](https://triodec.com/solutions/mobile-development): iOS and Android apps. Native or shared code, depending on what the product needs.
-- [Cloud Services](https://triodec.com/solutions/cloud-services): A move onto AWS or Azure, and a watch on the bill after you get there.
+- [Managed Services](https://triodec.com/solutions/managed-services): Managed IT support for monitoring, patching, user requests and agreed maintenance. Response times and included systems are set in the service agreement.
+- [IT Consulting & Advisory](https://triodec.com/solutions/it-consulting-advisory): IT consulting for technology choices: review the current setup, compare options and leave with a written plan. Implementation is a separate decision.
+- [Cyber Security](https://triodec.com/solutions/cyber-security): Application security engineering for access controls, secrets and review documentation. This is build-time work, not a managed security desk or a certification.
+- [Web Development](https://triodec.com/solutions/web-development): Web application development for business websites, customer portals and maintainable web apps. We start from what visitors and staff need to do.
+- [Mobile Development](https://triodec.com/solutions/mobile-development): Mobile app development for iOS and Android, including native or shared code, offline use and store submission. Store approval stays with Apple and Google.
+- [Cloud Services](https://triodec.com/solutions/cloud-services): Cloud services and migration for AWS and Azure: plan the move, the rollback and who owns ongoing cost. We start from the applications that already run.
 
 ## Industries
 

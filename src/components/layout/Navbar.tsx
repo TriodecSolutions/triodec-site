@@ -116,7 +116,7 @@ export function Navbar() {
 
         <div className="hidden md:block">
           <Link to="/contact" className="cta-pill text-sm" style={{ padding: "0.6rem 1.15rem" }}>
-            Schedule consultation <ArrowRight className="size-3.5" />
+            Start a conversation <ArrowRight className="size-3.5" />
           </Link>
         </div>
 
@@ -163,7 +163,7 @@ export function Navbar() {
                 </Link>
               ))}
               <Button asChild className="mt-2 rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
-                <Link to="/contact">Schedule Consultation</Link>
+                <Link to="/contact">Start a conversation</Link>
               </Button>
             </Container>
           </div>
