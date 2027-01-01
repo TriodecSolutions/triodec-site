@@ -6,16 +6,22 @@ import { caseStudies } from "@/data/case-studies";
 
 export function CaseStudiesRow({
   limit = 4,
+  slugs,
   eyebrow = "Recent work",
   title = "A few projects",
   titleAccent = "we can talk about.",
+  lead,
 }: {
   limit?: number;
+  slugs?: string[];
   eyebrow?: string;
   title?: string;
   titleAccent?: string;
+  lead?: string;
 }) {
-  const items = caseStudies.slice(0, limit);
+  const items = slugs
+    ? slugs.flatMap((slug) => caseStudies.filter((study) => study.slug === slug))
+    : caseStudies.slice(0, limit);
   const [featured, ...rest] = items;
   if (!featured) return null;
 
@@ -27,9 +33,10 @@ export function CaseStudiesRow({
             <div className="editorial-eyebrow">{eyebrow}</div>
             <h2 className="display-section mt-5 text-ink-deep">
               {title}
-              <br />
+              {lead ? " " : <br />}
               <span className="text-gradient-brand">{titleAccent}</span>
             </h2>
+            {lead && <p className="lede mt-7">{lead}</p>}
           </Reveal>
           <Reveal className="lg:col-span-3 lg:col-start-10 lg:text-right">
             <Link
@@ -92,7 +99,7 @@ export function CaseStudiesRow({
         </Reveal>
 
         {/* Compact secondary rows */}
-        <div className="mt-20 border-t border-[color:var(--border)]">
+        <div className={rest.length ? "mt-20 border-t border-[color:var(--border)]" : "hidden"}>
           {rest.map((cs, idx) => (
             <Reveal key={cs.slug} delay={idx * 0.05}>
               <Link
