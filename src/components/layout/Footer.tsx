@@ -16,13 +16,13 @@ function aiLabel(title: string) {
 
 const nextSteps = [
   { k: "01", t: "Within one business day", d: "A team member replies. A few questions about the work, not a stack of meeting invites." },
-  { k: "02", t: "A 30-minute call", d: "How it works today, what's stuck, and what you've already tried." },
+  { k: "02", t: "A short call, if it helps", d: "If a conversation would help, we suggest a time. Sending the form does not book a call." },
   { k: "03", t: "A short note back", d: "A couple of options, the tradeoffs, and what we'd do first. You can keep it either way." },
 ];
 
 const aiNextSteps = [
   { k: "01", t: "Within one business day", d: "Someone from our team replies and may ask a few questions about your project." },
-  { k: "02", t: "A 30-minute call", d: "We talk about how things work today, where the difficulty is and what you've tried so far." },
+  { k: "02", t: "A short call, if it helps", d: "If a conversation would help, we suggest a time. Sending the form does not book a call." },
   { k: "03", t: "A short written follow-up", d: "You receive a few options, their trade-offs and our suggested first step. It's yours to keep either way." },
 ];
 

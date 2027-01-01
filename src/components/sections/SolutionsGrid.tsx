@@ -20,12 +20,14 @@ export function SolutionsGrid({ limit }: { limit?: number }) {
             }
             lead="Whether you need ongoing support, technical advice or a new application, we can help you work out the right next step."
           />
-          <Link
-            to="/solutions"
-            className="hidden text-sm font-medium text-primary hover:underline md:inline-flex md:items-center md:gap-1"
-          >
-            View all solutions <ArrowUpRight className="size-4" />
-          </Link>
+          {limit ? (
+            <Link
+              to="/solutions"
+              className="hidden text-sm font-medium text-primary hover:underline md:inline-flex md:items-center md:gap-1"
+            >
+              View all solutions <ArrowUpRight className="size-4" />
+            </Link>
+          ) : null}
         </div>
 
         <Stagger className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

@@ -73,12 +73,16 @@ export function buildLlmsTxt(): string {
     "",
     link("Home", "/", "Studio overview"),
     link("AI", "/ai", "Chatbots, agents, automation, integrations, consulting, generative AI"),
-    link("Solutions", "/solutions", "Managed services, consulting, security, web, mobile, cloud"),
+    link(
+      "Solutions",
+      "/solutions",
+      "Build, operate and advise: managed services, consulting, security, web, mobile, cloud",
+    ),
     link("Industries", "/industries", "Sectors we build for"),
     link("Case studies", "/case-studies", `${caseStudies.length} projects with outcomes`),
     link("About", "/about", "Company story and principles"),
     link("Blog", "/blog", "Notes on AI, cloud, security, and legacy systems"),
-    link("Contact", "/contact", "Book a 30-minute call"),
+    link("Contact", "/contact", "Send an enquiry"),
     "",
     "## AI services",
     "",
@@ -90,7 +94,7 @@ export function buildLlmsTxt(): string {
 
   lines.push("", "## Solutions", "");
   for (const s of solutions) {
-    lines.push(link(s.title, `/solutions/${s.slug}`, s.short));
+    lines.push(link(s.title, `/solutions/${s.slug}`, s.seoDescription));
   }
 
   lines.push("", "## Industries", "");
