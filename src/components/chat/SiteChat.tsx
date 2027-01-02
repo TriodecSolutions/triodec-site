@@ -33,14 +33,11 @@ function MessageText({ text }: { text: string }) {
 
 export function SiteChat() {
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
   const [messages, setMessages] = useState<Turn[]>([]);
   const [error, setError] = useState("");
   const [sessionId] = useState(() => crypto.randomUUID());
-
-  if (hidden) return null;
 
   async function ask(text: string) {
     const next = [...messages, { role: "user" as const, text }];
@@ -60,7 +57,8 @@ export function SiteChat() {
     }
     setPending(false);
     if (!reply.ok) {
-      if (reply.code === "limit" || reply.code === "unavailable") setHidden(true);
+      // Keep the widget mounted so the error (e.g. rate limit, chat
+      // unavailable) stays visible instead of the chat vanishing silently.
       setError(reply.error);
       return;
     }

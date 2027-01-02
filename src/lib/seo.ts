@@ -10,6 +10,19 @@ export function canonicalLink(path: string) {
   return { rel: "canonical" as const, href: absoluteUrl(path) };
 }
 
+/**
+ * Serialize JSON for embedding in a <script> tag. Escaping `<`, `>`, and `&`
+ * as Unicode escapes keeps a string value such as "</script>" from closing
+ * the script element early, while remaining valid JSON that parses back to
+ * the original data.
+ */
+export function jsonLdHtml(data: Record<string, unknown>): string {
+  return JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026");
+}
+
 function publishedPhone() {
   // 555 numbers are reserved for fiction. Keep the placeholder off public markup.
   if (/555/.test(site.phone)) return undefined;
